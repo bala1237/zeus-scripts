@@ -8,6 +8,8 @@ const server = await preview({ root: 'review', build: { outDir: '../dist' }, pre
 const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const obsCtx = await browser.newContext({ viewport: { width: 960, height: 540 } }); await obsCtx.addInitScript(() => { window.obsstudio = { pluginVersion: 'stand-in' }; });
 const ctl = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage(), src = await obsCtx.newPage();
+// every error thrown by a page is counted: a scene that throws on each frame draws nothing, which no other check here would notice (ZW-067)
+const thrown = []; for (const [who, pg] of [['control room', ctl], ['picture', src]]) pg.on('pageerror', (e) => { if (thrown.length < 5) thrown.push(`${who}: ${e.message.slice(0, 120)}`); else thrown.push(''); });
 let fails = 0; const ok = (what, pass, extra = '') => { console.log(`${pass ? 'ok  ' : 'FAIL'} ${what}${extra ? '  · ' + extra : ''}`); if (!pass) fails++; };
 const wss = new WebSocketServer({ port: 4466 }); wss.on('connection', (ws) => { ws.send(JSON.stringify({ op: 0, d: { rpcVersion: 1 } }));
   ws.on('message', async (raw) => { const { op, d } = JSON.parse(raw); if (op === 1) ws.send(JSON.stringify({ op: 2, d: {} }));
@@ -54,6 +56,7 @@ ok('Tell the story: Zeya tells it in OBS, aloud', zOut[0] === true && zOut[1] ==
 // the story's clock is moved by hand here: at one or two frames a second on a machine without a graphics card it would take minutes to reach her first line
 const z1 = await src.evaluate(async () => { const { voice, cine } = document.querySelector('#view').contentWindow.__world; voice.update(cine.storyLength - 0.3, true); voice.update(0.2, true); voice.update(1.6, true); await new Promise((r) => setTimeout(r, 1500)); const c = voice.cues[0]; return [c.done, !c.el.paused, voice.failed]; });
 ok('her first line plays in OBS as the story reaches Riverbend', z1[0] && z1[1] && !z1[2], String(z1));
+await src.waitForTimeout(6000); ok('the picture is still drawing while she tells it (the curtain opens)', Number(await src.evaluate(() => document.querySelector('#view').contentDocument.querySelector('#curtain').style.opacity)) < 1 && thrown.length === 0, thrown.filter(Boolean)[0] || '');
 await inner().evaluate(() => document.querySelector('#zeya').click()); await src.waitForTimeout(1500); ok('Stop Zeya stops her in OBS', await src.evaluate(() => { const v = document.querySelector('#view').contentWindow.__world.voice; return !v.telling && v.cues[0].el.paused; }));
 // 3b. the liquid sky: shown in OBS it takes the control room's settings, and a slider moved afterwards arrives too
 await ctl.evaluate(() => document.querySelector('#tabs button[data-k=liquid]').click()); await ctl.waitForTimeout(2500); await inner().waitForSelector('.pal', { state: 'attached', timeout: 60000 });
@@ -85,5 +88,6 @@ await oldSrc.evaluate(() => dispatchEvent(new CustomEvent('zeusHero', { detail: 
 await oldSrc.evaluate(() => dispatchEvent(new CustomEvent('zeusHero', { detail: { cmd: 'play', name: 'Echo' } }))); await oldSrc.waitForTimeout(1500); ok('…but still obeys its own remote', await oldSrc.evaluate(() => !document.querySelector('#film').paused)); await oldSrc.close();
 // 5. OBS restarted: the source comes back on the scene it had
 await src.reload({ waitUntil: 'domcontentloaded' }); await src.waitForTimeout(1500); ok('after a reload the source returns to its scene', (await frameAt()).startsWith('hero.html'), await frameAt());
+ok('no page threw an error during the whole run', thrown.length === 0, thrown.filter(Boolean).join(' | ') + (thrown.length > 5 ? ` (${thrown.length} in all)` : ''));
 await ctl.screenshot({ path: process.argv[2] || 'live-control.png' });
 console.log(fails ? `${fails} FAILED` : 'all passed'); await browser.close(); wss.close(); server.httpServer.close(); process.exit(fails ? 1 : 0);

@@ -4,6 +4,7 @@ What changed, when and why. Newest first. One entry per piece of work, in plain 
 
 ## 29 Nov 2026
 
+- **Open world no longer black (ZW-067).** Adding Zeya's narration broke the camera's code and the world drew nothing, in the browser and in OBS. Fixed the same day; the tests now catch a page that throws errors.
 - **Zeya tells the story of the journey (ZW-066).** A Tell the story button on the open world: the journey starts again from the road and Zeya says, in nine lines over one lap, what Zeus World is and how to take a place in it. The world's sound drops under her. She can also tell it by herself every 10, 20 or 30 minutes. Works in OBS from the control room.
 
 ## 28 Nov 2026

@@ -258,3 +258,4 @@ A story line whose anchor is not on the road uses `at(x, z)` in `cinecam.js` (a 
 - **By herself:** `every` minutes, kept in `localStorage` (`world-tell-every`), `?tell=20` in the address, and `{ cmd: 'every', min }` on the remote. The picture in OBS keeps its own count, so it works with the control room closed. Starts at 0 (only when asked).
 - **Remote:** `{ cmd: 'tell' }`, `{ cmd: 'hush' }`. From outside: `window.worldTell()`, `window.worldHush()`.
 - **Testing on a machine without a graphics card:** the story's clock advances at most 0.1 s a frame, so at one or two frames a second her first line is minutes away. Drive `__world.voice.update(t, true)` by hand, as `livetest.mjs` does.
+- **Do not put anything inside the `if / else if / else` of `step()`** (story, place, flight). A statement added between two of its arms silently re-hangs the later arms on the new statement; that blacked out the world once (ZW-067). Add after the chain.

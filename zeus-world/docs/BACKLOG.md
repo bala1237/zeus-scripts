@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-067.**
+- **Next number: ZW-068.**
 
 ## Open
 
@@ -77,6 +77,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-064 | Bug | The battle shows no soldiers | High (proposed) | Works again for the owner 27 Nov 2026 after he checked again; no code changed, cause not found | 27 Nov 2026, owner |
 | ZW-065 | Enhancement | Open world: a volume control | Medium (proposed) | Shipped 28 Nov 2026; waiting for the owner's ear | 28 Nov 2026, owner |
 | ZW-066 | Enhancement | Zeya's lines for the open world's journey | Medium (proposed) | Recorded and built into the world 29 Nov 2026 (nine clips, 612 ElevenLabs credits; a Tell the story button); waiting for the owner's eye and ear | 29 Nov 2026, owner |
+| ZW-067 | Bug | Open world goes black after Zeya's narration was added | High | Fix shipped 29 Nov 2026; reproduced and confirmed fixed here, waiting for the owner | 29 Nov 2026, owner |
 
 ## Closed
 
@@ -769,3 +770,11 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Not built:** playing the clips in the world (the "Tell the story" button, the timing to the shots, the world's sound dipping under her).
 - **Owner, 29 Nov 2026:** "build it into the world and lemme check". **Built:** a **Tell the story** button on the world's controls (beside Sound and Volume). The journey goes back to the start of the road and Zeya's nine lines fall at their places over one lap; the world's sound drops under her and comes back. Press again ("Stop Zeya") to stop her. "by herself" sets her to tell it every 10, 20 or 30 minutes; it starts at "only when asked". From the control room she is heard in OBS and the control room's copy runs along in silence. The Volume slider sets her too.
 - **Checked:** the button reaches a stand-in for OBS; her first line starts as the story reaches Riverbend; all nine fire in one lap and the telling ends when the lap does; Stop stops her. **Not checked:** how she sounds, and whether each line meets its picture: the start of each line within its place was set by arithmetic from the clips' lengths (the Falls line and "Olympus" are meant to land on their cuts). Waiting for his eye and ear.
+
+### ZW-067: The open world is black
+
+- **Reported:** 29 Nov 2026, by the owner, with a picture of the control room minutes after ZW-066 was published: the Open world tab all black, the controls still there, the button reading "Stop Zeya".
+- **Cause (mine, from ZW-066):** the line that runs Zeya's narration was put between the "story" case and the "place" case of the camera's three-way choice in `step()` in `world.js`. That detached the other two cases from the first and attached them to the new line. In story mode the camera then also ran the "flight" case with no flight set, which threw an error on every frame. Nothing was drawn and the dark curtain stayed down. It was black from the moment the page loaded, not only after pressing the button, on the page with controls and in OBS alike.
+- **Why the tests passed:** they checked that her lines fired and that orders arrived, not that the picture was still being drawn or that the page was free of errors.
+- **Fixed:** the line is after the three-way choice, with a note saying it must stay there.
+- **Checked:** reproduced here (711 errors in twelve seconds, curtain stuck), then after the fix no errors, the curtain opening, the story's clock running, from the story and from a place. `livetest.mjs` now fails if any page throws an error at any time, and checks that the curtain opens during a telling.

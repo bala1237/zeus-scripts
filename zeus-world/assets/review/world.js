@@ -109,9 +109,10 @@ function apply(pose, t) { const k = pose.shake || 0; camera.position.set(pose.p[
 let lastT = 0;
 function step(t) { const dt = Math.min(0.1, Math.max(0, t - lastT)); lastT = t; dir.clock += dt;
   if (dir.mode === 'story') { dir.storyAt += dt; dir.pose = cine.story(dir.storyAt); }
-  voice?.update(dir.storyAt, dir.mode === 'story'); if (voice && every > 0 && !voice.telling && !SHOT && (quiet += dt) > every * 60) tellStory();
   else if (dir.mode === 'place') dir.pose = cine.place(dir.key, dir.clock);
   else { const u = Math.min(1, dir.clock / dir.sec); dir.pose = cine.flight(dir.from, dir.to, u); if (u >= 1) { const f = dir.then; dir.then = null; f && f(); } }
+  // Zeya's lines, and her telling the story by herself. This must come after the three-way choice above, never inside it (ZW-067).
+  voice?.update(dir.storyAt, dir.mode === 'story'); if (voice && every > 0 && !voice.telling && !SHOT) { quiet += dt; if (quiet > every * 60) tellStory(); }
   apply(dir.pose, t); people?.subject(dir.mode === 'story' ? dir.pose.subject || null : null); people?.update(t, dt, camera.position); sound?.update(camera.position, dt); }
 let frameNo = 0;
 function frame(t) { for (const f of tickers) f(t); frameNo++; aimSun(); sun.shadow.needsUpdate = true; const nx = upcoming(); land.update(camera.position, false, nx ? { x: nx.p[0], y: nx.p[1], z: nx.p[2] } : null); trees.update(camera.position); animals?.update(camera.position); built.update(camera.position, focus); renderer.render(scene, camera);
