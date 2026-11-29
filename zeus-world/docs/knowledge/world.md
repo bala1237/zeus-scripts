@@ -242,6 +242,14 @@ Two causes made near crowns look like broken glass, and both are fixed in `world
 
 The crowns are now evenly lit, which also makes them flatter and a little brighter than before. If more depth is wanted, raise the share of the model's own normal in `round()`.
 
+## The mill's water (ZW-078, `millWater` in `worldlife.js`)
+
+- **The frame.** Everything hangs from the wheel's own group (`hang`): the origin is the axle, y is up, the trough lies along -z and ends at z = -1.0 with its water 2.2 m above the axle, the river's surface is 1.84 m below the axle, the wheel's radius is 1.9 m. The wheel turns at 0.55 radians a second so that the side under the trough goes down.
+- **A flat sheet of water vanishes seen edge-on.** The pour is four bands (front, back, two sides); the water on the wheel is a skin plus a band along each edge; the curtains to the river are three planes one way and three the other.
+- **Built-in materials only** (`MeshBasicMaterial`, `PointsMaterial`), because the world uses a logarithmic depth buffer and fog, which a hand-written shader has to be taught and these already know. The running of the water is one small picture of streaks, cloned, slid along by `offset.y`.
+- **The drops** are four hundred and twenty points moved in JavaScript each frame: born on the rim with the rim's own speed, pulled down by gravity, gone at the river.
+- **To see it,** take a large close still from the side and from the trough's end; at the size of the ordinary place stills it cannot be judged.
+
 ## The story's shots off the road (ZW-054 item 4)
 
 A story line whose anchor is not on the road uses `at(x, z)` in `cinecam.js` (a point with a fixed direction). Such shots have no `who`, so the newcomer is hidden for them. Chapters that begin far from the last one start with `fade: true`; the land there is made ready during the last five seconds of the shot before (`upcoming()` in `world.js`). The story is now 19 shots.

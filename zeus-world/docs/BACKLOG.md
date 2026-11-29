@@ -88,7 +88,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-075 | Brainstorm | The game loop: Bolts, community buildings and the Top 20, statues, the catalogue, Super Fans and passports, Kings and Queens, and how the stream's details reach the world | High | Decided by the owner 29 Nov 2026 (`GAME-LOOP.md`, section 6). Building to follow in the order of section 8; nothing built yet | 29 Nov 2026, owner |
 | ZW-076 | Bug | The water does not look real or flowing; the waterfall the same | High | Fix shipped 29 Nov 2026, judged on stills; movement waits for the owner | 29 Nov 2026, owner |
 | ZW-077 | Bug | A flicker: the picture jumps in the control room | High | Cause found in the owner's recording and fixed 30 Nov 2026 (the control room's bar changing height); waiting for his eye | 30 Nov 2026, owner |
-| ZW-078 | Enhancement | The mill wheel turns but the water takes no part in it | Medium (proposed) | In discussion with the owner 30 Nov 2026; nothing built | 30 Nov 2026, owner |
+| ZW-078 | Enhancement | The mill wheel turns but the water takes no part in it | Medium (proposed) | Shipped 30 Nov 2026, judged on stills; movement waits for the owner | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -905,3 +905,10 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Raised:** 30 Nov 2026, by the owner, the first of his tweaks "to make it real": "the wheel rotates, but the water is not pulled into the feel. lets discuss".
 - **As it is:** the wheel is a model that turns at a fixed rate with its paddles dipping in the river. The river's surface passes it unchanged: no splash where the paddles go in, no water carried up and falling off them, no churned water or wake behind.
 - **In discussion.** Nothing built.
+- **Offered:** make the present wheel convincing, or add a chute. **Owner:** "i guess we already have chute and if water falls from it, thats the right way and the wheel wet. lets have it lively and calm".
+- **He was right:** the mill model has a trough on posts that ends over the wheel, with a strip of still water in it. The wheel already turned the right way for water arriving from above.
+- **Built** (`millWater` in `worldlife.js`): water running along the trough; the pour off its end onto the wheel, with body from every side; a skin of water riding down on the paddles; curtains falling from the lower paddles to the river; about four hundred drops shed by the turning wheel; rings of foam where it lands; the wheel's wood darker and with a sheen.
+- **How it went:** the first version was in the right place but could hardly be seen: a single flat sheet (invisible from the side) and small sparse drops. Seen in two large close stills taken for the purpose; the second version was judged on three more.
+- **Not checked:** the movement and the liveliness, which only he can see. The wheel still turns at its old calm rate.
+- **Noticed, not done:** the trough starts in mid-air four metres from the wheel, fed by nothing. A real one runs back to the bank upstream. That needs the model changed.
+- **No sound yet** for the mill.

@@ -27,7 +27,58 @@ export async function createLife({ scene, built, places, heightAt, tickers }) {
   // ---------- the mill wheel: its own model, hung where the mill's frame expects it, turning with the stream
   if (spots.mill) { const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder); const g = await loader.loadAsync('./models/country_mill-wheel.glb').catch(() => null);
     if (g) { const m = spots.mill, hang = new THREE.Group(), wheel = g.scene; wheel.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; }); wheel.position.y = -2.0; const axle = new THREE.Group(); axle.add(wheel); hang.add(axle);
-      hang.position.copy(P.set(2.59, 1.99, 0.4).applyAxisAngle(UP, m.ry)).add(new THREE.Vector3(m.x, m.y, m.z)); hang.rotation.y = m.ry; scene.add(hang); tickers.push((t) => { axle.rotation.x = -t * 0.55; }); } }
+      hang.position.copy(P.set(2.59, 1.99, 0.4).applyAxisAngle(UP, m.ry)).add(new THREE.Vector3(m.x, m.y, m.z)); hang.rotation.y = m.ry; scene.add(hang); tickers.push((t) => { axle.rotation.x = -t * 0.55; });
+      millWater(hang, wheel); } }
+  // ---------- the water that drives the mill wheel (ZW-078). The mill has a trough on posts that ends over the wheel. Water runs along
+  // it, pours off its end onto the wheel, rides down in the paddles and is shed into the river, where it churns. The wheel's wood is wet.
+  // Everything here hangs from the wheel's frame: its middle is the axle; y is up; the trough lies along -z, ending at z = -1.0, its
+  // water 2.16 m above the axle; the river's surface is 1.84 m below the axle; the wheel is 1.9 m in radius and turns so that the side
+  // under the trough goes down (as the axle's turning above, -0.55 a second).
+  function millWater(hang, wheel) { const R = 1.9, HW = 0.28 /* half the width of the water on the wheel */, LIP = [2.2, -1.0], RIVER = -1.84, SPIN = 0.55;
+    /* wet wood: darker, and with a sheen */
+    wheel.traverse((o) => { if (o.isMesh) { o.material = o.material.clone(); o.material.color.multiplyScalar(0.7); o.material.roughness = Math.min(o.material.roughness ?? 1, 0.38); } });
+    let sd = 5; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    /* a picture of falling water: a thin veil with many bright streaks in it. It tiles top to bottom, and is slid along to make the water run. */
+    const streaks = (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 256; const x = c.getContext('2d'); x.fillStyle = 'rgba(255,255,255,0.2)'; x.fillRect(0, 0, 64, 256);
+      for (let i = 0; i < 170; i++) { const px = r() * 64, len = 30 + r() * 130, py = r() * 256, a = 0.3 + r() * 0.7, w = 1 + r() * 4; for (const oy of [0, -256, 256]) { const g = x.createLinearGradient(0, py + oy, 0, py + oy + len); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.3, `rgba(255,255,255,${a})`); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(px, py + oy, w, len); } }
+      const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t; })();
+    const runs = [], water = (rep, speed, opacity, alphaMap = null) => { const map = streaks.clone(); map.needsUpdate = true; map.repeat.set(1, rep); runs.push([map, speed]); return new THREE.MeshBasicMaterial({ map, alphaMap, color: 0xeaf6fb, transparent: true, opacity, depthWrite: false, side: THREE.DoubleSide }); };
+    /* a band of water between two lines of points, its picture running from the first points to the last */
+    const band = (A, B, mat, order = 4) => { const n = A.length, pos = [], uv = [], idx = []; for (let k = 0; k < n; k++) { pos.push(...A[k], ...B[k]); uv.push(0, 1 - k / (n - 1), 1, 1 - k / (n - 1)); if (k) { const q = (k - 1) * 2; idx.push(q, q + 1, q + 2, q + 1, q + 3, q + 2); } }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); const m = new THREE.Mesh(g, mat); m.renderOrder = order; m.frustumCulled = false; hang.add(m); return m; };
+    /* 1. the water in the trough, running towards the wheel */
+    { const body = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 3.2), new THREE.MeshStandardMaterial({ color: 0x2f6f7c, roughness: 0.15, metalness: 0 })), run = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 3.2), water(1.6, 0.6, 0.8));
+      for (const [o, dy] of [[body, 0], [run, 0.008]]) { o.rotation.x = -Math.PI / 2; o.position.set(0, LIP[0] + dy, LIP[1] - 1.6); hang.add(o); } run.renderOrder = 3;
+      /* the model's own strip of water in the trough is a flat bright blue; its two ends showed under ours, so each is covered */
+      for (const z of [LIP[1] + 0.01, LIP[1] - 3.21]) { const cap = new THREE.Mesh(new THREE.PlaneGeometry(0.58, 0.12), new THREE.MeshStandardMaterial({ color: 0x2f6f7c, roughness: 0.2, metalness: 0, side: THREE.DoubleSide })); cap.position.set(0, LIP[0] - 0.05, z); hang.add(cap); } }
+    /* 2. the pour: off the trough's end along the curve of falling water, onto the wheel. It has a front, a back and two sides, so that it has body from every side. */
+    { const N = 9, V0 = 0.95, FALL = 0.34, path = (k, off) => { const tt = k / N * FALL; return [LIP[0] + 0.02 - 4.9 * tt * tt, LIP[1] - 0.05 + V0 * tt + off]; }, line = (x, off) => Array.from({ length: N + 1 }, (_, k) => { const [y, z] = path(k, off); return [x, y, z]; }), m = water(0.45, 2.0, 0.95);
+      band(line(-HW, 0.07), line(HW, 0.07), m); band(line(-HW, -0.07), line(HW, -0.07), m); band(line(-HW, -0.07), line(-HW, 0.07), m); band(line(HW, -0.07), line(HW, 0.07), m); }
+    /* 3. the water riding down on the wheel: a skin over the paddles on the side that goes down, and along both of its edges */
+    { const N = 22, arc = (rad, x, t0, t1) => Array.from({ length: N + 1 }, (_, k) => { const th = t0 + (t1 - t0) * k / N; return [x, rad * Math.cos(th), -rad * Math.sin(th)]; });
+      const up = water(1.2, 0.5, 0.75), low = water(1.0, 0.5, 0.4);
+      band(arc(R + 0.03, -HW, 0.42, 1.75), arc(R + 0.03, HW, 0.42, 1.75), up); band(arc(R + 0.03, -HW, 1.75, 2.75), arc(R + 0.03, HW, 1.75, 2.75), low);
+      for (const x of [-HW - 0.06, HW + 0.06]) { band(arc(R - 0.3, x, 0.42, 1.75), arc(R + 0.03, x, 0.42, 1.75), up); band(arc(R - 0.3, x, 1.75, 2.75), arc(R + 0.03, x, 1.75, 2.75), low); } }
+    /* 4. the water leaving the wheel: curtains falling from the lower paddles to the river, fading in from above so that they have no top edge */
+    { const fade = (() => { const c = document.createElement('canvas'); c.width = 8; c.height = 64; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 0, 64); g.addColorStop(0, '#000'); g.addColorStop(0.55, '#aaa'); g.addColorStop(1, '#fff'); x.fillStyle = g; x.fillRect(0, 0, 8, 64); return new THREE.CanvasTexture(c); })();
+      const m = water(0.8, 2.4, 0.85, fade), col = (x0, z0, x1, z1, top) => band([[x0, top, z0], [x0, RIVER, z0]], [[x1, top, z1], [x1, RIVER, z1]], m);
+      for (const x of [-HW, 0, HW]) col(x, -1.95, x, -0.7, -0.35);   /* seen from the side */
+      for (const z of [-1.75, -1.3, -0.9]) col(-HW - 0.05, z, HW + 0.05, z, -0.6); }   /* seen from the front */
+    /* 5. drops: they leave the paddles on the side going down, keep the rim's speed, and fall to the river */
+    const DROPS = 420, pos = new Float32Array(DROPS * 3), d = []; for (let i = 0; i < DROPS; i++) d.push({ t: Infinity });
+    const dotTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'), g = x.createRadialGradient(16, 16, 0, 16, 16, 16); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.5, 'rgba(255,255,255,0.7)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 32, 32); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+    const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); const drops = new THREE.Points(dg, new THREE.PointsMaterial({ map: dotTex, color: 0xf2fbff, size: 0.15, sizeAttenuation: true, transparent: true, opacity: 0.95, depthWrite: false })); drops.frustumCulled = false; drops.renderOrder = 5; hang.add(drops);
+    /* th: how far round from the top, towards the trough's side (0 the top, 1.57 the side, 3.14 the bottom). Some splash where the pour lands; most leave between the side and the bottom. */
+    const born = (q) => { const th = r() < 0.3 ? 0.35 + r() * 0.5 : 0.9 + r() * 2.0, rr = R - r() * 0.3, sp = SPIN * rr; q.x = (r() * 2 - 1) * (HW + 0.05); q.y = rr * Math.cos(th); q.z = -rr * Math.sin(th); q.vy = -Math.sin(th) * sp + (th < 0.9 ? r() * 1.1 : -r() * 0.3); q.vz = -Math.cos(th) * sp + (r() - 0.5) * 0.5; q.vx = (r() - 0.5) * 0.5; q.t = 0; };
+    /* 6. where it lands: flat rings of foam on the river under the wheel, opening and fading one after another */
+    const foamTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); for (let i = 0; i < 300; i++) { const a = r() * 6.283, rad = 10 + r() * 46, px = 64 + Math.cos(a) * rad, py = 64 + Math.sin(a) * rad, sz = 3 + r() * 8, g = x.createRadialGradient(px, py, 0, px, py, sz); g.addColorStop(0, `rgba(255,255,255,${0.35 + r() * 0.6})`); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(px - sz, py - sz, sz * 2, sz * 2); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+    const foam = []; for (let i = 0; i < 8; i++) { const f = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: foamTex, transparent: true, opacity: 0, depthWrite: false, color: 0xf6fcff })); f.rotation.x = -Math.PI / 2; f.position.set((i % 3 - 1) * 0.3, RIVER + 0.04 + i * 0.002, -0.5 - (i % 4) * 0.45); f.renderOrder = 3; hang.add(f); foam.push({ f, ph: i / 8, turn: i * 1.3 }); }
+    let last = 0;
+    tickers.push((t) => { const dt = Math.min(0.05, Math.max(0, t - last)); last = t; for (const [map, speed] of runs) map.offset.y = t * speed;
+      for (let i = 0; i < DROPS; i++) { const q = d[i]; if (q.t === Infinity) { if (r() < dt * 1.8) born(q); else { pos[i * 3 + 1] = -99; continue; } }
+        q.t += dt; q.vy -= 9.8 * dt; q.x += q.vx * dt; q.y += q.vy * dt; q.z += q.vz * dt; if (q.y < RIVER) { q.t = Infinity; pos[i * 3 + 1] = -99; continue; } pos[i * 3] = q.x; pos[i * 3 + 1] = q.y; pos[i * 3 + 2] = q.z; }
+      dg.attributes.position.needsUpdate = true;
+      for (const o of foam) { const u = (t * 0.33 + o.ph) % 1, sc = 1.0 + 2.6 * u; o.f.scale.set(sc, sc, 1); o.f.rotation.z = o.turn + t * 0.15; o.f.material.opacity = 0.9 * Math.sin(Math.PI * u) ** 1.3; } }); }
 
   // ---------- smoke: one cloud of points for every hearth. Each puff's place is worked out in the shader from its hearth and its age.
   const hearths = [...spots.huts.map((h) => [h.x, heightAt(h.x, h.z) + 3.95, h.z, 1]), ...built.lamps.filter((l) => l.kind === 'fire' && l.size).map((l) => [l.x, l.y + 0.6, l.z, 0.8])];
