@@ -99,7 +99,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-086 | Enhancement | One voice at a time: the tour asks the co-host app (Creator Studio) before every line, and obeys its cut and hush | High | Built 30 Nov 2026; failed the owner's test with the app (both voices at once); replaced by ZW-087 | 30 Nov 2026, owner (brief from the Creator Studio session) |
 | ZW-087 | Enhancement | One sound desk: the co-host app plays every voice, the tour's recordings too; the world talks to it over one bus | High | Built 30 Nov 2026; tested here without the app; waiting for the owner's test with the app | 30 Nov 2026, owner (brief from the Creator Studio session) |
 | ZW-088 | Enhancement | The bus: every message sent carries the client id the stream was opened with | Medium | Done 30 Nov 2026 | 30 Nov 2026, owner (from the Creator Studio session) |
-| ZW-089 | Enhancement | Ten statues for the level 50s of the owner's room, each with her name shown | High | The names setting built 30 Nov 2026; island agreed; test statue made (41 credits) and shown to the owner; waiting for his verdict and the five names | 30 Nov 2026, owner |
+| ZW-089 | Enhancement | Ten statues for the level 50s of the owner's room, each with her name shown | High | The names setting built 30 Nov 2026; island agreed; five statues made (211 credits), on bases with nameplates after his picture, no ranking; shown on the study page; waiting for his verdict; the island not started | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -1057,4 +1057,15 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Still to decide:** how each statue is made (the owner's pictures need made-to-order statues; one test bust proposed, to be priced before any spend; not yet approved); the five names in order with a few words about each; marble and gold for all, or colour for the first; where exactly the island lies.
 - **The owner, 30 Nov 2026:** "lets do it. test one first. 2. i agree. different colors". So: one test statue approved; the ladder of ranks agreed; **each statue in its own colours**, not all in marble and gold.
 - **The test statue made 30 Nov 2026** (`assets/models/royal_bust_test.glb`, concept in `assets/concepts/royal_bust_test.png`, how and with what words in `assets/PROMPTS.md`): a bust of a woman in ivory marble with a wreath of roses and trim in rose gold, on a carved pedestal. **Cost: 41 credits** (6 for the concept picture, 35 for the model); 3,009 left of 3,050. The file is 4.8 MB with 124,000 triangles and 2K textures. Shown to the owner on the study page (`statues.html?set=real`, `&cam=face`). The carving holds up close: hair, wreath, the folds and the gilded trim.
-- **State:** the test bust is with the owner. No statue and no island in the world yet.
+- **The owner, 30 Nov 2026:** "go ahead with the other four". Then, while they were being made, a picture of a statue on a base with a nameplate ("check the bases and name and how this looks": a stepped stone base with gold bands, a navy disc with a gold rim under the figure, a black plate with a gold double border reading a title, the name large, and a line beneath), and: "we don't have to have ranking".
+- **The other four made 30 Nov 2026**, each from its own concept picture, each in its own colours (words and settings in `assets/PROMPTS.md`; concept pictures in `assets/concepts/royal_*.png`):
+  - `royal_sapphire`: a bust with a sapphire diadem, blue mantle and silver, on a carved pedestal.
+  - `royal_emerald`: a standing figure in an emerald gown with lilies and a laurel wreath.
+  - `royal_amethyst`: a standing queen with crown, sceptre and a long purple cape.
+  - `royal_crimson`: an empress on a throne with lions, in a crimson mantle, on a stepped dais carved with lightning.
+  - The test bust is now `royal_rose`.
+  - **Cost:** 4 concept pictures at 6 = 24; one redone (the empress's crown had a cross on it, which does not belong in this world) = 6; 4 models at 35 = 140. **170 credits; 211 for all five; 2,839 left.**
+- **No ranking on show.** Each statue has a title from its colour (Crimson Empress, Amethyst Queen, Emerald Queen, Sapphire Queen, Rose Queen), the name the owner types, and the line "ROYAL SUPPORTER · ZEUS WORLD". The "Statue names" setting now labels each place with its statue's title, not a number.
+- **The base and nameplate built after his picture** (`assets/review/royalstatue.js`): stepped cut-stone base with gold bands, a disc in the statue's colour with a gold rim, a black plate with a gold double border and a gold scroll at each end. The base sizes itself to the figure's foot. Shown on the study page: `statues.html?set=court` (all five), `&one=crimson|amethyst|emerald|sapphire|rose` (one), `&cam=plate` (its plate).
+- **Checked:** stills of all five together and four singly, and a plate close up; no errors. Not in the world yet.
+- **State:** five statues, bases and nameplates are with the owner on the study page. No island in the world yet.

@@ -16,6 +16,7 @@ import { createLife } from './worldlife.js';
 import { createSound } from './worldsound.js';
 import { createVoice } from './worldvoice.js';
 import { royals } from './royals.js';
+import { STATUES } from './royalstatue.js';
 import { createBus, mountBusPanel } from './studiobus.js';
 import { TOUR, LOOKS_CHECKED } from './zeyatour.js';
 import { TIMES } from './zeyatimes.js';
@@ -117,7 +118,7 @@ window.worldGo = go; window.worldStory = backToStory; window.worldLight = setAir
 // this computer, Story and the place buttons steer the world in OBS as well as here.
 /* The names on the island's statues (ZW-089): ten places, typed here, kept by the browser, sent to the picture in OBS. The statues are not
    in the world yet; the names are ready for them (window.__world.royals), and assets/review/statues.html shows them on its plaques. */
-function drawRoyals() { const box = $('royalRows'); if (!box) return; const list = royals.list(); if (!box.children.length) list.forEach((_, i) => { const l = document.createElement('label'), inp = document.createElement('input'); l.style.cssText = 'display:flex;align-items:center;gap:6px;font-weight:500'; l.append(`${i + 1}`, inp); inp.maxLength = royals.LEN; inp.placeholder = i === 0 ? 'the greatest' : 'name'; inp.autocomplete = 'off'; inp.style.cssText = 'flex:1;min-width:0;font:inherit;padding:6px 8px;border-radius:6px;border:1px solid #3a4660;background:#141a26;color:#fff';
+function drawRoyals() { const box = $('royalRows'); if (!box) return; const list = royals.list(); if (!box.children.length) list.forEach((_, i) => { const l = document.createElement('label'), inp = document.createElement('input'); l.style.cssText = 'display:flex;align-items:center;gap:6px;font-weight:500'; const t = STATUES[i] ? STATUES[i].title.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()) : `Statue ${i + 1}`, cap = document.createElement('span'); cap.textContent = t; cap.style.cssText = 'flex:0 0 118px;opacity:.9'; l.append(cap, inp); inp.maxLength = royals.LEN; inp.placeholder = STATUES[i] ? 'her name' : 'not made yet'; inp.autocomplete = 'off'; inp.style.cssText = 'flex:1;min-width:0;font:inherit;padding:6px 8px;border-radius:6px;border:1px solid #3a4660;background:#141a26;color:#fff';
     const keep = () => { const all = [...box.querySelectorAll('input')].map((e) => e.value); if (royals.set(all)) tell({ cmd: 'royals', list: royals.list() }); drawRoyals(); }; inp.addEventListener('change', keep); inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') inp.blur(); e.stopPropagation(); /* typing a name must not steer the world (the number keys go to places) */ }); box.append(l); });
   [...box.querySelectorAll('input')].forEach((e, i) => { if (document.activeElement !== e) e.value = list[i]; }); const n = royals.named().length; if ($('royalCount')) $('royalCount').textContent = n ? `(${n} of ${royals.MAX})` : '(none yet)'; }
 drawRoyals();

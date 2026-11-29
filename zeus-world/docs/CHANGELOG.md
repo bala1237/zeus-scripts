@@ -4,6 +4,7 @@ What changed, when and why. Newest first. One entry per piece of work, in plain 
 
 ## 30 Nov 2026
 
+- **Five statues for the island's court (ZW-089).** Each made to order in its own colours: the Crimson Empress on her throne, the Amethyst, Emerald and Sapphire Queens, and the Rose Queen. Each stands on a stepped stone base with gold bands and a black-and-gold nameplate, after the owner's picture. No ranking is shown. 211 credits in all. On the study page; not in the world yet.
 - **The first statue made to order (ZW-089).** A test bust for the island's court, in marble and rose gold, generated for 41 credits. On the study page only; not in the world yet.
 - **Statue names (ZW-089).** A new setting in the open world's panel: ten places for the names on the island's statues, typed by the owner, kept, and sent to OBS. The statues and the island are not built yet.
 - **The bus names itself in every message (ZW-088).** Each message to the co-host app now carries the id of the connection it belongs to, so the app can match them up.

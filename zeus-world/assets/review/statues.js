@@ -7,6 +7,7 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { royals } from './royals.js';
+import { STATUES, royalStatue } from './royalstatue.js';
 
 const q = new URLSearchParams(location.search), SET = q.get('set') || 'styles', DUSK = q.get('light') === 'dusk';
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = DUSK ? 0.95 : 1.05; document.body.appendChild(renderer.domElement);
@@ -54,14 +55,18 @@ if (SET === 'styles') { tag = 'Three ways to make one   ·   A  white marble    
   const live = SkeletonUtils.clone(woman.scene); live.position.set(-3.7, 0, 2.6); live.rotation.y = 0.5; live.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } }); scene.add(live);   /* a living person, for size */
   for (let i = -3; i <= 3; i++) tree(i * 6.5 + 2, -10 - (i % 2) * 2, 1.5 + (i % 2) * 0.2);
   camera.position.set(0, 4.4, 19); camera.lookAt(0, 3.5, 0);
-} else if (SET === 'real') { tag = 'The test statue, made to order  ·  rank 5: a bust in marble and rose gold';
-  /* the first statue made for this (30 Nov 2026): a concept picture, then a 3D model from it. On the catalogue's plinth, with a name. ?cam=face for her face */
-  const bust = (await load('royal_bust_test')).scene; bust.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } });
-  const base = plinth.scene.clone(true), k = 2.1; base.scale.setScalar(k); base.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } }); scene.add(base); const top = PB.max.y * k; bust.position.y = top; bust.scale.setScalar(0.92); scene.add(bust);
-  const w = (PB.max.x - PB.min.x) * k * 0.66, pl = plaque(NAMES[4] === '—' ? 'HER NAME' : NAMES[4], w, w * 0.42, false); pl.position.set((PB.min.x + PB.max.x) / 2 * k, top * 0.56, PB.max.z * k + 0.03); scene.add(pl);
-  const live = SkeletonUtils.clone(woman.scene); live.position.set(-3.4, 0, 2.4); live.rotation.y = 0.6; live.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } }); scene.add(live);
-  for (let i = -3; i <= 3; i++) tree(i * 6.5 + 3, -10 - (i % 2) * 2, 1.6 + (i % 2) * 0.2);
-  if (q.get('cam') === 'face') { camera.fov = 26; camera.updateProjectionMatrix(); camera.position.set(2.2, top + 3.3, 7.5); camera.lookAt(0, top + 2.6, 0); } else { camera.position.set(3.5, 4.6, 15); camera.lookAt(0, 3.4, 0); }
+} else if (SET === 'court') { tag = 'The five statues, each in her own colours  ·  no ranking shown  ·  the names are examples until yours are typed';
+  /* the statues made to order (30 Nov 2026), each on its base with its nameplate. ?one=crimson|amethyst|emerald|sapphire|rose shows one close; &cam=plate its plate */
+  const typedAny = typed.some(Boolean), EX = ['SORAYA', 'QUEEN ARIA', 'LADY SELENE', 'MAYA ROSE', 'NOVA'], one = q.get('one'), list = STATUES.filter((d) => !one || d.key === one), made = [];
+  for (const d of list) made.push(await royalStatue(loader, d, typedAny ? typed[STATUES.indexOf(d)] : EX[STATUES.indexOf(d)]));
+  const court = new THREE.Mesh(new THREE.CircleGeometry(60, 72), new THREE.MeshStandardMaterial({ color: 0xb9ad94, roughness: 0.95 })); court.rotation.x = -Math.PI / 2; court.position.y = 0.03; court.receiveShadow = true; scene.add(court);
+  if (one) { const m = made[0]; scene.add(m.group); const live = SkeletonUtils.clone(woman.scene); live.position.set(-m.width * 0.75, 0, m.width * 0.5); live.rotation.y = 0.6; live.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } }); scene.add(live);
+    for (let i = -3; i <= 3; i++) tree(i * 7 + 3, -13 - (i % 2) * 2, 1.9);
+    if (q.get('cam') === 'plate') { camera.fov = 30; camera.updateProjectionMatrix(); camera.position.set(m.width * 0.5, 2.1, m.width * 1.6); camera.lookAt(0, 1.7, 0); } else { camera.position.set(m.width * 0.55, m.height * 0.62, m.height * 2.3 + m.width); camera.lookAt(0, m.height * 0.5, 0); } }
+  else { /* the empress in the middle and furthest back, the others either side of her, turned a little inwards */
+    const spots = [[0, -8, 0], [-8.5, -3.5, 0.3], [8.5, -3.5, -0.3], [-14.5, 2.5, 0.5], [14.5, 2.5, -0.5]]; made.forEach((m, i) => { m.group.position.set(spots[i][0], 0, spots[i][1]); m.group.rotation.y = spots[i][2]; scene.add(m.group); });
+    for (let i = -5; i <= 5; i++) tree(i * 7, -22 - (i % 2) * 2, 2.1); const live = SkeletonUtils.clone(woman.scene); live.position.set(-4, 0, 6); live.rotation.y = 0.4; live.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } }); scene.add(live);
+    camera.fov = 34; camera.updateProjectionMatrix(); camera.position.set(0, 6.5, 33); camera.lookAt(0, 4.4, -3); }
 } else if (SET === 'walk') { tag = 'The ten along a walk  ·  five each side of a paved way, names facing in';
   const way = new THREE.Mesh(new THREE.PlaneGeometry(9, 76), new THREE.MeshStandardMaterial({ color: 0xe6dfd0, roughness: 0.9 })); way.rotation.x = -Math.PI / 2; way.position.set(0, 0.03, -26); way.receiveShadow = true; scene.add(way);
   for (let i = 0; i < 10; i++) { const side = i % 2 ? 1 : -1, row = Math.floor(i / 2), s = statue({ name: NAMES[i], make: q.get('make') || 'marble', on: 'plinth', clip: POSES[i][0], at: POSES[i][1] }); s.position.set(side * 8.2, 0, -row * 14); s.rotation.y = -side * 0.5; scene.add(s); tree(side * 13.5, -row * 14 - 7, 1.5); }
