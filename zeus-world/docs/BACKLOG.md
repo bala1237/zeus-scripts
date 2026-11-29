@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-080.**
+- **Next number: ZW-081.**
 
 ## Open
 
@@ -90,6 +90,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-077 | Bug | A flicker: the picture jumps in the control room | High | Cause found in the owner's recording and fixed 30 Nov 2026 (the control room's bar changing height); waiting for his eye | 30 Nov 2026, owner |
 | ZW-078 | Enhancement | The mill wheel turns but the water takes no part in it | Medium (proposed) | Shipped 30 Nov 2026, judged on stills; movement waits for the owner | 30 Nov 2026, owner |
 | ZW-079 | Enhancement | The river should be seen to flow; fish in it, and fish jumping | Medium (proposed) | Shipped 30 Nov 2026, judged on stills; movement waits for the owner | 30 Nov 2026, owner |
+| ZW-080 | Enhancement | River as heavy, fast water; the waterfall after the owner's picture | High | In progress 30 Nov 2026 | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -921,3 +922,12 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Built, the flow:** the river is half as fast again; long bands of lighter and darker water slide downstream; flecks of foam travel with them; the lines of the current are twice as strong. These are in the water's colour, so they show at a distance too.
 - **Built, the fish** (`worldlife.js`): a shoal of thirty-six dark fish under the surface, noses upstream, holding against the current, on the stretch of river nearest the camera; and three silver fish that take turns to jump clear and fall back, each with a ring of ripples where it left the water and another where it lands, every few seconds.
 - **Not checked:** the movement of any of it. The fish are a simple shape made in code (body, tail, back fin), half a metre long; whether they pass close up is for the owner to say.
+
+### ZW-080: Heavy river water, and a proper waterfall
+
+- **Reported:** 30 Nov 2026, by the owner, after ZW-079: "the river still doesn't look like its flowing. it looks like frozen river. i did see fish, but hardly any. also the waterfall is very basic. before we do any changes, lets review some images and select how it has to be." He sent four pictures of waterfalls ("i looked for 3d waterfalls") and asked for river pictures from the internet.
+- **Shared with him:** six links by look (photo sites refuse downloads from the build machine, so links, not pictures). **He chose:** for the river, "Realistic, heavier water" (fast, turbulent); for the waterfall, "choose one from the image i have attached and lets get it done". Chosen: his third picture, a tall single fall in a real-time render, with a great cloud of mist and a white pool. The other three are long-exposure photographs, whose silk does not exist in moving water.
+- **Why it looked frozen:** the flow was running (its values were read from the page and advance every frame), but everything that moved was fine detail: ripples, thin streaks, a few flecks. At the distances the camera keeps, that reads as still.
+- **Built, the river:** large torn streaks of pale aerated water and white water, in the water's own colour, carried downstream faster in the middle than at the banks; stretches of rapids and of smoother water; a ragged white edge along each bank; half as fast again. Boulders in the stream every forty metres or so, wet at the waterline, each with a wake of foam drawn out behind it and a collar of white round it.
+- **Built, the fall:** three sheets one in front of another, each with its own pattern and pace, so it has depth; whiter and denser; a slow cloud of mist at the foot, far larger than before; a white turning pool with rings going out.
+- **Fish:** not yet changed (he saw "hardly any").

@@ -92,6 +92,7 @@ export function createLand({ scene, tickers, trees, workers = Math.max(2, Math.m
   //   a river MOVES ONE WAY: all three layers of ripples travel downstream, at different speeds, drawn out along the current. Before,
   //   they went three different ways, which is a pond in a breeze;
   //   looking straight down into a river you see the bed; across it you see the sky.
+  const time = { value: 0 }, dim = { value: 1 } /* how bright white water is: 1 by day, less at dusk and night; set by the weather through fallMat.uniforms.uDim, which is this same object */; tickers.push((t) => { time.value = t; });
   function water(color, speed, rough, ns, flow = [1, 0.6], banks = false) { const m = new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: 0, normalMap: ripple, normalScale: new THREE.Vector2(ns, ns), envMapIntensity: 1.5, transparent: true, opacity: 0.95 });
     const u = { uA: { value: new THREE.Vector2() }, uB: { value: new THREE.Vector2() }, uC: { value: new THREE.Vector2() } };
     m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, u);
@@ -106,23 +107,48 @@ export function createLand({ scene, tickers, trees, workers = Math.max(2, Math.m
       : '( texture2D( normalMap, mat2( 0.92, 0.39, -0.39, 0.92 ) * vNormalMapUv + uC ) * 0.2 + texture2D( normalMap, mat2( 0.8, -0.6, 0.6, 0.8 ) * vNormalMapUv * 0.37 + uA ) * 0.3 + texture2D( normalMap, mat2( -0.28, 0.96, -0.96, -0.28 ) * vNormalMapUv * 0.113 + uB ) * 0.5 )');
       // a river (banks): `across` is 0 at a bank and 1 in midstream
       if (banks) { sh.vertexShader = 'attribute float across; varying float vAcross;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vAcross = across;');
-        sh.fragmentShader = 'varying float vAcross;\n' + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
-          { float ed = smoothstep( 0.0, 0.55, vAcross );
-            // pale and clear in the shallows by each bank
-            diffuseColor.rgb = mix( vec3( 0.30, 0.52, 0.46 ), diffuseColor.rgb, ed ); diffuseColor.a *= mix( 0.45, 1.0, ed );
-            // looking down, the water is clear and the bed shows; looking along it, it is a mirror
-            float fr = pow( 1.0 - abs( dot( normalize( vViewPosition ), normalize( vNormal ) ) ), 2.2 ); diffuseColor.a *= mix( 0.62, 1.0, fr );
-            // lines of the current: long thin streaks of light foam carried downstream in the middle of the stream
-            float st = texture2D( normalMap, vNormalMapUv * vec2( 2.9, 0.16 ) + uC * vec2( 0.0, 1.9 ) ).r * 0.55 + texture2D( normalMap, vNormalMapUv * vec2( 6.1, 0.31 ) + uC * vec2( 0.0, 2.6 ) + 0.4 ).g * 0.45;
-            diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 0.86, 0.93, 0.93 ), smoothstep( 0.56, 0.70, st ) * ed * 0.5 );
-            /* What shows that water is moving is not its ripples but what it carries (ZW-079): long bands of lighter and darker water sliding
-               downstream, and scattered flecks of foam going with them, quicker in the middle of the stream than by the banks. These are
-               in the water's own colour, so they are seen from far off too, where the ripples have been flattened. */
-            float band = texture2D( normalMap, vNormalMapUv * vec2( 0.55, 0.045 ) + uC * vec2( 0.0, 0.55 ) + 0.21 ).g; diffuseColor.rgb *= 0.86 + 0.3 * band;
-            float fl = texture2D( normalMap, vNormalMapUv * vec2( 3.7, 0.9 ) + uC * vec2( 0.0, 1.5 ) + 0.63 ).r * 0.5 + texture2D( normalMap, vNormalMapUv * vec2( 7.9, 1.7 ) + uC * vec2( 0.0, 1.15 ) + 0.17 ).g * 0.5;
-            diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 0.95 ), smoothstep( 0.69, 0.725, fl ) * ed * 0.5 );   /* at 0.665 and 0.7 the river seen from above was white with it, like rapids */
-            // flecks of foam drifting along each bank
-            float fm = texture2D( normalMap, vNormalMapUv * 2.3 + uC * 1.6 ).r * 0.6 + texture2D( normalMap, vNormalMapUv * 5.1 + uC * 0.9 ).g * 0.4; diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 0.94 ), smoothstep( 0.58, 0.72, fm ) * ( 1.0 - smoothstep( 0.03, 0.34, vAcross ) ) * 0.8 ); }`); } };
+        /* The river as heavy, fast water (ZW-080; the owner's choice of look: turbulent, working water, not a calm sheet).
+           What is drawn on top of the ripples, in the water's own colour so that it reads from far off:
+             - turbulence: long torn streaks of aerated water, paler and greener than the deep water;
+             - white water: foam where the turbulence is strongest, more of it in some stretches than others, as a real river has
+               rapids and glides; and a ragged line of it along each bank;
+             - it is carried downstream quicker in the middle than by the banks. A picture slid at different speeds side by side would
+               shear and smear, so it is drawn twice, each copy starting over every few seconds half a beat apart, and the two are
+               cross-faded: each is replaced before it has had time to stretch. (The usual way to draw flowing water.) */
+        sh.uniforms.uT = time; sh.uniforms.uDim = dim;
+        sh.fragmentShader = `varying float vAcross; uniform float uT; uniform float uDim; float gFoam = 0.0; float gAir = 0.0;
+          float rh( vec2 p ) { vec3 q = fract( vec3( p.xyx ) * 0.1031 ); q += dot( q, q.yzx + 33.33 ); return fract( ( q.x + q.y ) * q.z ); }   /* not the usual sin() one: far down the river the numbers are in the thousands, where sin() loses its fine digits and the pattern turns to blocks */
+          float rn( vec2 p ) { vec2 i = floor( p ), f = fract( p ); f = f * f * ( 3.0 - 2.0 * f ); return mix( mix( rh( i ), rh( i + vec2( 1.0, 0.0 ) ), f.x ), mix( rh( i + vec2( 0.0, 1.0 ) ), rh( i + vec2( 1.0, 1.0 ) ), f.x ), f.y ); }
+          float rf( vec2 p ) { float v = 0.0, a = 0.5; for ( int i = 0; i < 4; i++ ) { v += a * rn( p ); p = p * 2.03 + vec2( 3.1, 1.7 ); a *= 0.5; } return v; }
+          /* the water's surface pattern at a point that has been carried for a while: torn streaks, long in the direction of flow */
+          vec2 churn( vec2 q ) { float big = clamp( ( rf( q * vec2( 2.6, 0.5 ) ) - 0.30 ) / 0.34, 0.0, 1.0 ), fine = clamp( ( rf( q * vec2( 9.0, 2.2 ) + 4.7 ) - 0.30 ) / 0.34, 0.0, 1.0 ); return vec2( big, big * 0.6 + fine * 0.4 ); }   /* this noise lies between about 0.3 and 0.64; it is stretched to 0..1 here so that the thresholds below mean what they say */
+        ` + sh.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+          { float ed = smoothstep( 0.0, 0.55, vAcross ), spd = 0.4 + 0.6 * ed;
+            const float BEAT = 5.0, RUN = 0.34;   /* each copy lives five seconds; the middle of the stream runs 0.34 of the picture's units a second, about three metres */
+            float p1 = fract( uT / BEAT ), p2 = fract( uT / BEAT + 0.5 ), w1 = 1.0 - abs( 2.0 * p1 - 1.0 );
+            vec2 here = vNormalMapUv, c1 = churn( here - vec2( 0.0, RUN * spd * BEAT * ( p1 - 0.5 ) ) + vec2( 0.0, floor( uT / BEAT ) * 1.73 ) ), c2 = churn( here - vec2( 0.0, RUN * spd * BEAT * ( p2 - 0.5 ) ) + vec2( 5.3, floor( uT / BEAT + 0.5 ) * 2.41 ) ), c = mix( c2, c1, w1 );
+            /* rapids and glides: stretches of the river a hundred metres long that are rougher or smoother */
+            float rough = smoothstep( 0.3, 0.75, rn( vec2( here.y * 0.085, 3.3 ) ) );
+            /* pale and clear in the shallows by each bank */
+            diffuseColor.rgb = mix( vec3( 0.30, 0.52, 0.46 ), diffuseColor.rgb, ed ); diffuseColor.a *= mix( 0.5, 1.0, ed );
+            /* looking down, the water is clear and the bed shows; looking along it, it is a mirror */
+            float fr = pow( 1.0 - abs( dot( normalize( vViewPosition ), normalize( vNormal ) ) ), 2.2 ); diffuseColor.a *= mix( 0.68, 1.0, fr );
+/* aerated water: paler and greener where it is torn */
+            gAir = smoothstep( 0.42, 0.72, c.x ) * ( 0.4 + 0.6 * rough ) * ed;
+            /* white water: where the turbulence is strongest; about a third of a rough stretch, a tenth of a smooth one */
+            float foam = smoothstep( 0.64 - 0.13 * rough, 0.78 - 0.13 * rough, c.y ) * ( 0.45 + 0.55 * rough );
+            /* and along each bank, a ragged edge of it */
+            foam = max( foam, smoothstep( 0.40, 0.56, c.y ) * ( 1.0 - smoothstep( 0.02, 0.30, vAcross ) ) * 0.9 );
+            /* foam is lace, not paint: holes and threads in it, carried along with it */
+            foam *= 0.5 + 0.5 * smoothstep( 0.32, 0.62, mix( rn( ( here - vec2( 0.0, RUN * spd * BEAT * ( p2 - 0.5 ) ) ) * vec2( 34.0, 9.0 ) + 9.1 ), rn( ( here - vec2( 0.0, RUN * spd * BEAT * ( p1 - 0.5 ) ) ) * vec2( 34.0, 9.0 ) ), w1 ) );
+            gFoam = foam; diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 0.5, 0.74, 0.72 ), gAir * 0.5 ); diffuseColor.a = max( diffuseColor.a, foam * 0.97 ); }`).replace('#include <opaque_fragment>', `
+          { /* A smooth river's look is nearly all mirror, so what was painted into its colour hardly showed (the first try at this). Foam
+               is not a mirror: it is white, lit by the sun and the sky like chalk. So it goes on top of the finished water. */
+            /* its brightness is the day's (uDim), not worked out from the lights: dividing the lit colour by the water's colour to
+               get the light back came out nearly black, and the foam was there but could not be seen. */
+            outgoingLight = mix( outgoingLight, vec3( 0.42, 0.66, 0.64 ) * uDim, gAir * 0.45 );
+            outgoingLight = mix( outgoingLight, vec3( 0.93, 0.96, 0.96 ) * uDim, gFoam ); }
+          #include <opaque_fragment>`); } };
     tickers.push((t) => { const fx = t * speed * flow[0], fy = t * speed * flow[1]; u.uC.value.set(fx, fy);
       if (banks) { u.uA.value.set(fx * 0.55, fy * 0.55); u.uB.value.set(fx * 1.25 + t * 0.006, fy * 1.25); }   // all downstream: the swells slower, the glitter faster
       else { u.uA.value.set(-t * speed * 0.7, t * speed * 0.45); u.uB.value.set(t * speed * 0.3, -t * speed * 0.5); } }); return m; }
@@ -140,34 +166,42 @@ export function createLand({ scene, tickers, trees, workers = Math.max(2, Math.m
   for (let i = 0; i < RF.length; i++) { const p = RF[i], a = RF[Math.max(0, i - 1)], b = RF[Math.min(RF.length - 1, i + 1)], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l, w = p[2] + 2.5;
     rp.push(p[0] + nx * w, p[3], p[1] + nz * w, p[0], p[3], p[1], p[0] - nx * w, p[3], p[1] - nz * w); ruv.push(0, p[4] / 9, w / 9, p[4] / 9, w * 2 / 9, p[4] / 9); rac.push(0, 1, 0); rno.push(0, 1, 0, 0, 1, 0, 0, 1, 0); for (let q = 0; q < 3; q++) rta.push(-nx, 0, -nz, -1); if (i) { const k = (i - 1) * 3; ri.push(k, k + 1, k + 3, k + 1, k + 4, k + 3, k + 1, k + 2, k + 4, k + 2, k + 5, k + 4); } }
   const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(rp, 3)); rg.setAttribute('uv', new THREE.Float32BufferAttribute(ruv, 2)); rg.setAttribute('across', new THREE.Float32BufferAttribute(rac, 1)); rg.setAttribute('normal', new THREE.Float32BufferAttribute(rno, 3)); rg.setAttribute('tangent', new THREE.Float32BufferAttribute(rta, 4)); rg.setIndex(ri);
-  const rivMat = water(0x2b7072, 0.13, 0.2, 0.26, [0, -1], true); /* a river is smoother than a sea: at 0.55 it was a choppy lake */ rivMat.side = THREE.DoubleSide; const riv = new THREE.Mesh(rg, rivMat); riv.receiveShadow = true; riv.renderOrder = 1; scene.add(riv);
+  const rivMat = water(0x1e5d5f, 0.2, 0.18, 0.42, [0, -1], true); /* a river is smoother than a sea: at 0.55 it was a choppy lake */ rivMat.side = THREE.DoubleSide; const riv = new THREE.Mesh(rg, rivMat); riv.receiveShadow = true; riv.renderOrder = 1; scene.add(riv);
   // white water: a sheet of falling streaks over every steep stretch, strongest at the cliff
-  const fallMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uT: wind, uFog: { value: new THREE.Color(0xa9c8e6) }, uDen: { value: 0.00013 }, uDim: { value: 1 } },
-    vertexShader: '#include <common>\n#include <logdepthbuf_pars_vertex>\nvarying vec2 vUv; varying float vK; varying float vD; attribute float k; void main() { vUv = uv; vK = k; vec4 mv = modelViewMatrix * vec4( position, 1.0 ); vD = -mv.z; gl_Position = projectionMatrix * mv;\n#include <logdepthbuf_vertex>\n}',
+  const fallMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uT: wind, uFog: { value: new THREE.Color(0xa9c8e6) }, uDen: { value: 0.00013 }, uDim: dim },
+    vertexShader: '#include <common>\n#include <logdepthbuf_pars_vertex>\nvarying vec2 vUv; varying float vK; varying float vD; varying float vL; attribute float k; attribute float lay; void main() { vUv = uv; vK = k; vL = lay; vec4 mv = modelViewMatrix * vec4( position, 1.0 ); vD = -mv.z; gl_Position = projectionMatrix * mv;\n#include <logdepthbuf_vertex>\n}',
     fragmentShader: `#include <logdepthbuf_pars_fragment>
-varying vec2 vUv; varying float vK; varying float vD; uniform float uT; uniform vec3 uFog; uniform float uDen; uniform float uDim;
+varying vec2 vUv; varying float vK; varying float vD; varying float vL; uniform float uT; uniform vec3 uFog; uniform float uDen; uniform float uDim;
       float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); } float n(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
       void main() {
 #include <logdepthbuf_fragment>
  // Falling water (ZW-076) is not an even sheet. It comes down in ropes and veils: thick white strands with thinner blue-grey water
         // between them, in pulses, as more and less goes over the lip; fine spray rides on it; and its edges are ragged, not ruled.
-        float x = vUv.x, y = vUv.y;
-        float ropes = n( vec2( x * 9.0, y * 0.55 - uT * 2.1 ) );                                   // the thick strands, slow to change across
-        float veil = n( vec2( x * 34.0 + ropes * 2.0, y * 1.5 - uT * 3.6 ) );                      // thinner threads, pushed about by the strands
-        float fine = n( vec2( x * 95.0, y * 4.2 - uT * 6.0 ) ) * 0.6 + n( vec2( x * 210.0, y * 9.0 - uT * 9.5 ) ) * 0.4;   // spray
-        float pulse = n( vec2( x * 2.2, y * 0.22 - uT * 1.25 ) );                                  // more water, less water
+        float x = vUv.x, y = vUv.y, tm = uT * ( 1.0 + 0.24 * vL ); float xx = x * ( 1.0 + 0.3 * vL ) + vL * 3.7;   /* each sheet has its own pattern and falls at its own pace */
+        float ropes = n( vec2( xx * 9.0, y * 0.55 - tm * 2.1 ) );                                   // the thick strands, slow to change across
+        float veil = n( vec2( xx * 34.0 + ropes * 2.0, y * 1.5 - tm * 3.6 ) );                      // thinner threads, pushed about by the strands
+        float fine = n( vec2( xx * 95.0, y * 4.2 - tm * 6.0 ) ) * 0.6 + n( vec2( xx * 210.0, y * 9.0 - tm * 9.5 ) ) * 0.4;   // spray
+        float pulse = n( vec2( xx * 2.2, y * 0.22 - tm * 1.25 ) );                                  // more water, less water
         float d = ropes * 0.42 + veil * 0.3 + fine * 0.28; d = d * ( 0.72 + 0.56 * pulse );
         float rag = ( n( vec2( y * 1.3 - uT * 2.4, 3.0 ) ) - 0.5 ) * 0.12, edge = smoothstep( 0.0, 0.2, x + rag ) * smoothstep( 1.0, 0.8, x - rag );
-        float a = clamp( vK * edge * ( 0.3 + 1.45 * d ), 0.0, 0.985 );
+        float a = clamp( vK * edge * ( 0.42 + 1.7 * d ), 0.0, 0.985 );
         vec3 c = mix( vec3( 0.46, 0.64, 0.76 ), vec3( 0.80, 0.90, 0.95 ), smoothstep( 0.25, 0.5, d ) ); c = mix( c, vec3( 1.0 ), smoothstep( 0.46, 0.72, d ) );
         float f = 1.0 - exp(-uDen * uDen * vD * vD); gl_FragColor = vec4(mix(c * uDim, uFog, f), a); }` });
-  const wk = []; for (let i = 0; i < R.length; i++) { const p = R[i], a = R[Math.max(0, i - 1)], b = R[Math.min(R.length - 1, i + 1)], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l, s = THREE.MathUtils.smoothstep(Math.max(steep(i), steep(Math.max(0, i - 1)), steep(Math.min(R.length - 1, i + 1))), 0.05, 0.5), w = (p[2] + 1.5) * (1 + 0.9 * s);   // the sheet spreads to nearly twice the river's width where it falls
-    const fx = dx / l * 1.6 * s, fz = dz / l * 1.6 * s; wp.push(p[0] + nx * w + fx, p[3] + 0.35, p[1] + nz * w + fz, p[0] - nx * w + fx, p[3] + 0.35, p[1] - nz * w + fz); wuv.push(0, p[4] / 9 + p[3] / 5, 1, p[4] / 9 + p[3] / 5); wk.push(s, s); if (i) { const k = (i - 1) * 2; wi.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
-  const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.Float32BufferAttribute(wp, 3)); wg.setAttribute('uv', new THREE.Float32BufferAttribute(wuv, 2)); wg.setAttribute('k', new THREE.Float32BufferAttribute(wk, 1)); wg.setIndex(wi);
+  const wk = [], wl = []; for (let L = 0; L < 3; L++) for (let i = 0; i < R.length; i++) { const p = R[i], a = R[Math.max(0, i - 1)], b = R[Math.min(R.length - 1, i + 1)], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l, s = THREE.MathUtils.smoothstep(Math.max(steep(i), steep(Math.max(0, i - 1)), steep(Math.min(R.length - 1, i + 1))), 0.05, 0.5), w = (p[2] + 1.5) * (1 + 0.9 * s);   // the sheet spreads to nearly twice the river's width where it falls
+    /* three sheets: the one against the rock, and two in front of it, each a little further out, narrower and thinner */
+    const out = 1.6 + L * 1.5, fx = dx / l * out * s, fz = dz / l * out * s, wL = w * (1 - 0.14 * L * s), kL = L && s < 0.2 ? 0 : s * (1 - 0.22 * L); wp.push(p[0] + nx * wL + fx, p[3] + 0.35 + L * 0.15, p[1] + nz * wL + fz, p[0] - nx * wL + fx, p[3] + 0.35 + L * 0.15, p[1] - nz * wL + fz); wuv.push(0, p[4] / 9 + p[3] / 5, 1, p[4] / 9 + p[3] / 5); wk.push(kL, kL); wl.push(L, L); if (i) { const k = (L * R.length + i - 1) * 2; wi.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } }
+  const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.Float32BufferAttribute(wp, 3)); wg.setAttribute('uv', new THREE.Float32BufferAttribute(wuv, 2)); wg.setAttribute('k', new THREE.Float32BufferAttribute(wk, 1)); wg.setAttribute('lay', new THREE.Float32BufferAttribute(wl, 1)); wg.setIndex(wi);
   const white = new THREE.Mesh(wg, fallMat); white.renderOrder = 2; white.frustumCulled = false; scene.add(white);
   // mist at the foot of the falls: soft puffs that rise, spread and fade, one after another
   const puff = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, 'rgba(255,255,255,0.9)'); g.addColorStop(0.5, 'rgba(255,255,255,0.35)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
   const mist = []; for (let i = 0; i < 40; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puff, transparent: true, depthWrite: false, opacity: 0, color: 0xeaf4fa })); s.renderOrder = 3; scene.add(s); mist.push({ s, ph: i / 40, a: i * 2.399, r: 5 + (i * 37 % 23), low: i % 3 === 0 }); }
+  /* The foot of a great fall (ZW-080, after the owner's picture of one): a cloud of mist that hangs and drifts, far bigger than the
+     puffs above; and the pool, white and turning, with rings going out from where the water lands. */
+  const cloud = []; for (let i = 0; i < 26; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: puff, transparent: true, depthWrite: false, opacity: 0, color: 0xf2f7fa })); sp.renderOrder = 3; scene.add(sp); cloud.push({ s: sp, ph: i / 26, a: i * 2.399, r: 10 + (i * 53 % 34) }); }
+  const poolTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); let sd = 17; const rr = () => (sd = (sd * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 900; i++) { const a = rr() * 6.283, rad = rr() ** 0.7 * 120, px = 128 + Math.cos(a) * rad, py = 128 + Math.sin(a) * rad, sz = 4 + rr() * 14, g = x.createRadialGradient(px, py, 0, px, py, sz); g.addColorStop(0, `rgba(255,255,255,${(0.2 + rr() * 0.5) * (1 - rad / 128)})`); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(px - sz, py - sz, sz * 2, sz * 2); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const pools = []; for (let i = 0; i < 4; i++) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: poolTex, transparent: true, opacity: 0.9, depthWrite: false, color: 0xf6fbfd })); m.rotation.x = -Math.PI / 2; m.position.set(F.x, F.foot + 0.5 + i * 0.03, F.z); m.renderOrder = 2; m.frustumCulled = false; scene.add(m); pools.push({ m, ph: i / 4 }); }
+  tickers.push((t) => { for (const c of cloud) { const u = (t * 0.045 + c.ph) % 1, sc = 34 + 90 * u; c.s.position.set(F.x + Math.cos(c.a) * c.r * (0.5 + 1.5 * u) + 14 * u, F.foot + 6 + u * 62, F.z + Math.sin(c.a) * c.r * (0.5 + 1.5 * u)); c.s.scale.set(sc, sc, 1); c.s.material.opacity = 0.42 * Math.sin(Math.PI * u) ** 1.1; }
+    pools.forEach((p, i) => { if (i === 0) { p.m.scale.set(46, 46, 1); p.m.rotation.z = t * 0.12; return; } const u = (t * 0.16 + p.ph) % 1, sc = 14 + 60 * u; p.m.scale.set(sc, sc, 1); p.m.rotation.z = -t * 0.08 + i; p.m.material.opacity = 0.75 * (1 - u) ** 1.3; }); });
   // low: the boil at the foot, thick and quick; the rest: the mist that climbs
   tickers.push((t) => { for (const m of mist) { const u = (t * (m.low ? 0.19 : 0.11) + m.ph) % 1, up = m.low ? 9 : 40; m.s.position.set(F.x + Math.cos(m.a) * m.r * (0.4 + u * (m.low ? 1.6 : 1)), F.foot + 1.5 + u * up, F.z + Math.sin(m.a) * m.r * (0.4 + u * (m.low ? 1.6 : 1))); const sc = (m.low ? 10 : 16) + (m.low ? 26 : 52) * u; m.s.scale.set(sc, sc, 1); m.s.material.opacity = (m.low ? 0.7 : 0.5) * Math.sin(Math.PI * u) ** 1.2; } });
   return { update, settled, stats, integrate, ready, groundMat, fallMat, sea, river: riv, tiles };

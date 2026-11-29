@@ -242,6 +242,20 @@ Two causes made near crowns look like broken glass, and both are fixed in `world
 
 The crowns are now evenly lit, which also makes them flatter and a little brighter than before. If more depth is wanted, raise the share of the model's own normal in `round()`.
 
+## Heavy water: what finally made the river read as moving (ZW-080)
+
+The owner called the river "frozen" twice after changes that did move it. What was learned:
+
+- **Check that motion is running before redesigning it.** `renderer.properties.get(material).uniforms` read twice from the page a few seconds apart shows whether a shader's clock advances. It did. The fault was not a stopped clock.
+- **A smooth water's look is nearly all mirror.** Anything painted into its colour (`diffuseColor`) hardly shows: bands, flecks and streaks added there were invisible in stills and to the owner. Foam is not a mirror; it has to be laid over the finished, lit water. In the river's shader that is a `replace` on `#include <opaque_fragment>` that mixes `outgoingLight` towards white by a value (`gFoam`) worked out earlier in the shader.
+- **Do not work out the light on the foam** by dividing the lit colour by the water's colour: it came out near black and the foam, though present, could not be seen. Its brightness is the day's, the uniform `uDim`, one object shared with the fall (`dim` in `worldland.js`) and set by the weather.
+- **A diagnostic picture found it in one go** after three blind tries: for one render, make the shader output its own working values as colours (`outgoingLight = vec3( gAir, gFoam, … )`). Keep a copy of the file, render, put the copy back.
+- **Noise thresholds.** Four-octave value noise lies between about 0.3 and 0.64, mostly near 0.47. Thresholds written for 0 to 1 select almost nothing. `churn()` stretches it to 0..1 first.
+- **Noise far down a river.** The usual `fract(sin(dot(p, …)) * 43758.5)` hash loses its fine digits when the coordinates are in the thousands, and the pattern turns to blocks. The river uses a hash without `sin`.
+- **Different speeds side by side.** The middle of the stream runs faster than the banks. One picture slid at different speeds shears and smears, so it is drawn twice, each copy restarting every five seconds half a beat apart, cross-faded (`p1`, `p2`, `w1`).
+- **Rocks** (`worldlife.js`): boulders made in code every forty metres or so, kept clear of the ford, mill, jetty, harbour and boats, each with a wake (a sliding foam picture shown through a V-shaped mask) and a collar.
+- **The fall** is three sheets in one mesh (the attribute `lay`), each further out, with its own pattern and pace; a slow cloud of twenty-six large puffs; and a pool of four flat foam discs, one turning and three opening as rings.
+
 ## A river seen to flow, and its fish (ZW-079)
 
 - **Ripples do not show flow.** They only change how light glances off the water, and far water has them flattened (ZW-077). Flow is shown by what the water carries: in the river's shader (`worldland.js`), bands of lighter and darker water (the ripple picture sampled 0.55 across by 0.045 along, sliding at 0.55 of the current), flecks of foam (two samples, sliding at 1.5 and 1.15), and the current's lines. All are in the water's colour, so they are seen from the air too. Too many flecks and the river is rapids: the threshold is 0.69 to 0.725.
