@@ -242,6 +242,89 @@ Two causes made near crowns look like broken glass, and both are fixed in `world
 
 The crowns are now evenly lit, which also makes them flatter and a little brighter than before. If more depth is wanted, raise the share of the model's own normal in `round()`.
 
+## Heavy water: what finally made the river read as moving (ZW-080)
+
+The owner called the river "frozen" twice after changes that did move it. What was learned:
+
+- **Check that motion is running before redesigning it.** `renderer.properties.get(material).uniforms` read twice from the page a few seconds apart shows whether a shader's clock advances. It did. The fault was not a stopped clock.
+- **A smooth water's look is nearly all mirror.** Anything painted into its colour (`diffuseColor`) hardly shows: bands, flecks and streaks added there were invisible in stills and to the owner. Foam is not a mirror; it has to be laid over the finished, lit water. In the river's shader that is a `replace` on `#include <opaque_fragment>` that mixes `outgoingLight` towards white by a value (`gFoam`) worked out earlier in the shader.
+- **Do not work out the light on the foam** by dividing the lit colour by the water's colour: it came out near black and the foam, though present, could not be seen. Its brightness is the day's, the uniform `uDim`, one object shared with the fall (`dim` in `worldland.js`) and set by the weather.
+- **A diagnostic picture found it in one go** after three blind tries: for one render, make the shader output its own working values as colours (`outgoingLight = vec3( gAir, gFoam, … )`). Keep a copy of the file, render, put the copy back.
+- **Noise thresholds.** Four-octave value noise lies between about 0.3 and 0.64, mostly near 0.47. Thresholds written for 0 to 1 select almost nothing. `churn()` stretches it to 0..1 first.
+- **Noise far down a river.** The usual `fract(sin(dot(p, …)) * 43758.5)` hash loses its fine digits when the coordinates are in the thousands, and the pattern turns to blocks. The river uses a hash without `sin`.
+- **Different speeds side by side.** The middle of the stream runs faster than the banks. One picture slid at different speeds shears and smears, so it is drawn twice, each copy restarting every five seconds half a beat apart, cross-faded (`p1`, `p2`, `w1`).
+- **Rocks** (`worldlife.js`): boulders made in code every forty metres or so, kept clear of the ford, mill, jetty, harbour and boats, each with a wake (a sliding foam picture shown through a V-shaped mask) and a collar.
+- **The fall** is three sheets in one mesh (the attribute `lay`), each further out, with its own pattern and pace; a slow cloud of twenty-six large puffs; and a pool of four flat foam discs, one turning and three opening as rings.
+
+## What Blossom Falls does that ours does not (ZW-084)
+
+The owner's own scene (`assets/review/blossom/`, see `live.md`) looks more real than our falls, river, fish and birds. Its code was read to find out why. In short: **it draws each thing with a shader written for that thing, and it works motion out; we patch a general material and slide a picture.**
+
+**Still water (`scene/water.js`).**
+- The surface's height is worked out at every dot of the screen from moving noise, and the normal is taken from three such heights side by side. So the ripples really travel and change shape. Ours slides one fixed ripple picture three ways.
+- The second layer of noise is pushed about by the first (the usual name is domain warping). That is what stops it looking like a pattern.
+- Rings spread from each place a veil lands and from round the boulder: a sine of the distance, less a clock, fading with distance. The fall's positions are handed to the water for this. Ours has none.
+- Colour: shallow to deep by distance from the falls, plus a shimmer of light on the bed in the shallows.
+- The sky's reflection is mixed in by hand by the angle of view (more towards the horizon), and there are two sun glints: a broad soft one and a very sharp one that sparkles.
+- Foam: a solid white core where each veil lands, and round it a wider ring broken up by drifting noise; a collar round the boulder.
+- The sheet itself heaves a little (the points are moved up and down).
+
+**Falling water (`scene/waterfalls.js`).**
+- Each veil is a finely divided ribbon (22 by 34), not a strip: it rolls back over the lip, arcs outward, flares a quarter wider by the bottom, and bulges in the middle across its width like a pillow. Ours is a two-point-wide strip.
+- The ribbon's points surge in and out as it falls, most in the middle of the drop.
+- The streaks speed up downward (the downward number is raised to a power below 1), in three layers at three speeds, the second pushed about by the first.
+- The edges are feathered by noise, so no veil has a straight side.
+- Thick in the middle of its width, thin at the sides; thin water is see-through blue-green, thick water white. White at the lip and whiter still at the foot.
+- A second, faster, fainter ribbon a little further out on the big veils.
+- 92 mist puffs weighted to the big veils, and spray as points.
+
+**Fish (`scene/fish.js`).** A modelled body with back fin, side fins and a forked tail that wags, coloured point by point as koi and trout. A jumper spends a third of its cycle in the air on an arc, tail going fast, then swims back under water to where it started. A ring spreads where it leaves and where it lands, and droplets fly in arcs. Others only swim, under the surface. Ours are plain shapes.
+
+**Birds (`scene/birds.js`).** A flock on a path; each beats its wings for a while, then glides.
+
+**The river (`scene/river.js`).** Faster in the middle than at the banks, turquoise in the middle to emerald at the banks, foam streaks along the current, white wakes behind boulders. Close to what ZW-080 does, but again in its own shader.
+
+**What to take, in order:** the veils (ribbon shape, speeding up, feathered edges, thin-to-thick colour); the pool (worked-out waves, rings from the veils, the two sun glints, foam cores); the fish and the birds; then the river and the sea. Our water must keep three things his does not need: the log depth buffer, the fog, and the flattening of ripples with distance (ZW-077), because our camera goes from 2 m to 2 km.
+
+## The Falls of Zeus, rebuilt (ZW-081)
+
+A wide fall of 36 m in seven veils into a calm turquoise pool, after the owner's picture. Stills: `?shot&place=falls&at=3`.
+
+**Where things are.** The falls have their own frame, made in `worldgen.js` (`FALLS`, given to the world by `falls()`): `u` is metres downstream of the lip, `v` metres across; `fx, fz` is the way the water goes and `nx, nz` the way across, so a point is `x + fx*u + nx*v`. Everything at the falls (land, water, plants, boulders, camera) is placed in that frame. `bowlAt(x, z)` gives `u`, `v` and `t`: below 0 in the pool, 0 at the shore, about 1 some 20 m outside it.
+
+**The land (`worldgen.js`).**
+- `levels()` finds the old steepest drop (the cliff's edge, `iOut`), takes the lip four river points upstream (`iLip`, about 100 m), and sets the points between to the pool's level (lip's level less 36). So the river's levels read: high, pool, then down the cliff as before.
+- `waterLevelAlong(along, carve)`: the level steps at the lip (it does not slope across the 22 m between two river points). With `carve` the pool counts as high ground. **This matters:** the river cuts a valley 260 m wide towards its level; with the pool's true level the whole plateau round it was dished out and there was no wall.
+- `height()` then shapes, in order: the shelf above the lip (the river spreads from its own width to 62 m either side over 55 m, under 0.8 m of water, with the lip left standing proud between the veils); the pool's floor; the wall (36 m in about 3 m at the lip, in about 17 m at the sides); and a rim of rock where the land outside is lower than the pool (the cliff's edge), with a gap for the river.
+- The pool is on a shelf at the cliff top and not at the cliff's foot because the cliff is 150 m high: a 36 m fall at the bottom would have meant cutting a ravine 110 m deep back through the plateau, through the High Sanctuary. The Sanctuary is 80 m upstream of the lip and 48 m to the side, untouched.
+- `wet()` (pool and shelf): no forest, no lone trees (`worldworker.js` asks `wetAt`). The pool's bed is coloured pale stone, which also keeps grass off it (grass grows only on green ground). The wall is tinted moss green in patches and given less of the rock surface.
+
+**The water (`worldland.js`, after the river).**
+- The river's ribbon is left out from 50 m above the lip to the pool's outlet; the old white sheet is switched off there.
+- The shelf and the pool are flat sheets using `water()` in its calm (sea) form. The pool's colour is given point by point (`vertexColors`, four numbers a point so that the shore is clearer than the middle): no picture needed.
+- The veils: one strip each, two sheets deep, following the curve of falling water (level at the lip, then down as the square of the distance). They use a copy of the white-water material with `VEIL` defined, which makes them lace. **A copy of a `ShaderMaterial` copies its numbers:** the clock (`uT`) and the day's brightness (`uDim`) have to be pointed back at the shared ones, or the copy stands still.
+- **The white water's pattern travels towards larger values of its second texture number.** So that number must grow downstream and downhill. On the cliff and the rapids it grew upstream from ZW-076 until this was found: the water ran uphill, and nobody could see it in stills.
+- `THREE.MathUtils.smoothstep(x, min, max)` gives nonsense if `min` is larger than `max` (unlike this project's own `smooth(a, b, v)`, which may be given either way round). The pool first came out white for that reason.
+- Boulders are made here (lumpy balls, grey, darker at the waterline) because the catalogue's rock models are brown.
+
+**The planting (`worldplaces.js`).** A catalogue bush is a small tree on a disc of earth, about a metre across. On the wall they are used three to five times that size and set into the ground by a third to a half of their size, so only the green shows. From across the pool, oleander (red flowers on green) and broom (yellow) blur to brown, so the wall is nearly all myrtle and fern; oleander is kept for the shore.
+
+**Not there:** the blossom tree and water lilies of the owner's picture (no models).
+
+## A river seen to flow, and its fish (ZW-079)
+
+- **Ripples do not show flow.** They only change how light glances off the water, and far water has them flattened (ZW-077). Flow is shown by what the water carries: in the river's shader (`worldland.js`), bands of lighter and darker water (the ripple picture sampled 0.55 across by 0.045 along, sliding at 0.55 of the current), flecks of foam (two samples, sliding at 1.5 and 1.15), and the current's lines. All are in the water's colour, so they are seen from the air too. Too many flecks and the river is rapids: the threshold is 0.69 to 0.725.
+- **Fish** are in `worldlife.js`, and need the camera (`createLife({ …, camera })`): they live on the stretch of river nearest it and are hidden beyond 420 m. A fish is a shape made in code (a stretched ball, a flattened cone for the tail, a small fin), nose along +x. The shoal is one instanced mesh of thirty-six, noses upstream. The three jumpers follow an arc for about a second, pitched along it, with a ring where they leave and where they land.
+- A place on the river is `at(s, across)`: `s` counts the river's own points (about 60 m apart), `across` is -1 to 1 between the banks. Downstream is whichever end of the list is lower.
+
+## The mill's water (ZW-078, `millWater` in `worldlife.js`)
+
+- **The frame.** Everything hangs from the wheel's own group (`hang`): the origin is the axle, y is up, the trough lies along -z and ends at z = -1.0 with its water 2.2 m above the axle, the river's surface is 1.84 m below the axle, the wheel's radius is 1.9 m. The wheel turns at 0.55 radians a second so that the side under the trough goes down.
+- **A flat sheet of water vanishes seen edge-on.** The pour is four bands (front, back, two sides); the water on the wheel is a skin plus a band along each edge; the curtains to the river are three planes one way and three the other.
+- **Built-in materials only** (`MeshBasicMaterial`, `PointsMaterial`), because the world uses a logarithmic depth buffer and fog, which a hand-written shader has to be taught and these already know. The running of the water is one small picture of streaks, cloned, slid along by `offset.y`.
+- **The drops** are four hundred and twenty points moved in JavaScript each frame: born on the rim with the rim's own speed, pulled down by gravity, gone at the river.
+- **To see it,** take a large close still from the side and from the trough's end; at the size of the ordinary place stills it cannot be judged.
+
 ## The story's shots off the road (ZW-054 item 4)
 
 A story line whose anchor is not on the road uses `at(x, z)` in `cinecam.js` (a point with a fixed direction). Such shots have no `who`, so the newcomer is hidden for them. Chapters that begin far from the last one start with `fade: true`; the land there is made ready during the last five seconds of the shot before (`upcoming()` in `world.js`). The story is now 19 shots.

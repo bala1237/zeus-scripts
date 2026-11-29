@@ -5,7 +5,7 @@ import { preview } from 'vite';
 import { TOUR } from './review/zeyatour.js';
 const { chromium } = createRequire(import.meta.url)('playwright'); const out = process.argv[2] || 'looks', only = process.argv[3];
 const server = await preview({ root: 'review', build: { outDir: '../dist' }, preview: { port: 4179 } });
-const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); const p = await b.newPage({ viewport: { width: 640, height: 360 } });
+const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); const p = await b.newPage({ viewport: { width: 960, height: 540 } });
 p.on('pageerror', (e) => console.log('PAGE ERROR:', e.message.slice(0, 200)));
 await p.goto('http://localhost:4179/world.html?ui=0&sound=0&tell=0', { timeout: 0 }); await p.waitForFunction('window.__world?.lookFor', null, { timeout: 900000, polling: 2000 });
 for (const pl of TOUR) { if (only && pl.key !== only) continue; let first = true;

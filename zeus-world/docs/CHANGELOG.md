@@ -2,6 +2,17 @@
 
 What changed, when and why. Newest first. One entry per piece of work, in plain language, with the backlog number where there is one. The commit history has the line-by-line detail.
 
+## 30 Nov 2026
+
+- **What Blossom Falls teaches, written down; and a prompt for building Zeus World in the same tool (ZW-084).** Why the owner's scene looks more real than ours (water, falls, fish, birds) is in `knowledge/world.md`. The prompt is `GEMINI-PROMPT.md`. Nothing in the picture changed.
+- **Blossom Falls: sound in the control room (ZW-083).** Its sound button was silent in the control room when OBS was not connected. It now plays on the page unless OBS is connected, when it plays in OBS.
+- **Blossom Falls, the owner's own scene, in the control room (ZW-082, part 1).** The waterfall scene he built himself is a new tab, shown as he made it. In OBS it shows only the picture; his views, lighting moods, sliders, sound and pause steer it from the browser. Checked by loading it and looking at a still; motion, sound and OBS wait for him.
+- **The Falls of Zeus rebuilt (ZW-081).** After the owner's picture: a wide green wall with seven white veils falling 36 m into a broad, calm, turquoise pool, with grey boulders, bushes on the wall and trees along the top. The pool lies on a shelf at the top of the great cliff; the river leaves it and goes on down the cliff as white water, so the falls are now in two leaps. New camera shots low across the pool. Also put right: the white water on the cliff and the rapids had been drawn running uphill. Checked in stills; motion waits for the owner.
+- **Heavy river water and a proper waterfall (ZW-080).** The owner chose "realistic, heavier water" and a tall fall with mist from his pictures. The river now has long streaks of white water and pale torn water carried downstream, rapids and smoother stretches, and boulders with foam wakes. The fall is three sheets deep, whiter, with a large slow cloud of mist and a churning pool. Many more fish, and more of them jumping, in front of the camera.
+- **The river flows, and has fish (ZW-079).** Bands of lighter and darker water and flecks of foam now travel downstream, so the current can be seen, near and far. A shoal of fish holds against the current under the surface, and every few seconds one jumps clear and falls back with a ring of ripples.
+- **The mill wheel is driven by water (ZW-078).** Water runs along the mill's trough, pours onto the wheel, rides down in the paddles and falls into the river in drops and curtains, with foam where it lands. The wheel's wood looks wet.
+- **The picture no longer jumps in the control room (ZW-077).** It was being resized whenever the top bar's message changed length.
+
 ## 29 Nov 2026
 
 - **Water and waterfall remade (ZW-076).** The river now mirrors the sky, runs one way with lines of foam on the current, and is clear looking down. The sea has natural chop in place of stripes. The waterfall comes down in white strands and pulses with spray, wider at the lip, with a boil of mist at its foot.

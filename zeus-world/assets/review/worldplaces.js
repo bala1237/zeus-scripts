@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { falls } from './worldgen.js';
 
 export async function createPlaces({ scene, heightAt, places, camps = [], river = [], roadside = [], onProgress = () => {} }) {
   const lamps = []; // where light comes from after dark: lanterns, braziers and altars, a lamp by each door, the travellers' fires (worldair.js draws them)
@@ -105,6 +106,21 @@ export async function createPlaces({ scene, heightAt, places, camps = [], river 
   { // the olive grove: old trees in rows, an oil press, a cart, jars
     const g = places.grove; for (let i = -4; i <= 4; i++) for (let j = -3; j <= 3; j++) { if (Math.abs(i) < 1 && Math.abs(j) < 1) continue; put('nature_tree_olive', g.x + i * 13 + (j % 2) * 4, g.z + j * 13 + ((i * 7 + j * 3) % 5) - 2, (i * 5 + j * 3) % 6, 0.85 + ((i * 3 + j * 7 + 20) % 5) * 0.06); }
     put('biz_olive-press_t1', g.x, g.z, 0.6); put('country_cart_hay', g.x + 9, g.z + 6, 2.2); put('decor_amphorae_t1_cluster', g.x - 6, g.z + 5, 1); put('decor_amphorae_t1_cluster', g.x - 7, g.z - 4, 2.5); put('country_hut_shepherd', g.x + 4, g.z - 58, 0.2); spots.farms.push({ x: g.x, z: g.z, ry: 0.6, k: 1, pen: [g.x + 20, g.z + 30], horse: [g.x + 12, g.z + 9] }); }
+  { /* The Falls of Zeus (ZW-081): the wall is green, as in the owner's picture. Bushes on the lip between the veils and clinging to the face,
+       more of them up the two side walls, flowering oleander by the water, and trees along the top. (The boulders are made in worldland.js:
+       the catalogue's rocks are brown, and these want to be grey.) u is metres downstream of the lip, v metres across (the falls' own frame, from worldgen). */
+    const F = falls(), fp = (u, v) => [F.x + F.fx * u + F.nx * v, F.z + F.fz * u + F.nz * v], P = F.foot; let sd = 97; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    const bush = () => (r() < 0.06 ? 'nature_bush_t1_oleander' : r() < 0.75 ? 'nature_bush_t1_myrtle' : 'nature_fern') /* nearly all myrtle and fern. Not broom: it is dry and yellow. And little oleander on the wall: its red flowers and green leaves blur to brown from across the pool; it is kept for the shore, where it is seen close */;
+    /* a bush is a small tree on a disc of earth: set into the ground by a part of its size so that the disc and the stem are hidden and only the green stands out of the wall */
+    const plant = (n, u, v, s, sink = 0.28) => { const xz = fp(u, v); put(n, xz[0], xz[1], r() * 6.28, s, heightAt(xz[0], xz[1]) - sink * s); };
+    const gaps = [[-F.fan - 6, -59]]; F.veils.forEach((q, i) => { const n = F.veils[i + 1]; gaps.push([q[0] + q[1], n ? n[0] - n[1] : F.fan + 6]); }); gaps[0][1] = F.veils[0][0] - F.veils[0][1];
+    for (const [a, b] of gaps) { const w = b - a, n = Math.max(2, Math.round(w / 1.5));
+      for (let k = 0; k < n; k++) plant(bush(), -4.2 - r() * 3.5, a + w * (k + r()) / n, 2.6 + r() * 2.2);                                  /* on the lip */
+      for (let k = 0; k < n * 6; k++) { const u = -3.2 + 3.1 * r() ** 0.8; plant(bush(), u, a + 0.6 + (w - 1.2) * r(), (2.2 + r() * 2.4) * (1 + 0.3 * u / 3.2), 0.45); }   /* down the face, smaller towards the water */ }
+    /* the side walls and the shore: bushes thick on the slopes, a boulder every so often at the water's edge, oleander beside it */
+    for (let k = 0; k < 190; k++) { const ang = (r() * 2 - 1) * 1.45, e = 1.04 + 0.28 * r() ** 1.3, u = Math.max(0.5, Math.cos(ang) * F.len * e), v = Math.sin(ang) * F.half * e * (u < 1 ? 1.1 : 1); if (Math.abs(v) < 18 && u > F.len * 0.8) continue; plant(e < 1.08 && r() < 0.6 ? 'nature_bush_t1_oleander' : bush(), u, v, 2.2 + r() * 2.8, 0.35); }
+    /* trees along the top, either side of the water and round the bowl */
+    for (let k = 0; k < 34; k++) { const side = k % 2 ? 1 : -1, u = -30 + 150 * r(), v = side * (F.half + 22 + 26 * r()), xz = fp(u, v); if (heightAt(xz[0], xz[1]) < P + 26) continue; put(r() < 0.45 ? 'nature_tree_plane' : r() < 0.7 ? 'nature_tree_holm-oak' : 'nature_tree_laurel', xz[0], xz[1], r() * 6.28, 0.8 + 0.4 * r()); } }
   { const r = places.ruins; put('country_ruin_temple', r.x, r.z, 0.5); put('nature_fern', r.x + 9, r.z + 4, 0, 1.4); put('nature_fern', r.x - 8, r.z - 6, 1, 1.3); put('nature_log_fallen', r.x - 4, r.z + 9, 0.8); }
   // travellers' camps beside the road: two logs and a fire
   for (const [x, z] of camps) { const g = heightAt(x, z); put('nature_log_fallen', x + 1.5, z + 0.4, 0.5, 0.42); put('nature_log_fallen', x - 1.3, z - 0.9, 2.3, 0.42); lamps.push({ x, y: g + 0.45, z, ground: g, kind: 'fire', size: 1.25 }); }

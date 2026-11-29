@@ -38,7 +38,7 @@ const built = await createPlaces({ scene, heightAt, places, camps, roadside, riv
 const cine = createCine({ heightAt, road: roadPath, riverPath: river().map((p) => [p[0], p[3], p[1]]), places });
 const rv = river(), air = await createAir({ scene, renderer, tickers, lamps: built.lamps, mistAt: rv.filter((p, i) => i % Math.max(1, Math.floor(rv.length / 70)) === 0).map((p) => [p[0], p[3], p[1]]), start: light }), sun = air.sun, dome = air.dome, aimSun = () => air.follow(camera.position, focus);
 const animals = q.get('animals') === '0' ? null : await createAnimals({ scene, heightAt, spots: built.spots, tickers });
-const life = q.get('life') === '0' ? null : await createLife({ scene, built, places, heightAt, tickers });
+const life = q.get('life') === '0' ? null : await createLife({ scene, built, places, heightAt, tickers, camera });
 await air.set(light); // again, so that what was made after the light (smoke) takes its colours
 // sound: on a page with controls it waits for the Sound button (a browser will not let a page make sound before a click); with ?ui=0, as a
 // browser source in OBS, it starts by itself. ?sound=0 never; ?vol=0.5 quieter.

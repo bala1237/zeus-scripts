@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-078.**
+- **Next number: ZW-085.**
 
 ## Open
 
@@ -88,6 +88,13 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-075 | Brainstorm | The game loop: Bolts, community buildings and the Top 20, statues, the catalogue, Super Fans and passports, Kings and Queens, and how the stream's details reach the world | High | Decided by the owner 29 Nov 2026 (`GAME-LOOP.md`, section 6). Building to follow in the order of section 8; nothing built yet | 29 Nov 2026, owner |
 | ZW-076 | Bug | The water does not look real or flowing; the waterfall the same | High | Fix shipped 29 Nov 2026, judged on stills; movement waits for the owner | 29 Nov 2026, owner |
 | ZW-077 | Bug | A flicker: the picture jumps in the control room | High | Cause found in the owner's recording and fixed 30 Nov 2026 (the control room's bar changing height); waiting for his eye | 30 Nov 2026, owner |
+| ZW-078 | Enhancement | The mill wheel turns but the water takes no part in it | Medium (proposed) | Shipped 30 Nov 2026, judged on stills; movement waits for the owner | 30 Nov 2026, owner |
+| ZW-079 | Enhancement | The river should be seen to flow; fish in it, and fish jumping | Medium (proposed) | Shipped 30 Nov 2026, judged on stills; movement waits for the owner | 30 Nov 2026, owner |
+| ZW-080 | Enhancement | River as heavy, fast water; the waterfall after the owner's picture | High | Shipped 30 Nov 2026, judged on stills; movement waits for the owner | 30 Nov 2026, owner |
+| ZW-081 | Enhancement | The waterfall redone completely, after the owner's picture of a wide fall into a turquoise pool | High | Built 30 Nov 2026; on the preview, waiting for the owner's check | 30 Nov 2026, owner |
+| ZW-082 | Enhancement | Bring the falls up to the owner's own "Blossom Falls" scene (blossom branch, lotus, leafy canopy on the wall, soft veils, drifting petals) | High | Part 1 built 30 Nov 2026 (his scene is a tab in the control room), waiting for his check; part 2 (the open world's falls in this look) not started | 30 Nov 2026, owner |
+| ZW-083 | Bug | Blossom Falls has no sound in the control room | High | Fixed 30 Nov 2026; confirmed by the owner ("sound works") | 30 Nov 2026, owner |
+| ZW-084 | Enhancement | Take the learning from Blossom Falls (water, fish, birds), and a prompt for building Zeus World in the same tool | High | Learning written down and prompt written 30 Nov 2026; applying it to the open world not started | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -898,3 +905,78 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Not checked:** by eye in a real browser window at his size.
 - **Checked, 30 Nov 2026:** with a short, a very long and a middling status message, at windows 1900, 1280 and 900 wide, the scene's height does not change. At 900 wide the one-line rule alone was not enough (the bar still re-wrapped), so the scene no longer follows the bar's height at all; it is set when the window is sized.
 - **Owner, 30 Nov 2026, after the fix:** "it looks awesome now". Taken as the flicker gone.
+
+### ZW-078: The mill wheel and the water
+
+- **Raised:** 30 Nov 2026, by the owner, the first of his tweaks "to make it real": "the wheel rotates, but the water is not pulled into the feel. lets discuss".
+- **As it is:** the wheel is a model that turns at a fixed rate with its paddles dipping in the river. The river's surface passes it unchanged: no splash where the paddles go in, no water carried up and falling off them, no churned water or wake behind.
+- **In discussion.** Nothing built.
+- **Offered:** make the present wheel convincing, or add a chute. **Owner:** "i guess we already have chute and if water falls from it, thats the right way and the wheel wet. lets have it lively and calm".
+- **He was right:** the mill model has a trough on posts that ends over the wheel, with a strip of still water in it. The wheel already turned the right way for water arriving from above.
+- **Built** (`millWater` in `worldlife.js`): water running along the trough; the pour off its end onto the wheel, with body from every side; a skin of water riding down on the paddles; curtains falling from the lower paddles to the river; about four hundred drops shed by the turning wheel; rings of foam where it lands; the wheel's wood darker and with a sheen.
+- **How it went:** the first version was in the right place but could hardly be seen: a single flat sheet (invisible from the side) and small sparse drops. Seen in two large close stills taken for the purpose; the second version was judged on three more.
+- **Not checked:** the movement and the liveliness, which only he can see. The wheel still turns at its old calm rate.
+- **Noticed, not done:** the trough starts in mid-air four metres from the wheel, fed by nothing. A real one runs back to the bank upstream. That needs the model changed.
+- **No sound yet** for the mill.
+
+### ZW-079: A river that flows, and fish
+
+- **Asked:** 30 Nov 2026, by the owner: "the river water doesn't look like its flowing. also we need to have fish and also jumping from the river."
+- **Why it did not look as if it flowed:** its motion was all in the ripples, which only change how light glances off the surface, and since ZW-077 the ripples are flattened beyond a couple of hundred metres. What tells the eye that water moves is what it carries.
+- **Built, the flow:** the river is half as fast again; long bands of lighter and darker water slide downstream; flecks of foam travel with them; the lines of the current are twice as strong. These are in the water's colour, so they show at a distance too.
+- **Built, the fish** (`worldlife.js`): a shoal of thirty-six dark fish under the surface, noses upstream, holding against the current, on the stretch of river nearest the camera; and three silver fish that take turns to jump clear and fall back, each with a ring of ripples where it left the water and another where it lands, every few seconds.
+- **Not checked:** the movement of any of it. The fish are a simple shape made in code (body, tail, back fin), half a metre long; whether they pass close up is for the owner to say.
+
+### ZW-080: Heavy river water, and a proper waterfall
+
+- **Reported:** 30 Nov 2026, by the owner, after ZW-079: "the river still doesn't look like its flowing. it looks like frozen river. i did see fish, but hardly any. also the waterfall is very basic. before we do any changes, lets review some images and select how it has to be." He sent four pictures of waterfalls ("i looked for 3d waterfalls") and asked for river pictures from the internet.
+- **Shared with him:** six links by look (photo sites refuse downloads from the build machine, so links, not pictures). **He chose:** for the river, "Realistic, heavier water" (fast, turbulent); for the waterfall, "choose one from the image i have attached and lets get it done". Chosen: his third picture, a tall single fall in a real-time render, with a great cloud of mist and a white pool. The other three are long-exposure photographs, whose silk does not exist in moving water.
+- **Why it looked frozen:** the flow was running (its values were read from the page and advance every frame), but everything that moved was fine detail: ripples, thin streaks, a few flecks. At the distances the camera keeps, that reads as still.
+- **Built, the river:** large torn streaks of pale aerated water and white water, in the water's own colour, carried downstream faster in the middle than at the banks; stretches of rapids and of smoother water; a ragged white edge along each bank; half as fast again. Boulders in the stream every forty metres or so, wet at the waterline, each with a wake of foam drawn out behind it and a collar of white round it.
+- **Built, the fall:** three sheets one in front of another, each with its own pattern and pace, so it has depth; whiter and denser; a slow cloud of mist at the foot, far larger than before; a white turning pool with rings going out.
+- **Fish:** not yet changed (he saw "hardly any").
+- **How it went:** three tries at the white water changed nothing in the stills. A diagnostic picture (the shader made to show its own working values as colours) showed the foam was there and unlit; see `knowledge/world.md`, "Heavy water". Once lit it was too much (the stretch by the mill nearly all white) and was pulled back, which was **not** re-rendered.
+- **Fish, after "hardly any":** a hundred and ten in the shoal, paler and larger; seven jumpers, larger, every one to four seconds, and they choose a spot in front of the camera when the river is in view.
+- **Seen in stills:** the river with white water (ford, mill, from the air); a rock in the stream; the fall wider and denser with mist at its foot.
+- **Not seen:** any movement; the rocks' wakes and collars close up; the fall's pool; the fish as changed.
+
+### ZW-081: The waterfall, redone completely
+
+- **Asked:** 30 Nov 2026, by the owner, after seeing ZW-080's fall, with the first of his four pictures again: "waterfalls needs to be re done comepletely. check this one and lemme know what you think".
+- **The picture:** a wide, low cliff covered in green, with five to seven separate veils of white water of different widths falling into a broad, calm, turquoise pool; grey boulders in the foreground; a branch of pink blossom; pink water lilies.
+- **How it differs from what is built:** ours is one stream down a bare cliff 84 m high, with no pool to speak of. In the picture most of what the eye takes in is the setting (the green cliff, the pool's colour, the rocks and flowers), not the water itself.
+- **Decided 30 Nov 2026:** the owner said "go ahead, replace the falls" to three proposals: replace the Falls of Zeus (not add a second fall); make it wide and about 36 m high; a calm turquoise pool that becomes fast river again below.
+- **Built 30 Nov 2026:**
+  - **The land.** The river now comes to a lip 100 m back from the edge of the great cliff, falls 36 m into a pool about 100 m long and 136 m wide that lies on a shelf cut into the cliff top, crosses it, and leaves at the cliff's edge, where it goes on down the cliff as white water. So the falls are in two leaps: the wide one into the pool, then the long one down the cliff.
+  - **The water.** Seven veils of different widths over a green wall, each two sheets deep and lacy; a shallow shelf of water above the lip where the river spreads out; the pool pale turquoise at its shore and deeper blue-green in the middle; white where each veil lands; thin low mist.
+  - **The setting.** The wall is mossy green with rock showing in patches. About 500 bushes (myrtle, fern, a little oleander) on the lip, down the face between the veils and up the side walls; oleander in flower by the shore; trees along the top; some 60 grey boulders at the foot of the wall, round the shore and in the pool.
+  - **The camera.** The falls' three shots are new: low across the pool, along the foot of the wall, and a rise that shows both leaps.
+  - **A fault found on the way:** the white water on the cliff and the rapids had been running uphill since ZW-076 (its pattern was laid the wrong way round). Put right.
+- **Checked here:** stills only (the page loads with no errors; pool, veils, wall, planting and boulders seen from the place shot, from above and close up). **Not checked: motion** (the veils falling, the foam and mist), which cannot be seen on this machine. Waiting for the owner on the preview.
+- **Not done, for the owner to decide:**
+  - The pink blossom branch and the water lilies in his picture: there are no such models. They can be made free in Blender (stylised) or by paid generation (to be priced first).
+  - Zeya's first line at the falls still says "Eighty metres, straight down". The fall is now 36 m into the pool and about 110 m more down the cliff. One line to record again (about 80 credits) if he wants it changed.
+  - The close shots for Zeya's lines at the falls are not set (the place shots are used).
+
+### ZW-082: The falls, up to the owner's "Blossom Falls" scene
+
+- **Asked:** 30 Nov 2026, by the owner, with a screenshot of a scene he built himself in another tool, running on his own computer ("Blossom Falls"): "looks absolutely stunning and real. code is there in my local".
+- **What his scene has that ours (ZW-081) lacks:** a branch of red and pink blossom across the foreground; pink lotus on lily pads; a thick canopy of large leaves along the top of the wall and hanging over it; veils that are soft and blurred, not striped; petals drifting through the air; big foreground rocks with rippling light on them; stronger, more saturated colour; views by name (Original View, Main Falls, Lotus Shore, Aerial Vista, Lagoon Glide).
+- **His code arrived** 30 Nov 2026 as a zip: a three.js scene of about 5,000 lines that draws everything in code.
+- **Part 1, built 30 Nov 2026:** his scene is in the control room as its own tab, "Blossom Falls", exactly as he built it. Controls hidden in OBS; his views, moods, three sliders, sound and pause steer the picture in OBS. Checked here: the page loads with no errors and a still without controls was looked at. Not checked: motion, sound, and the remote through real OBS. Waiting for the owner.
+- **Part 2, not started:** rebuild the open world's Falls of Zeus (ZW-081) with this scene's parts: soft veils, the blossom branch and petals, the leafy canopy, lotus, the rocks, the stronger colour.
+
+### ZW-083: Blossom Falls has no sound in the control room
+
+- **Reported:** 30 Nov 2026, by the owner: "sound is missing. the sound was not there in the attached file?"
+- **Cause:** the sound is in his file (it is made in code, in `blossom/scene/audio.js`: there is no sound file). When the scene was set into the control room (ZW-082), its sound button was made to switch the sound on in OBS only, so as not to be heard twice. But it did that whether OBS was connected or not, so with no OBS it was silent everywhere.
+- **Fix:** the button plays the sound on the page unless the control room is connected to OBS; connected, it plays in OBS only.
+- **Checked:** not by ear here. **Confirmed by the owner 30 Nov 2026:** "sound works".
+
+### ZW-084: Take the learning from Blossom Falls; a prompt for building Zeus World in the same tool
+
+- **Asked:** 30 Nov 2026, by the owner: "i want you to may attention to the details of this. the birds, fish and the water flowing looks so real. we defenitely need to take this learning. also provide a prompt, which i will share it to gemini and see how its builds the Zeus world".
+- **Done 30 Nov 2026:**
+  - His scene's water, falls, fish, birds and river code read through; what it does that ours does not is written in `knowledge/world.md` ("What Blossom Falls does that ours does not").
+  - The prompt is `docs/GEMINI-PROMPT.md`.
+- **Not started:** applying the learning to the open world (with ZW-082 part 2). Order proposed: the falls' veils and pool, then fish and birds, then the river.
