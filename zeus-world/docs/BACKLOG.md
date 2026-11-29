@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-072.**
+- **Next number: ZW-073.**
 
 ## Open
 
@@ -82,6 +82,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-069 | Enhancement | Zeya's narration: keep talking, match the pictures, walk through the homes and how to join | High | Draft 3 written 29 Nov 2026 (19 lines, one a shot); waiting for the owner's word to record (about 800 ElevenLabs credits) | 29 Nov 2026, owner |
 | ZW-070 | Bug | Open world: Zeya and the world's sound echo, heard from the control room and OBS at once | High | Fix shipped 29 Nov 2026; waiting for the owner's ear | 29 Nov 2026, owner |
 | ZW-071 | Enhancement | How viewers take part: earned places (top commenters, top tappers, a plot for big support) | High | In discussion with the owner 29 Nov 2026; nothing built | 29 Nov 2026, owner |
+| ZW-072 | Enhancement | Zeya's narration: continuous, every place, about thirty minutes before it repeats | High | Continuous telling shipped 29 Nov 2026; the thirty-minute narration is planned and priced, waiting for the owner | 29 Nov 2026, owner |
 
 ## Closed
 
@@ -815,3 +816,11 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **So:** nothing is given for arriving. Three earned ways in: the five who comment most, the five who tap most, and a plot to build on for big support. Zeya says it without the word "gift", without amounts and without ranking anyone by spend (the constitution's rules too).
 - **Not decided:** what the two top fives receive; whether the fives are live or awarded at set moments; what counts as big support and where plots are; whether anything is remembered between streams; how the stream's events reach the page (TikFinity, EulerStream, the Zeya app) and a by-hand version first.
 - **Nothing built.** Narration draft 3 (ZW-069) is on hold: its "comment, tap, share, and you're a citizen" lines are wrong under this rule.
+
+### ZW-072: A continuous, thirty-minute narration
+
+- **Asked:** 29 Nov 2026, by the owner: "the tell story switches off. it has to be continous and cycling every place in a loop. the talking length is too short. it should be 30 mins or so. every bit explained in story mode. and in repetiton between then how people can be part of this world. like you can get a plot, build the house, upgrade and so on."
+- **Done at once:** a telling no longer ends after one lap. Once started she tells it lap after lap until "Stop Zeya". (Still the nine short lines of draft 2, so it repeats every three minutes.)
+- **Planned, not built:** a tour of every place (fifteen, where the story today passes nine), the camera staying at each for as long as she talks about it, and a short passage on how to take part during each flight between places. About thirty minutes before anything repeats.
+- **Size and cost:** about 4,300 words, some 25,000 characters. At the rate measured on the first recording (0.49 credits a character), **about 12,000 ElevenLabs credits**. Proposed first: a pilot of three places and three joining passages, about 2,400 credits, to settle her manner before the rest is recorded.
+- **Depends on ZW-071:** the joining passages say what the rules are, which are still being settled.
