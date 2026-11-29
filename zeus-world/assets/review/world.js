@@ -17,6 +17,7 @@ import { createSound } from './worldsound.js';
 import { createVoice } from './worldvoice.js';
 import { royals } from './royals.js';
 import { STATUES } from './royalstatue.js';
+import { createIsle } from './royalisle.js';
 import { createBus, mountBusPanel } from './studiobus.js';
 import { TOUR, LOOKS_CHECKED } from './zeyatour.js';
 import { TIMES } from './zeyatimes.js';
@@ -41,6 +42,7 @@ const built = await createPlaces({ scene, heightAt, places, camps, roadside, riv
 const cine = createCine({ heightAt, road: roadPath, riverPath: river().map((p) => [p[0], p[3], p[1]]), places });
 const rv = river(), air = await createAir({ scene, renderer, tickers, lamps: built.lamps, mistAt: rv.filter((p, i) => i % Math.max(1, Math.floor(rv.length / 70)) === 0).map((p) => [p[0], p[3], p[1]]), start: light }), sun = air.sun, dome = air.dome, aimSun = () => air.follow(camera.position, focus);
 const animals = q.get('animals') === '0' ? null : await createAnimals({ scene, heightAt, spots: built.spots, tickers });
+const isle = await createIsle({ scene, place: places.island, heightAt }).catch((e) => { console.warn('the Royal Isle could not be built', e); return null; });   /* the Kings and Queens' island: the court of statues (ZW-089) */
 const life = q.get('life') === '0' ? null : await createLife({ scene, built, places, heightAt, tickers, camera });
 await air.set(light); // again, so that what was made after the light (smoke) takes its colours
 // sound: on a page with controls it waits for the Sound button (a browser will not let a page make sound before a click); with ?ui=0, as a
@@ -156,7 +158,7 @@ let frameNo = 0;
 function frame(t) { for (const f of tickers) f(t); frameNo++; aimSun(); sun.shadow.needsUpdate = true; const nx = upcoming(); land.update(camera.position, false, nx ? { x: nx.p[0], y: nx.p[1], z: nx.p[2] } : null); trees.update(camera.position); animals?.update(camera.position); built.update(camera.position, focus); renderer.render(scene, camera);
   if (q.get('debug') === '1') { const s = land.stats(), i = renderer.info.render; $('dbg').style.display = 'block'; $('dbg').textContent = `${dir.mode}${dir.key ? ' ' + dir.key : ''}  shot ${dir.pose?.beat ?? '-'}  squares ${s.squares}/${s.wanted}  trees ${s.trees} (${s.inFull} full, ${s.inFar} close)  calls ${i.calls}  triangles ${(i.triangles / 1e6).toFixed(2)}M  fps ${fps.toFixed(0)}`; } }
 let fps = 0;
-window.__world = { royals, air, sound, voice, lookFor, renderer, scene, camera, land, built, cine, dir, people, tickers, heightAt, places, city, go, backToStory };
+window.__world = { royals, isle, air, sound, voice, lookFor, renderer, scene, camera, land, built, cine, dir, people, tickers, heightAt, places, city, go, backToStory };
 
 if (SHOT) { // one still: a story shot, a place, or a chosen camera
   let pose; if (q.get('cam')) { const c = q.get('cam').split(',').map(Number); pose = { p: c.slice(0, 3), t: c.slice(3, 6), fov: Number(q.get('fov')) || 40, roll: 0, shake: 0 }; }

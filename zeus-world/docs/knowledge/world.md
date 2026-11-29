@@ -392,6 +392,16 @@ ZW-086 had the tour ask the co-host app for leave before each line and then play
 - **`scene`** is sent by the picture (`live.js`) when the scene on the stream changes, and after every snapshot. The control room does not send it: its tab is not the stream.
 - **The recordings' address** is the page's own origin, so the picture in OBS must be the hosted preview (or whatever the app can reach).
 
+## The Royal Isle (ZW-089)
+
+The Kings and Queens' island: `ISLE` in `worldgen.js` (the land), `royalisle.js` (what stands on it), `royalstatue.js` (a statue with its base and plate), `royals.js` (the names), the place `island` in `cinecam.js`.
+
+- **The land** is one function, `isleHeight`, and the ground is the higher of it and what was there (sea bed), so nothing else had to change. It is 620 m east of the city's middle; the sea there is 25 m deep and the coast about 300 m off.
+- **Three things grew on it that should not**, each from a rule meant for the mainland: grass through the paving (grass grows on green ground: the ground under the court is coloured bare stone); a lone tree in the court (`wet()` now covers the court as well as the falls' pool); ploughed strips (the island is inside the city's farming distance: switched off within 320 m of it). Anything else placed in the sea near the city will meet the same three.
+- **The court has its own directions**: a group turned so that its +z faces the city. Everything on it is placed in those, as on the study page.
+- It loads its models with its own loader, not through `worldplaces.js`: the statues are single objects whose plates change, not batches. The five statues are about 28 MB of models in all, loaded when the world starts.
+- The two villas and the round shrine are stand-ins for palaces not yet designed.
+
 ## The island's statues: the names (ZW-089)
 
 `royals.js` keeps ten names, rank 1 first, in the browser (`zeus-royals`). The open world's panel has "Statue names" to type them; a change is kept and sent to OBS as `{ cmd: 'royals', list }` on the world's own remote, and again whenever the scene is put on the stream (the picture in OBS has its own browser storage, so it must be told). Typing in a name field does not steer the world: the field stops its key presses from reaching the page (the number keys go to places).

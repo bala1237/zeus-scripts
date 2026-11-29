@@ -99,7 +99,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-086 | Enhancement | One voice at a time: the tour asks the co-host app (Creator Studio) before every line, and obeys its cut and hush | High | Built 30 Nov 2026; failed the owner's test with the app (both voices at once); replaced by ZW-087 | 30 Nov 2026, owner (brief from the Creator Studio session) |
 | ZW-087 | Enhancement | One sound desk: the co-host app plays every voice, the tour's recordings too; the world talks to it over one bus | High | Built 30 Nov 2026; tested here without the app; waiting for the owner's test with the app | 30 Nov 2026, owner (brief from the Creator Studio session) |
 | ZW-088 | Enhancement | The bus: every message sent carries the client id the stream was opened with | Medium | Done 30 Nov 2026 | 30 Nov 2026, owner (from the Creator Studio session) |
-| ZW-089 | Enhancement | Ten statues for the level 50s of the owner's room, each with her name shown | High | The names setting built 30 Nov 2026; island agreed; five statues made (211 credits), on bases with nameplates after his picture, no ranking; shown on the study page; waiting for his verdict; the island not started | 30 Nov 2026, owner |
+| ZW-089 | Enhancement | Ten statues for the level 50s of the owner's room, each with her name shown | High | The Royal Isle is in the world with its court and five statues (30 Nov 2026), waiting for the owner; palaces, a crossing, close shots and the tour not done | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -1068,4 +1068,12 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **No ranking on show.** Each statue has a title from its colour (Crimson Empress, Amethyst Queen, Emerald Queen, Sapphire Queen, Rose Queen), the name the owner types, and the line "ROYAL SUPPORTER · ZEUS WORLD". The "Statue names" setting now labels each place with its statue's title, not a number.
 - **The base and nameplate built after his picture** (`assets/review/royalstatue.js`): stepped cut-stone base with gold bands, a disc in the statue's colour with a gold rim, a black plate with a gold double border and a gold scroll at each end. The base sizes itself to the figure's foot. Shown on the study page: `statues.html?set=court` (all five), `&one=crimson|amethyst|emerald|sapphire|rose` (one), `&cam=plate` (its plate).
 - **Checked:** stills of all five together and four singly, and a plate close up; no errors. Not in the world yet.
-- **State:** five statues, bases and nameplates are with the owner on the study page. No island in the world yet.
+- **The owner, 30 Nov 2026:** "start the island".
+- **The island built 30 Nov 2026: the Royal Isle.**
+  - **The land** (`worldgen.js`, `ISLE`): in the sea 620 m east of the middle of Olympus, across about 300 m of open water. A level top 244 m across, 13 m above the sea, a slope down to a beach all round with an uneven shore. No forest, no ploughed strips.
+  - **The court** (`royalisle.js`): a round paved court facing the city, with a gold line round it and a paved way to its front; the five statues on their bases, the empress in the middle and furthest back; a half ring of cypress behind. The statues carry the typed names and change when a name is changed.
+  - **Stand-ins for the palaces:** two grand villas and a round shrine from the catalogue, behind and beside the court, until the palaces are designed.
+  - **The camera:** "The Royal Isle" is a place like the others (a "Go to" button): a low approach from the city's side, a slow turn round the court, a rise.
+- **Checked:** by numbers (the top is level, sea all round, deep water to the coast: a test); two stills of the real world (the court; the approach), no errors. **Seen in the stills and put right without a new still:** ploughed farm strips were drawn on the island (it is within the city's farming distance). Before that, grass and a tree came up through the paving; put right and seen.
+- **Not done yet:** the palaces themselves; a way across (bridge, causeway or boats) and a landing; gardens, fountains and lamps; close shots of each statue; the island in the story and in Zeya's tour (her lines to be written and priced first); statues six to ten.
+- **State:** the island, its court and five statues are in the world and on the preview, waiting for the owner.

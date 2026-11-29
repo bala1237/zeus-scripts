@@ -4,6 +4,7 @@ What changed, when and why. Newest first. One entry per piece of work, in plain 
 
 ## 30 Nov 2026
 
+- **The Royal Isle (ZW-089).** An island in the sea east of Olympus, with a paved court and the five statues on it, each carrying the name typed in the control room. A new place to go to, with its own camera shots. The palaces are stand-ins for now. Checked in stills.
 - **Five statues for the island's court (ZW-089).** Each made to order in its own colours: the Crimson Empress on her throne, the Amethyst, Emerald and Sapphire Queens, and the Rose Queen. Each stands on a stepped stone base with gold bands and a black-and-gold nameplate, after the owner's picture. No ranking is shown. 211 credits in all. On the study page; not in the world yet.
 - **The first statue made to order (ZW-089).** A test bust for the island's court, in marble and rose gold, generated for 41 credits. On the study page only; not in the world yet.
 - **Statue names (ZW-089).** A new setting in the open world's panel: ten places for the names on the island's statues, typed by the owner, kept, and sent to OBS. The statues and the island are not built yet.
