@@ -897,3 +897,4 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Fixed:** the bar's changing messages keep to one line, cut short with dots (hover to read the whole), and each line of the bar has a fixed least height. The bar's height no longer depends on what the messages say.
 - **Not checked:** by eye in a real browser window at his size.
 - **Checked, 30 Nov 2026:** with a short, a very long and a middling status message, at windows 1900, 1280 and 900 wide, the scene's height does not change. At 900 wide the one-line rule alone was not enough (the bar still re-wrapped), so the scene no longer follows the bar's height at all; it is set when the window is sized.
+- **Owner, 30 Nov 2026, after the fix:** "it looks awesome now". Taken as the flicker gone.
