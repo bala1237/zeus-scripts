@@ -4,8 +4,10 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { river } from './worldgen.js';
 
-export async function createLife({ scene, built, places, heightAt, tickers }) {
+export async function createLife({ scene, built, places, heightAt, tickers, camera = null }) {
   const time = { value: 0 }, spots = built.spots, UP = new THREE.Vector3(0, 1, 0);
 
   // ---------- cloth: banners, awnings and sails ripple. Done in the vertex shader, in the world's own space, so all cloth moves alike.
@@ -29,6 +31,35 @@ export async function createLife({ scene, built, places, heightAt, tickers }) {
     if (g) { const m = spots.mill, hang = new THREE.Group(), wheel = g.scene; wheel.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; }); wheel.position.y = -2.0; const axle = new THREE.Group(); axle.add(wheel); hang.add(axle);
       hang.position.copy(P.set(2.59, 1.99, 0.4).applyAxisAngle(UP, m.ry)).add(new THREE.Vector3(m.x, m.y, m.z)); hang.rotation.y = m.ry; scene.add(hang); tickers.push((t) => { axle.rotation.x = -t * 0.55; });
       millWater(hang, wheel); } }
+  // ---------- fish in the river (ZW-079): a shoal holding against the current under the surface near the camera, and now and then one
+  // that jumps clear and falls back, with a ring where it left and where it lands. They keep to the stretch of river near the camera,
+  // so there are only ever a few dozen however long the river is.
+  if (camera) { const RV = river(), down = RV[0][3] >= RV[RV.length - 1][3] ? 1 : -1 /* which way along the list is downstream */; let sd = 23; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    /* a fish, half a metre long, lying along x with its nose at +x: a body, a tail and a back fin */
+    const fishGeo = (() => { const body = new THREE.SphereGeometry(1, 10, 7); body.scale(0.25, 0.075, 0.045); const tail = new THREE.ConeGeometry(0.085, 0.16, 4); tail.rotateZ(-Math.PI / 2); tail.scale(1, 1, 0.18); tail.translate(-0.3, 0, 0); const fin = new THREE.ConeGeometry(0.05, 0.1, 3); fin.scale(1.6, 1, 0.15); fin.translate(0.02, 0.09, 0); return mergeGeometries([body, tail, fin].map((g) => g.toNonIndexed())); })();
+    /* a place on the river: s is how far along the list of its points; across is -1 to 1 from bank to bank */
+    const at = (s, across, out) => { const i = Math.max(0, Math.min(RV.length - 2, Math.floor(s))), k = s - i, a = RV[i], b = RV[i + 1], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1, w = (a[2] + (b[2] - a[2]) * k) * 0.8;
+      out.x = a[0] + dx * k - dz / l * w * across; out.z = a[1] + dz * k + dx / l * w * across; out.y = a[3] + (b[3] - a[3]) * k; out.fx = dx / l * down; out.fz = dz / l * down; out.seg = l; return out; };
+    const nearest = () => { let best = 0, bd = 1e12; for (let i = 0; i < RV.length; i++) { const d = (RV[i][0] - camera.position.x) ** 2 + (RV[i][1] - camera.position.z) ** 2; if (d < bd) { bd = d; best = i; } } return [best, Math.sqrt(bd)]; };
+    /* the shoal: dark shapes under the surface, facing upstream, drifting a little and flicking */
+    const N = 36, shoal = new THREE.InstancedMesh(fishGeo, new THREE.MeshStandardMaterial({ color: 0x33474d, roughness: 0.45, metalness: 0.2 }), N); shoal.frustumCulled = false; shoal.castShadow = false; scene.add(shoal);
+    const fish = Array.from({ length: N }, () => ({ ds: (r() * 2 - 1) * 1.6, across: (r() * 2 - 1) * 0.75, deep: 0.12 + r() * 0.3, ph: r() * 6.28, size: 0.7 + r() * 0.9, rate: 0.5 + r() * 0.9 }));
+    /* the jumpers: silver, one at a time or two */
+    const jumpMat = new THREE.MeshStandardMaterial({ color: 0xb9c7cd, roughness: 0.28, metalness: 0.55 }), ringTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 14, 32, 32, 31); g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.55, 'rgba(255,255,255,0.9)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+    const ring = () => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: ringTex, transparent: true, opacity: 0, depthWrite: false, color: 0xf4fbff })); m.rotation.x = -Math.PI / 2; m.renderOrder = 3; m.visible = false; scene.add(m); return m; };
+    const jumpers = Array.from({ length: 3 }, (_, i) => { const m = new THREE.Mesh(fishGeo, jumpMat); m.visible = false; m.castShadow = true; scene.add(m); return { m, out: ring(), back: ring(), wait: 2 + i * 2.5 + r() * 3, t: -1, p: {}, len: 0.9, high: 0.8, far: 1.2, size: 1 }; });
+    const M4 = new THREE.Matrix4(), Q4 = new THREE.Quaternion(), E4 = new THREE.Euler(), P4 = new THREE.Vector3(), S4 = new THREE.Vector3(), o = {}; let last = 0;
+    tickers.push((t) => { const dt = Math.min(0.1, Math.max(0, t - last)); last = t; const [ni, nd] = nearest(); const show = nd < 420; shoal.visible = show; if (!show) { for (const j of jumpers) { j.m.visible = j.out.visible = j.back.visible = false; j.t = -1; } return; }
+      for (let i = 0; i < N; i++) { const f = fish[i]; at(ni + f.ds + 0.04 * Math.sin(t * 0.21 * f.rate + f.ph), f.across + 0.12 * Math.sin(t * 0.33 * f.rate + f.ph * 2), o);
+        E4.set(0, Math.atan2(o.fz, -o.fx) + 0.22 * Math.sin(t * 5.2 * f.rate + f.ph), 0); M4.compose(P4.set(o.x, o.y - f.deep, o.z), Q4.setFromEuler(E4), S4.setScalar(f.size)); shoal.setMatrixAt(i, M4); }   /* nose upstream: a fish holds its place against the current */
+      shoal.instanceMatrix.needsUpdate = true;
+      for (const j of jumpers) { if (j.t < 0) { j.wait -= dt; if (j.wait > 0) continue; at(ni + (r() * 2 - 1) * 1.1, (r() * 2 - 1) * 0.6, j.p); j.px = j.p.x; j.py = j.p.y; j.pz = j.p.z; j.fx = j.p.fx; j.fz = j.p.fz; if (r() < 0.5) { j.fx = -j.fx; j.fz = -j.fz; } j.t = 0; j.len = 0.75 + r() * 0.4; j.high = 0.55 + r() * 0.6; j.far = 0.9 + r() * 0.9; j.size = 0.9 + r() * 0.9; j.m.visible = true; }
+        j.t += dt; const u = j.t / j.len, k = Math.min(1, u), y = j.py + j.high * 4 * k * (1 - k) - 0.05, x = j.px + j.fx * j.far * k, z = j.pz + j.fz * j.far * k;
+        if (u <= 1) { E4.set(0, Math.atan2(-j.fz, j.fx), Math.atan2(j.high * 4 * (1 - 2 * k), j.far), 'YZX'); j.m.position.set(x, y, z); j.m.quaternion.setFromEuler(E4); j.m.scale.setScalar(j.size); } else j.m.visible = false;
+        /* the rings: one where it broke the surface, one where it fell back, each opening and fading over a second and a half */
+        for (const [rg, t0, rx, rz] of [[j.out, 0, j.px, j.pz], [j.back, j.len, j.px + j.fx * j.far, j.pz + j.fz * j.far]]) { const a = (j.t - t0) / 1.5; rg.visible = a > 0 && a < 1; if (rg.visible) { const sc = 0.3 + 2.2 * a * j.size; rg.position.set(rx, j.py + 0.03, rz); rg.scale.set(sc, sc, 1); rg.material.opacity = 0.85 * (1 - a) ** 1.4; } }
+        if (j.t > j.len + 1.5) { j.t = -1; j.wait = 2.5 + r() * 6; } } }); }
+
   // ---------- the water that drives the mill wheel (ZW-078). The mill has a trough on posts that ends over the wheel. Water runs along
   // it, pours off its end onto the wheel, rides down in the paddles and is shed into the river, where it churns. The wheel's wood is wet.
   // Everything here hangs from the wheel's frame: its middle is the axle; y is up; the trough lies along -z, ending at z = -1.0, its

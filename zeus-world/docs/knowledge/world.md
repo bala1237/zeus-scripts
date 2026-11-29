@@ -242,6 +242,12 @@ Two causes made near crowns look like broken glass, and both are fixed in `world
 
 The crowns are now evenly lit, which also makes them flatter and a little brighter than before. If more depth is wanted, raise the share of the model's own normal in `round()`.
 
+## A river seen to flow, and its fish (ZW-079)
+
+- **Ripples do not show flow.** They only change how light glances off the water, and far water has them flattened (ZW-077). Flow is shown by what the water carries: in the river's shader (`worldland.js`), bands of lighter and darker water (the ripple picture sampled 0.55 across by 0.045 along, sliding at 0.55 of the current), flecks of foam (two samples, sliding at 1.5 and 1.15), and the current's lines. All are in the water's colour, so they are seen from the air too. Too many flecks and the river is rapids: the threshold is 0.69 to 0.725.
+- **Fish** are in `worldlife.js`, and need the camera (`createLife({ …, camera })`): they live on the stretch of river nearest it and are hidden beyond 420 m. A fish is a shape made in code (a stretched ball, a flattened cone for the tail, a small fin), nose along +x. The shoal is one instanced mesh of thirty-six, noses upstream. The three jumpers follow an arc for about a second, pitched along it, with a ring where they leave and where they land.
+- A place on the river is `at(s, across)`: `s` counts the river's own points (about 60 m apart), `across` is -1 to 1 between the banks. Downstream is whichever end of the list is lower.
+
 ## The mill's water (ZW-078, `millWater` in `worldlife.js`)
 
 - **The frame.** Everything hangs from the wheel's own group (`hang`): the origin is the axle, y is up, the trough lies along -z and ends at z = -1.0 with its water 2.2 m above the axle, the river's surface is 1.84 m below the axle, the wheel's radius is 1.9 m. The wheel turns at 0.55 radians a second so that the side under the trough goes down.

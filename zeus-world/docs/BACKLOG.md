@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-079.**
+- **Next number: ZW-080.**
 
 ## Open
 
@@ -89,6 +89,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-076 | Bug | The water does not look real or flowing; the waterfall the same | High | Fix shipped 29 Nov 2026, judged on stills; movement waits for the owner | 29 Nov 2026, owner |
 | ZW-077 | Bug | A flicker: the picture jumps in the control room | High | Cause found in the owner's recording and fixed 30 Nov 2026 (the control room's bar changing height); waiting for his eye | 30 Nov 2026, owner |
 | ZW-078 | Enhancement | The mill wheel turns but the water takes no part in it | Medium (proposed) | Shipped 30 Nov 2026, judged on stills; movement waits for the owner | 30 Nov 2026, owner |
+| ZW-079 | Enhancement | The river should be seen to flow; fish in it, and fish jumping | Medium (proposed) | Shipped 30 Nov 2026, judged on stills; movement waits for the owner | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -912,3 +913,11 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Not checked:** the movement and the liveliness, which only he can see. The wheel still turns at its old calm rate.
 - **Noticed, not done:** the trough starts in mid-air four metres from the wheel, fed by nothing. A real one runs back to the bank upstream. That needs the model changed.
 - **No sound yet** for the mill.
+
+### ZW-079: A river that flows, and fish
+
+- **Asked:** 30 Nov 2026, by the owner: "the river water doesn't look like its flowing. also we need to have fish and also jumping from the river."
+- **Why it did not look as if it flowed:** its motion was all in the ripples, which only change how light glances off the surface, and since ZW-077 the ripples are flattened beyond a couple of hundred metres. What tells the eye that water moves is what it carries.
+- **Built, the flow:** the river is half as fast again; long bands of lighter and darker water slide downstream; flecks of foam travel with them; the lines of the current are twice as strong. These are in the water's colour, so they show at a distance too.
+- **Built, the fish** (`worldlife.js`): a shoal of thirty-six dark fish under the surface, noses upstream, holding against the current, on the stretch of river nearest the camera; and three silver fish that take turns to jump clear and fall back, each with a ring of ripples where it left the water and another where it lands, every few seconds.
+- **Not checked:** the movement of any of it. The fish are a simple shape made in code (body, tail, back fin), half a metre long; whether they pass close up is for the owner to say.
