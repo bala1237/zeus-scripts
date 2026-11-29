@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-078.**
+- **Next number: ZW-079.**
 
 ## Open
 
@@ -88,6 +88,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-075 | Brainstorm | The game loop: Bolts, community buildings and the Top 20, statues, the catalogue, Super Fans and passports, Kings and Queens, and how the stream's details reach the world | High | Decided by the owner 29 Nov 2026 (`GAME-LOOP.md`, section 6). Building to follow in the order of section 8; nothing built yet | 29 Nov 2026, owner |
 | ZW-076 | Bug | The water does not look real or flowing; the waterfall the same | High | Fix shipped 29 Nov 2026, judged on stills; movement waits for the owner | 29 Nov 2026, owner |
 | ZW-077 | Bug | A flicker: the picture jumps in the control room | High | Cause found in the owner's recording and fixed 30 Nov 2026 (the control room's bar changing height); waiting for his eye | 30 Nov 2026, owner |
+| ZW-078 | Enhancement | The mill wheel turns but the water takes no part in it | Medium (proposed) | In discussion with the owner 30 Nov 2026; nothing built | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -898,3 +899,9 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Not checked:** by eye in a real browser window at his size.
 - **Checked, 30 Nov 2026:** with a short, a very long and a middling status message, at windows 1900, 1280 and 900 wide, the scene's height does not change. At 900 wide the one-line rule alone was not enough (the bar still re-wrapped), so the scene no longer follows the bar's height at all; it is set when the window is sized.
 - **Owner, 30 Nov 2026, after the fix:** "it looks awesome now". Taken as the flicker gone.
+
+### ZW-078: The mill wheel and the water
+
+- **Raised:** 30 Nov 2026, by the owner, the first of his tweaks "to make it real": "the wheel rotates, but the water is not pulled into the feel. lets discuss".
+- **As it is:** the wheel is a model that turns at a fixed rate with its paddles dipping in the river. The river's surface passes it unchanged: no splash where the paddles go in, no water carried up and falling off them, no churned water or wake behind.
+- **In discussion.** Nothing built.
