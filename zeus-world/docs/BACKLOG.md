@@ -76,7 +76,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-063 | Bug | Liquid Sky has lost its colour: grey in the control room and in OBS | High (proposed) | Fix shipped 27 Nov 2026; colour confirmed in a still, waiting for the owner | 27 Nov 2026, owner |
 | ZW-064 | Bug | The battle shows no soldiers | High (proposed) | Works again for the owner 27 Nov 2026 after he checked again; no code changed, cause not found | 27 Nov 2026, owner |
 | ZW-065 | Enhancement | Open world: a volume control | Medium (proposed) | Shipped 28 Nov 2026; waiting for the owner's ear | 28 Nov 2026, owner |
-| ZW-066 | Enhancement | Zeya's lines for the open world's journey | Medium (proposed) | Draft written 29 Nov 2026 (`NARRATION-DRAFT.md`); waiting for the owner. Nothing recorded or built | 29 Nov 2026, owner |
+| ZW-066 | Enhancement | Zeya's lines for the open world's journey | Medium (proposed) | Draft 2 written 29 Nov 2026 (`NARRATION-DRAFT.md`) after the owner rejected draft 1; waiting for him. Nothing recorded or built | 29 Nov 2026, owner |
 
 ## Closed
 
@@ -760,3 +760,5 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Kept out on purpose:** any origin myth, any named inhabitant, any history stated as fact. Those are not decided.
 - **Not done:** recording (paid; needs his approval with the cost stated), and the code that plays the lines.
 - **Note:** this is the "first step" that was set aside on 27 Nov in favour of writing the world's identity first. He asked for it again on 29 Nov.
+- **Owner, 29 Nov 2026, to draft 1:** "it has to have a very engaging narration so people know what it is. you are merely giving something for the sake of it". Draft 1 (24 separate one-line remarks) is thrown out.
+- **Draft 2, same day:** one piece told across the whole journey, built like the hero films: a hook (the traveller on the road), a question (who built this?), the reveal at First Sight Hill, what Zeus World is and what you do in it, and an ending that pays off the hook ("that traveller is you") and asks for one thing. About 215 words. Three of its lines promise things the stream does not yet do by itself; each has a version that promises nothing. Proposed to play on a "Tell the story" button and every twenty minutes or so, not every lap.

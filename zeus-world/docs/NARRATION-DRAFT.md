@@ -1,52 +1,64 @@
-# Zeya's lines for the journey: draft 1
+# Zeya's narration for the journey: draft 2
 
-**29 Nov 2026. A draft for the owner to approve, change or throw out.** Backlog: ZW-066 (and the wider brainstorm, ZW-057 in another session). Nothing is recorded, nothing is built, nothing is canon. No money has been spent.
+**29 Nov 2026. A draft for the owner to approve, change or throw out.** Backlog: ZW-066. Nothing is recorded, nothing is built, no money has been spent.
 
-## What this is
+## Why draft 1 was thrown out
 
-The open world's story is one journey of 19 shots, about two and three quarter minutes, which then starts again (`assets/review/cinecam.js`). It passes nine named places. These are lines for Zeya to say over it, so that the tone can be heard before anything bigger is designed.
+Draft 1 was twenty-four separate one-line remarks, one or two a place. The owner, 29 Nov 2026: "it has to have a very engaging narration so people know what it is. you are merely giving something for the sake of it". He was right: a viewer who has just arrived learned nothing from it about what Zeus World is or why to stay. It decorated the picture; it did not tell anything.
 
-## What the lines keep to
+## What draft 2 is
 
-- **She is the same Zeya:** a friend who has been watching all day. Playful, a little nerdy, warm underneath. Not a documentary voice.
-- **Short.** One thought, then the picture plays. Each line fits its shot with room to spare.
-- **She does not read out the title on screen or describe what can be seen.**
-- **Nothing is decided for you.** No origin myth is assumed, no inhabitant is named, and no history is stated as fact. The lines lean only on what is already on screen.
-- **Her standing rules:** never the word "gift"; no amounts; no ranking; nothing about a real person.
-- **She goes quiet at the Sanctuary.** The one place she does not joke.
+One piece, told across the whole journey (19 shots, about two and three quarter minutes), built like the hero films: a hook that hides what it is about, a question that pulls the viewer along, the reveal at the first sight of the city, what the place is and what you do in it, and an ending that pays off the opening and asks for something.
 
-## The lines
+Working title: **Everyone Has a Place** (the promise from the teaser).
 
-Two sets, so that she is not heard saying the same thing every lap. "Time" is how long the place is on screen.
+The job it has to do for somebody who just swiped into the LIVE:
 
-| # | Place | Time | Set A | Set B |
-| --- | --- | --- | --- | --- |
-| 1 | Riverbend | 23 s | Okay. See the one on the road? New in the valley. Doesn't know a soul yet. Watch how long that lasts. | Riverbend. Where the road starts. Also where the gossip starts. Same spot, actually. |
-| 2 | The Mill | 17 s | That wheel hasn't stopped in years. Neither has the miller's opinion of everybody else's flour. | I've counted the turns of that wheel. I'm not telling you how many. It's a lot. |
-| 3a | The Old Ford | 16 s | Everybody slows down at the ford. The water's cold, and it has come a long way. | Shoes off at the ford. That's the rule. Nobody wrote it down. Nobody breaks it. |
-| 3b | The falls, far off | 14 s | From up there. The Falls of Zeus. I'd say he's showing off, but I like my job. | That's where the river begins. Up where the thunder lives. |
-| 4 | The Shepherds' Hill | 9 s | A hut, a flock, one dog. The dog is in charge. I checked. | Quietest spot in the valley. The sheep disagree. Loudly. |
-| 5a | First Sight Hill | 11 s | Everybody stops here. Nobody tells them to. | Slow down. This is the bit. |
-| 5b | The city, far off | 16 s | And there it is. I've watched a great many people stop on this hill. Still gets me. | There. First time you see it, you go quiet. Go on. I'll wait. |
-| 6 | The Fields | 9 s | Whatever you eat in the city started here. They'd like that remembered. | Oxen, a barn, a threshing floor. Honest work. I'd help, but I'm more of a watcher. |
-| 7a | Olympus, the gate | 7 s | Through the gate. Nobody asks where you're from. They ask if you've eaten. | Here we go. Mind the gate. It's busier than it looks. |
-| 7b | Olympus, from above | 21 s | Big, isn't it. Somebody built every bit of that. I kept count. | Every roof down there has a story. I know most of them. I'm working on the rest. |
-| 8 | Thalassa | 10 s | Thalassa. The fish here get bigger every time the story's told. | Salt, rope, and arguments about boats. I could listen all day. |
-| 9 | The High Sanctuary | 11 s | The High Sanctuary. This is where I stop talking. | Up here, even I whisper. |
+1. Stop them leaving in the first ten seconds (a person on a road, and a promise about them).
+2. Tell them what this is: a country built by the people in the stream, not a background.
+3. Tell them they can be in it, and how.
+4. Ask them to do one thing now.
 
-Twelve lines a set, twenty-four in all, about 330 words.
+## The script
 
-## How she would speak them (proposed, not built)
+Zeya, as a friend telling you something she cannot wait for you to see. "…" is a held silence where the picture and the music carry it.
 
-- **Not at every place, every lap.** A lap is under three minutes; over an evening the same line would be heard dozens of times. Proposed: she speaks at about half the places on a lap, chosen by chance, never the same line twice within ten minutes (her existing rule for whole lines), and sometimes a lap passes with no words at all.
-- **The world's sound dips under her** and comes back, as the music does under the narrator in the hero films.
-- **Zeus can silence her:** a "Zeya" button beside Sound and Volume, working in OBS as those do.
-- **Only in Story mode.** When a place is chosen with a Go-to button, she says that place's line once and then leaves it alone.
+| # | On screen | Time | Zeya |
+| --- | --- | --- | --- |
+| 1 | Riverbend. A traveller on the road | 23 s | See that one, on the road? … Nobody sent them. Nobody is waiting for them. … By the end of this road, they will have a place here. Walk with me. I'll show you how. |
+| 2 | The Mill | 17 s | This is how it starts for everybody. A road you didn't plan on. A mill wheel turning. People too busy to stare. … Nobody here asks who you were before. |
+| 3 | The Old Ford, then the falls far off | 30 s | The river is older than the road. It comes down from up there. … The Falls of Zeus. Yes. That Zeus. The one whose stream you are in right now. … He started this place. He didn't build it. |
+| 4 | The Shepherds' Hill | 9 s | So who did? … Keep walking. |
+| 5 | First Sight Hill, then the city far off | 27 s | Everybody stops on this hill. … That's why. … Olympus. Every wall, every roof, every lamp down there was raised by people who showed up. People exactly like you. On a night exactly like this. |
+| 6 | The Fields | 9 s | Somebody farms. Somebody builds. Somebody keeps the lamps lit. Nobody does it alone. That's the whole trick. |
+| 7 | Olympus: the gate, then from above | 28 s | Through the gate. … This is Zeus World. It isn't a show you watch. It's a country you live in. … It grows when you speak up. It grows when you come back. And when another city comes for our walls, every one of us is on them. |
+| 8 | Thalassa | 10 s | It doesn't stop at the walls. A harbour. A forest nobody has finished exploring. More, every week. |
+| 9 | The High Sanctuary | 11 s | And that traveller on the road? … That's you. Say your name in the chat. Take your place. |
+
+About 215 words in 165 seconds: she speaks for roughly half the time and leaves the rest to the picture.
+
+## Lines that make a promise
+
+Three lines say things the stream then has to make true. Today the world does not yet take anything from the chat, and the city on screen was built by us, not by viewers. The teaser already made the same promises ("your name is in it", "Comment your name. Claim your plot."), and on stream Zeus can honour them by voice until the world does it by itself. They are the heart of the piece, so they are written in; the choice to say them is the owner's.
+
+| Line | What it promises | A version that promises nothing yet |
+| --- | --- | --- |
+| 5: "raised by people who showed up. People exactly like you." | That viewers built the city | "Every wall, every roof, every lamp down there is waiting for somebody's name. Maybe yours." |
+| 7: "It grows when you speak up. It grows when you come back." | That chatting and returning change the world | "It is being built in front of you, live, a little more every stream." |
+| 9: "Say your name in the chat. Take your place." | That saying your name gets you a place | "That's you. You got here early. Stay, and watch it become yours." |
+
+## How often it plays (proposed, not built)
+
+A lap is under three minutes. The same film every lap, all evening, would wear out in half an hour.
+
+- **A "Tell the story" button** in the control room, beside Sound and Volume. Zeus plays it when new people have arrived: the journey goes back to the start and Zeya tells it once.
+- **By itself, every so often** (say every twenty minutes), so that newcomers are never long without it. The gap would be a setting.
+- **In between, the journey is silent** apart from the world's own sound, which dips under her voice when she speaks.
 
 ## Decisions for the owner
 
-1. **The tone.** Is this her? Sharper, softer, funnier?
-2. **Lines to cut or change.** Two tease Zeus directly (3b in set A). Two hint at people without naming them (the miller, the fishermen of Thalassa).
-3. **7b, set A: "Somebody built every bit of that. I kept count."** It points at the community having built the city. Keep, or too early?
-4. **Her voice.** The one approved on record is "Zeya - option a" on ElevenLabs. Is that still the voice?
-5. **Spend.** Recording is paid. About 2,000 characters for both sets, more with retakes. The cost will be stated before anything is recorded.
+1. **Is this the narration you meant?** Does it tell a stranger what this is, and would they stay?
+2. **The three promises:** say them now, or use the versions that promise nothing yet?
+3. **The ask at the end:** "Say your name in the chat" (as the teaser has it), or follow, or share?
+4. **Her voice:** the one approved on record is "Zeya - option a" on ElevenLabs. Still right? And music under her, as the hero films have, or the world's sound only?
+5. **Spend:** recording is paid: about 1,300 characters, more with retakes. The cost will be stated before anything is recorded.
