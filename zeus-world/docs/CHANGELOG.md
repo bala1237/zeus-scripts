@@ -4,6 +4,7 @@ What changed, when and why. Newest first. One entry per piece of work, in plain 
 
 ## 30 Nov 2026
 
+- **The veils of the Falls of Zeus, redrawn the way Blossom Falls draws them (ZW-082, part 2, first piece).** Soft curved ribbons with streaks that speed up as they fall, feathered edges, blue-green where the water is thin and white where it is thick. Boulders rounded. Checked in a still; motion waits for the owner.
 - **What Blossom Falls teaches, written down; and a prompt for building Zeus World in the same tool (ZW-084).** Why the owner's scene looks more real than ours (water, falls, fish, birds) is in `knowledge/world.md`. The prompt is `GEMINI-PROMPT.md`. Nothing in the picture changed.
 - **Blossom Falls: sound in the control room (ZW-083).** Its sound button was silent in the control room when OBS was not connected. It now plays on the page unless OBS is connected, when it plays in OBS.
 - **Blossom Falls, the owner's own scene, in the control room (ZW-082, part 1).** The waterfall scene he built himself is a new tab, shown as he made it. In OBS it shows only the picture; his views, lighting moods, sliders, sound and pause steer it from the browser. Checked by loading it and looking at a still; motion, sound and OBS wait for him.

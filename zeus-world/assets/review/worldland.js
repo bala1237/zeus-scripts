@@ -208,17 +208,66 @@ varying vec2 vUv; varying float vK; varying float vD; varying float vL; uniform 
   const poolMat = water(0xffffff, 0.011, 0.07, 0.2); poolMat.vertexColors = true; const PL = F.len * 1.035, PH = F.half * 1.035;
   const poolMesh = new THREE.Mesh(sheet(30, 22, (a, b) => { const u = -0.3 + (PL + 0.3) * a, v = b * PH * (u > 0 ? Math.sqrt(Math.max(0, 1 - (u / PL) ** 2)) : 1), e = 1 - Math.min(1, Math.hypot(Math.max(0, u) / F.len, v / F.half)), k = THREE.MathUtils.smoothstep(e, 0, 0.5), under = 1 - THREE.MathUtils.smoothstep(u, 2, 14);   /* e: 0 at the shore, 1 in the middle; under: beneath the falling water, where it is white and full of air */
     return { u, v, y: F.foot, c: [THREE.MathUtils.lerp(THREE.MathUtils.lerp(0.20, 0.02, k), 0.5, under * 0.6), THREE.MathUtils.lerp(THREE.MathUtils.lerp(0.66, 0.30, k), 0.8, under * 0.6), THREE.MathUtils.lerp(THREE.MathUtils.lerp(0.56, 0.33, k), 0.78, under * 0.6), THREE.MathUtils.lerp(0.62, 0.97, THREE.MathUtils.smoothstep(e, 0, 0.3))] }; }), poolMat); poolMesh.renderOrder = 1; poolMesh.receiveShadow = true; scene.add(poolMesh);
-  /* the veils: each comes over the lip nearly level, bends, and drops; two sheets to each, the front one thinner */
-  { const vp = [], vuv = [], vk = [], vl = [], vi = [], ROWS = 9; F.veils.forEach(([v0, hw], n) => { for (let L = 0; L < 2; L++) { const base = vp.length / 3; for (let j = 0; j <= ROWS; j++) { const a = j / ROWS, u = -3.5 + (4.6 + L * 1.4) * a, y = F.top + 0.12 - (F.top - F.foot + 0.2) * a * a, w = hw * (1 - 0.22 * L) * (1 + 0.2 * a);
-        for (const side of [-1, 1]) { const xz = fp(u, v0 + side * w); vp.push(xz[0], y, xz[1]); vuv.push(side > 0 ? 1 : 0, (F.top - y + 4 * a) / 5 + n * 3.1); vk.push((L ? 0.62 : 0.95) * (0.85 + 0.15 * ((n * 7) % 3) / 2)); vl.push(L + (n % 3) * 0.45); } if (j) { const k = base + (j - 1) * 2; vi.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); } } } });
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(vp, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(vuv, 2)); g.setAttribute('k', new THREE.Float32BufferAttribute(vk, 1)); g.setAttribute('lay', new THREE.Float32BufferAttribute(vl, 1)); g.setIndex(vi); const veilMat = fallMat.clone(); veilMat.defines = { VEIL: 1 }; veilMat.uniforms.uT = wind; veilMat.uniforms.uDim = dim; /* a copy has its own numbers: the clock and the day's brightness must stay the shared ones */ const m = new THREE.Mesh(g, veilMat); m.renderOrder = 2; m.frustumCulled = false; scene.add(m); }
+  /* The veils (ZW-082 part 2), drawn the way the owner's own Blossom Falls scene draws them (assets/review/blossom/scene/waterfalls.js),
+     which looks far more like water than the strips that were here. What it does, and so what this does:
+       - each veil is a finely divided ribbon, not a strip: it rolls back over the lip, arcs outward, grows a quarter wider by the foot,
+         and bulges in the middle across its width; and the ribbon itself surges in and out as it falls;
+       - the streaks speed up on the way down, in three layers at three speeds, the second pushed about by the first;
+       - the sides are feathered by the streaks themselves, so no veil has a straight edge;
+       - it is thick in the middle of its width and thin at the sides: thin water is clear blue-green, thick water white; white where
+         it rolls over the lip and whiter at the foot;
+       - the big veils have a second, faster, fainter ribbon a little further out.
+     Ours adds what this world needs: the far-and-near depth, the haze, and the day's brightness. */
+  { const SU = 12, SV = 26, vp = [], vuv = [], vq = [], vs = [], vi = [], drop = F.top - F.foot;
+    const ribbon = (v0, hw, n, layer) => { const base = vp.length / 3, launch = 3.6 + hw * 0.16 + layer * 1.1, flare = 0.24 + 0.1 * layer, wide = hw * (layer ? 1.06 : 1);
+      for (let j = 0; j <= SV; j++) { const b = j / SV; for (let i = 0; i <= SU; i++) { const a = i / SU, u = -3.3 - 2.2 * (1 - b) ** 3 + launch * b ** 0.62 + Math.sin(a * Math.PI) * 0.9 * (0.3 + 0.7 * b), xz = fp(u, v0 + (a - 0.5) * 2 * wide * (1 + b * flare));
+          vp.push(xz[0], F.top + 0.14 - (drop + 0.1) * b ** 1.48, xz[1]); vuv.push(a, b); vq.push(n * 3.71 + 1.2 + layer * 11.4, (0.5 + hw * 0.05) * (layer ? 0.65 : 1), (0.84 + hw * 0.014) * (layer ? 0.56 : 1), hw); vs.push((0.9 + ((n * 7) % 5) * 0.05) * (layer ? 1.28 : 1));
+          if (i && j) { const k = base + (j - 1) * (SU + 1) + i - 1; vi.push(k, k + SU + 1, k + 1, k + 1, k + SU + 1, k + SU + 2); } } } };
+    F.veils.forEach(([v0, hw], n) => { ribbon(v0, hw, n, 0); if (hw >= 6) ribbon(v0, hw, n, 1); });
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(vp, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(vuv, 2)); g.setAttribute('q', new THREE.Float32BufferAttribute(vq, 4)); g.setAttribute('sp', new THREE.Float32BufferAttribute(vs, 1)); g.setIndex(vi); g.computeVertexNormals();
+    /* q: x the veil's own number, y how thick it is, z how solid, w its half width (so that streaks are the same size on a wide veil as on a narrow one). sp: its own pace */
+    const veilMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uT: wind, uFog: { value: new THREE.Color(0xa9c8e6) }, uDen: { value: 0.00013 }, uDim: dim },
+      vertexShader: `#include <common>
+#include <logdepthbuf_pars_vertex>
+attribute vec4 q; attribute float sp; uniform float uT; varying vec2 vUv; varying vec4 vQ; varying float vS; varying float vD; varying float vLit;
+void main() { vUv = uv; vQ = q; vS = sp;
+  /* the sheet surges in and out as it falls: most in the middle of the drop, still at the lip */
+  float mid = smoothstep( 0.0, 0.25, uv.y ) * smoothstep( 1.0, 0.85, uv.y );
+  vec3 pos = position + normal * ( sin( uv.y * 13.0 - uT * 5.2 * sp + uv.x * 5.0 + q.x ) * 0.42 + cos( uv.y * 23.0 - uT * 8.4 * sp - uv.x * 9.0 ) * 0.18 ) * mid;
+  vLit = 0.78 + 0.22 * abs( normalize( normalMatrix * normal ).z );
+  vec4 mv = modelViewMatrix * vec4( pos, 1.0 ); vD = -mv.z; gl_Position = projectionMatrix * mv;
+#include <logdepthbuf_vertex>
+}`,
+      fragmentShader: `#include <logdepthbuf_pars_fragment>
+varying vec2 vUv; varying vec4 vQ; varying float vS; varying float vD; varying float vLit; uniform float uT; uniform vec3 uFog; uniform float uDen; uniform float uDim;
+float h( vec2 p ) { return fract( sin( dot( p, vec2( 127.1, 311.7 ) ) ) * 43758.5453 ); }
+float n( vec2 p ) { vec2 i = floor( p ), f = fract( p ); f = f * f * ( 3.0 - 2.0 * f ); return mix( mix( h( i ), h( i + vec2( 1.0, 0.0 ) ), f.x ), mix( h( i + vec2( 0.0, 1.0 ) ), h( i + vec2( 1.0, 1.0 ) ), f.x ), f.y ); }
+float fb( vec2 p ) { float v = 0.0, a = 0.5; for ( int i = 0; i < 4; i++ ) { v += a * n( p ); p = p * vec2( 2.05, 1.92 ) + vec2( 3.1, 7.7 ); a *= 0.5; } return v; }
+void main() {
+#include <logdepthbuf_fragment>
+  float u = vUv.x, v = vUv.y, seed = vQ.x, dens = vQ.y, solid = vQ.z, t = uT * vS, wd = vQ.w / 4.0;
+  float acc = pow( v + 0.04, 0.82 );   /* slow as it rolls over the lip, quick below */
+  /* three layers of streaks at three speeds. The numbers that multiply acc and t must keep their signs: the pattern travels DOWN (ZW-081) */
+  float n1 = fb( vec2( u * 5.5 * wd + seed, acc * 6.3 - t * 2.2 ) );
+  float n2 = fb( vec2( u * 13.5 * wd - seed * 1.7, acc * 10.8 - t * 3.5 ) + vec2( n1 * 0.35, 0.0 ) );
+  float n3 = n( vec2( u * 28.0 * wd + seed * 2.3, acc * 15.6 - t * 4.9 ) );
+  float streaks = smoothstep( 0.24, 0.82, n1 * 0.48 + n2 * 0.36 + n3 * 0.16 );
+  float en = ( n1 - 0.5 ) * 0.18 + ( n2 - 0.5 ) * 0.09, edge = smoothstep( 0.0, 0.22, u + en ) * smoothstep( 1.0, 0.78, u + en );
+  float top = smoothstep( 0.0, 0.07, v ), crest = smoothstep( 0.28, 0.04, v ) * 0.45, plunge = smoothstep( 0.68, 0.98, v ) * 0.75, core = sin( clamp( u, 0.0, 1.0 ) * 3.14159 );
+  float foam = clamp( streaks * 0.78 + core * dens * 0.48 + crest + plunge, 0.0, 1.0 );
+  float spark = pow( clamp( n2 * n3 * 1.55, 0.0, 1.0 ), 4.0 ) * 0.42;
+  vec3 c = mix( vec3( 0.36, 0.85, 0.88 ), vec3( 1.0 ), smoothstep( 0.22, 0.78, foam ) ) * vLit + vec3( 1.0 ) * ( plunge * 0.32 + spark );
+  float a = clamp( mix( streaks * 0.85, 1.0, dens * 0.55 * core ) * edge * top * solid, 0.0, 0.98 ); a = clamp( a + plunge * edge * 0.28 * solid, 0.0, 0.98 );
+  if ( a < 0.015 ) discard;
+  float f = 1.0 - exp( -uDen * uDen * vD * vD ); gl_FragColor = vec4( mix( min( c, vec3( 1.0 ) ) * uDim, uFog, f ), a ); }` });
+    const m = new THREE.Mesh(g, veilMat); m.renderOrder = 2; m.frustumCulled = false; scene.add(m); }
   /* grey boulders, as in the picture: at the foot of the wall between the veils, round the shore, and standing in the pool. Made here, each a
      lumpy ball pressed flat, because the catalogue's rocks are brown. Dark and wet at the waterline. */
   { let sd = 211; const rr = () => (sd = (sd * 16807) % 2147483647) / 2147483647, list = [], gaps = F.veils.map((q, i) => [q[0] + q[1], F.veils[i + 1] ? F.veils[i + 1][0] - F.veils[i + 1][1] : F.fan + 5]); gaps.unshift([-F.fan - 5, F.veils[0][0] - F.veils[0][1]]);
     for (const [a, b] of gaps) for (let k = 0; k < (b - a > 5 ? 3 : 2); k++) list.push([1.5 + rr() * 4.5, a + (b - a) * rr(), 1.6 + rr() * 2.2]);
     for (let k = 0; k < 30; k++) { const ang = (k + rr()) / 30 * 2.9 - 1.45, u = Math.cos(ang) * F.len * 0.99, v = Math.sin(ang) * F.half * 0.99; if (Math.abs(v) < 16 && u > F.len * 0.8) continue; /* the river's way out is left open */ list.push([Math.max(1, u), v, 1.2 + rr() * 2.4]); if (rr() < 0.5) list.push([Math.max(1, u * 0.96 + rr() * 3), v * 0.95 + rr() * 3, 0.8 + rr()]); }
     for (const q of [[16, -24, 2.6], [22, 30, 3.2], [34, -6, 2], [41, -38, 2.8], [52, 18, 3.6], [63, -14, 2.2], [70, 26, 1.8], [26, 6, 1.5], [47, 44, 2.1], [19, -27, 1.3], [55, 22, 1.6]]) list.push(q);
-    const geo = new THREE.IcosahedronGeometry(1, 3) /* at 2 the big one in the pool showed its flat faces */, gp = geo.attributes.position, V3 = new THREE.Vector3(); for (let i = 0; i < gp.count; i++) { V3.fromBufferAttribute(gp, i); const k = 1 + 0.22 * Math.sin(V3.x * 3.1 + V3.y * 1.7) + 0.16 * Math.sin(V3.z * 4.3 - V3.x * 2.2) + 0.1 * Math.sin(V3.y * 6.1 + V3.z * 1.3); V3.multiplyScalar(k); gp.setXYZ(i, V3.x * 1.25, V3.y * 0.7, V3.z); } geo.computeVertexNormals();
+    const geo = new THREE.IcosahedronGeometry(1, 3) /* at 2 the big one in the pool showed its flat faces */, gp = geo.attributes.position, V3 = new THREE.Vector3(); for (let i = 0; i < gp.count; i++) { V3.fromBufferAttribute(gp, i); const k = 1 + 0.22 * Math.sin(V3.x * 3.1 + V3.y * 1.7) + 0.16 * Math.sin(V3.z * 4.3 - V3.x * 2.2) + 0.1 * Math.sin(V3.y * 6.1 + V3.z * 1.3); V3.multiplyScalar(k); gp.setXYZ(i, V3.x * 1.25, V3.y * 0.7, V3.z); } { /* rounded, not faceted: this ball's triangles do not share their corners, so working the normals out from the triangles gives flat faces. Each point is given the way a squashed ball faces there instead */ const gn = geo.attributes.normal; for (let i = 0; i < gp.count; i++) { V3.set(gp.getX(i) / 1.5625, gp.getY(i) / 0.49, gp.getZ(i)).normalize(); gn.setXYZ(i, V3.x, V3.y, V3.z); } }
     const mat = new THREE.MeshStandardMaterial({ color: 0x9a9c98, roughness: 0.92, metalness: 0 }), wetY = { value: F.foot }; mat.onBeforeCompile = (sh) => { sh.uniforms.uWet = wetY; sh.vertexShader = 'varying float vWy;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vWy = ( modelMatrix * instanceMatrix * vec4( position, 1.0 ) ).y;'); sh.fragmentShader = 'varying float vWy; uniform float uWet;\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= mix( 0.42, 1.0, smoothstep( 0.15, 0.9, vWy - uWet ) );'); };
     const im = new THREE.InstancedMesh(geo, mat, list.length), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), C = new THREE.Color(); list.forEach(([u, v, s], i) => { const xz = fp(u, v); E.set((rr() - 0.5) * 0.5, rr() * 6.28, (rr() - 0.5) * 0.5); M.compose(V3.set(xz[0], F.foot - 0.12 * s, xz[1]), Q.setFromEuler(E), new THREE.Vector3(s * (0.8 + 0.5 * rr()), s * (0.7 + 0.5 * rr()), s * (0.8 + 0.5 * rr()))); im.setMatrixAt(i, M); const g = 0.82 + 0.3 * rr(); im.setColorAt(i, C.setRGB(g, g, g * (0.96 + 0.06 * rr()))); }); im.castShadow = im.receiveShadow = true; im.frustumCulled = false; scene.add(im); }
   /* where each veil lands: a patch of white, breathing, drawn out along the foot of the wall; and light mist. It is a calm fall, not a thundering one:
