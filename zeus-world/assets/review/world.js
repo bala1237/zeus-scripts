@@ -15,7 +15,7 @@ import { createAnimals } from './worldanimals.js';
 import { createLife } from './worldlife.js';
 import { createSound } from './worldsound.js';
 import { createVoice } from './worldvoice.js';
-import { TOUR } from './zeyatour.js';
+import { TOUR, LOOKS_CHECKED } from './zeyatour.js';
 import { TIMES } from './zeyatimes.js';
 import { createPeople } from './worldpeople.js';
 import { connectObs } from './obsremote.js';
@@ -83,7 +83,7 @@ function lookFor(key, L) { if (!L) return null; if (L.shot != null) return L; co
   return { x, z, min: L.min, o: { r0, r1, h0, h1, th: L.th ?? 1.5, from, sweep, fov: L.fov ?? 40 } }; }
 let lookKey = '';
 function tourLook() { const at = voice?.telling && voice.at; if (!at || !at.line) { lookKey = ''; return; } const id = at.key + at.line; if (id === lookKey) return; lookKey = id;
-  const p = TOUR.find((x) => x.key === at.key), L = lookFor(at.key, p?.looks?.[at.line - 1]), sec = (TIMES[`${at.key}-${String(at.line).padStart(2, '0')}`] || 10) + 1.0;
+  const p = TOUR.find((x) => x.key === at.key), L = LOOKS_CHECKED.includes(at.key) ? lookFor(at.key, p?.looks?.[at.line - 1]) : null, sec = (TIMES[`${at.key}-${String(at.line).padStart(2, '0')}`] || 10) + 1.0;
   dir.key = at.key; dir.clock = 0; if (L) { dir.look = L; dir.lookSec = sec; dir.mode = 'look'; } else if (dir.mode !== 'place') dir.mode = 'place'; }
 function markZeya() { tourLook(); const b = $('zeya'); if (!b || !voice) return; b.classList.toggle('on', voice.telling); b.textContent = voice.telling ? 'Stop Zeya' : 'Tell the story'; const n = $('zeyaAt'); if (n) n.textContent = voice.telling && voice.at ? (voice.at.line ? `Zeya: ${voice.at.name}, ${voice.at.line}` : `Zeya: on the way to ${voice.at.name}`) : ''; }
 function tellStory() { if (!voice) return; quiet = 0; voice.begin(0); }

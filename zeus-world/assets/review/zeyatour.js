@@ -41,8 +41,8 @@ export const TOUR = [
     { at: [0, 0], r: [36, 22], h: [10, 5], th: 3, toward: [0, -30], sweep: 0.5 },                  // the mill from over the river
     { at: [0, -3], r: 9.5, h: 2.4, th: 2.2, toward: [7, -14], sweep: 0.35, fov: 40 },             // the wheel
     { at: [0, 0], r: 12.5, h: 2.4, th: 2.2, toward: [0, 20], sweep: 0.45 },                       // walls and the lamp by the door, from the land
-    { at: [0, 0], r: 27, h: 6.5, th: 3, toward: [-10, 24], sweep: 0.4 },                          // the mill, the river behind it
-    { o: 'jetty', at: [0, 0], r: 14, h: 3, th: 1, toward: [4, 16], sweep: 0.4 },                  // the jetty
+    { at: [0, 0], r: [20, 31], h: [4, 9], th: 3, toward: [16, -26], sweep: 0.4 },                 // pulling back over the river, the mill and its wheel
+    { o: 'jetty', at: [0, 0], r: 12, h: 2.2, th: 1, toward: [-3, -16], sweep: 0.4 },              // the jetty, from over the water
     { at: [0, -6], r: [17, 11], h: 1.7, th: 2.4, toward: [-9, -18], sweep: 0.3 },                 // low over the water, the wheel turning
   ], join: "And you can get a home here. Really. Keep your hands busy. Tap, tap, tap. The five busiest pairs of hands in this stream get noticed, every single night. This valley was built by busy hands. Onwards, to the ford." },
 
@@ -55,11 +55,11 @@ export const TOUR = [
     "I like the ford because it slows people down. You can't rush a river. You roll up your robe, you step in, and for one whole minute, you are not in a hurry.",
   ], looks: [
     { at: [0, 0], r: [62, 40], h: [24, 12], th: 1, sweep: 0.5 },
-    { at: [0, 0], r: 14, h: 1.8, th: 0.6, sweep: 0.5 },                                           // at the water
-    { at: [0, 0], r: 22, h: 2.6, th: 1.2, from: 2.4, sweep: 0.4 },
-    { at: [0, 0], r: 30, h: 5, th: 1, from: 4.2, sweep: 0.4 },
+    { at: [0, 0], r: 22, h: 2.6, th: 1.2, from: 2.4, sweep: 0.4 },                                // someone wading across
+    { at: [0, 0], r: 30, h: 5, th: 1, from: 4.2, sweep: 0.4 },                                    // up the river, the way the water comes
+    { at: [0, 0], r: 34, h: 9, th: 1, from: 3.3, sweep: 0.4 },
     { at: [0, 0], r: 85, h: 48, th: 0, from: 1.0, sweep: 0.5 },                                   // river one way, road the other
-    { at: [0, 0], r: [19, 12], h: 2, th: 1, from: 5.2, sweep: 0.3 },
+    { at: [0, 0], r: [27, 17], h: 2.4, th: 1.2, from: 2.2, sweep: 0.3 },
   ], join: "Speaking of taking your time. Nobody here got a home on their first day. You show up, you speak up, you come back. That's how a stranger becomes a familiar name. And I never forget a name. Up the hill we go." },
 
   { key: 'hills', name: "The Shepherds' Hill", lines: [
@@ -226,4 +226,7 @@ export const TOUR = [
   ], looks: [null, null, null, null, null], join: "That's the tour. If you just arrived, here's all you need. Talk, and the valley learns your name. Tap, and you get noticed. Stand behind this world, and you earn a plot, build a home, and watch it grow. Shall we go round again? Back to Riverbend." },
 ];
 // every recording: its file and its words, in the order they are heard
+// The places whose close shots have been looked at in stills (assets/looksheet.mjs) and put right. A place not listed here keeps its own
+// shots until its close shots have been checked: a camera pointed at the wrong thing is worse than a general view.
+export const LOOKS_CHECKED = ['village', 'mill', 'ford'];
 export const CLIPS = TOUR.flatMap((p) => [...p.lines.map((text, i) => ({ file: `${p.key}-${String(i + 1).padStart(2, '0')}`, text })), { file: `${p.key}-join`, text: p.join }]);
