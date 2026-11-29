@@ -34,8 +34,8 @@ The scenes are still the pages they were. `live.html` holds one of them at a tim
 
 - **Open world:** Zeya's tour. It asks the co-host app before every line (ZW-086, `knowledge/world.md`).
 - **Hero film:** a narrated film with its own sound, and a spoken name line. **Not covered:** it would talk over Zeya.
-- **Open world, City, Blossom Falls:** otherwise the sound of the place only (water, birds, crowd), no speech.
-- **Lasers, Music stage, Andie's Place, Liquid sky:** no sound of their own. The first three listen to the music; they do not play any.
+- **Open world, Blossom Falls:** otherwise the sound of the place only (water, birds, wind), no speech.
+- **City, Lasers, Music stage, Andie's Place, Liquid sky:** no sound of their own. The first three listen to the music; they do not play any.
 
 ### Blossom Falls (ZW-082)
 
