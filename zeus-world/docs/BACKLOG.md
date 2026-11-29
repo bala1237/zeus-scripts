@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-071.**
+- **Next number: ZW-072.**
 
 ## Open
 
@@ -81,6 +81,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-068 | Bug | Tell the story: no voice in the control room, though the world's sound is heard | High (proposed) | Fix shipped 29 Nov 2026; waiting for the owner's ear | 29 Nov 2026, owner |
 | ZW-069 | Enhancement | Zeya's narration: keep talking, match the pictures, walk through the homes and how to join | High | Draft 3 written 29 Nov 2026 (19 lines, one a shot); waiting for the owner's word to record (about 800 ElevenLabs credits) | 29 Nov 2026, owner |
 | ZW-070 | Bug | Open world: Zeya and the world's sound echo, heard from the control room and OBS at once | High | Fix shipped 29 Nov 2026; waiting for the owner's ear | 29 Nov 2026, owner |
+| ZW-071 | Enhancement | How viewers take part: earned places (top commenters, top tappers, a plot for big support) | High | In discussion with the owner 29 Nov 2026; nothing built | 29 Nov 2026, owner |
 
 ## Closed
 
@@ -805,3 +806,12 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Cause (mine, ZW-068):** to answer "no voice" the control room was made to speak whenever its Sound was on. He hears OBS as well, so she was heard twice, a moment apart. The world's own sound has always played in both places; a voice makes the doubling obvious.
 - **Changed:** one rule for all of the world's sound, Zeya included. A page with controls that is linked to OBS is silent; OBS is the one heard. A tick box, **Hear it here too**, brings the page's sound back, and a note beside it says which it is ("heard in OBS only" / "heard here and in OBS"). A page not linked to OBS is always heard. The choice is remembered.
 - **Checked:** against a stand-in for OBS, that the linked page's sound is muted and the tick box brings it back. **Not checked:** by ear.
+
+### ZW-071: How viewers take part
+
+- **Raised:** 29 Nov 2026, by the owner, about the narration: "the explaining places are fine. but people need to know , what they have to do to participate. lets discuss".
+- **First proposal (session's):** type your name in the chat and a named traveller appears on the road. He said "lets do it", then, before anything was built, corrected it.
+- **The owner's rule, 29 Nov 2026 (his words):** "typing a name doesn't get anything. they need to earn it. top 5 commentors and top 5 tappers. big support gets them a plot and they can start building. we need to say it in a subtle way and not mention gift".
+- **So:** nothing is given for arriving. Three earned ways in: the five who comment most, the five who tap most, and a plot to build on for big support. Zeya says it without the word "gift", without amounts and without ranking anyone by spend (the constitution's rules too).
+- **Not decided:** what the two top fives receive; whether the fives are live or awarded at set moments; what counts as big support and where plots are; whether anything is remembered between streams; how the stream's events reach the page (TikFinity, EulerStream, the Zeya app) and a by-hand version first.
+- **Nothing built.** Narration draft 3 (ZW-069) is on hold: its "comment, tap, share, and you're a citizen" lines are wrong under this rule.
