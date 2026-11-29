@@ -136,7 +136,7 @@ export function createLand({ scene, tickers, trees, workers = Math.max(2, Math.m
 /* aerated water: paler and greener where it is torn */
             gAir = smoothstep( 0.42, 0.72, c.x ) * ( 0.4 + 0.6 * rough ) * ed;
             /* white water: where the turbulence is strongest; about a third of a rough stretch, a tenth of a smooth one */
-            float foam = smoothstep( 0.64 - 0.13 * rough, 0.78 - 0.13 * rough, c.y ) * ( 0.45 + 0.55 * rough );
+            float foam = smoothstep( 0.66 - 0.08 * rough, 0.82 - 0.08 * rough, c.y ) * ( 0.4 + 0.5 * rough );   /* at 0.64 less 0.13 the rough stretches were nearly all white */
             /* and along each bank, a ragged edge of it */
             foam = max( foam, smoothstep( 0.40, 0.56, c.y ) * ( 1.0 - smoothstep( 0.02, 0.30, vAcross ) ) * 0.9 );
             /* foam is lace, not paint: holes and threads in it, carried along with it */
@@ -146,7 +146,7 @@ export function createLand({ scene, tickers, trees, workers = Math.max(2, Math.m
                is not a mirror: it is white, lit by the sun and the sky like chalk. So it goes on top of the finished water. */
             /* its brightness is the day's (uDim), not worked out from the lights: dividing the lit colour by the water's colour to
                get the light back came out nearly black, and the foam was there but could not be seen. */
-            outgoingLight = mix( outgoingLight, vec3( 0.42, 0.66, 0.64 ) * uDim, gAir * 0.45 );
+            outgoingLight = mix( outgoingLight, vec3( 0.42, 0.66, 0.64 ) * uDim, gAir * 0.32 );
             outgoingLight = mix( outgoingLight, vec3( 0.93, 0.96, 0.96 ) * uDim, gFoam ); }
           #include <opaque_fragment>`); } };
     tickers.push((t) => { const fx = t * speed * flow[0], fy = t * speed * flow[1]; u.uC.value.set(fx, fy);

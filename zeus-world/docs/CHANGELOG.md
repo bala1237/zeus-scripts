@@ -4,6 +4,7 @@ What changed, when and why. Newest first. One entry per piece of work, in plain 
 
 ## 30 Nov 2026
 
+- **Heavy river water and a proper waterfall (ZW-080).** The owner chose "realistic, heavier water" and a tall fall with mist from his pictures. The river now has long streaks of white water and pale torn water carried downstream, rapids and smoother stretches, and boulders with foam wakes. The fall is three sheets deep, whiter, with a large slow cloud of mist and a churning pool. Many more fish, and more of them jumping, in front of the camera.
 - **The river flows, and has fish (ZW-079).** Bands of lighter and darker water and flecks of foam now travel downstream, so the current can be seen, near and far. A shoal of fish holds against the current under the surface, and every few seconds one jumps clear and falls back with a ring of ripples.
 - **The mill wheel is driven by water (ZW-078).** Water runs along the mill's trough, pours onto the wheel, rides down in the paddles and falls into the river in drops and curtains, with foam where it lands. The wheel's wood looks wet.
 - **The picture no longer jumps in the control room (ZW-077).** It was being resized whenever the top bar's message changed length.

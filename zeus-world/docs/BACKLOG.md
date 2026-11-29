@@ -90,7 +90,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-077 | Bug | A flicker: the picture jumps in the control room | High | Cause found in the owner's recording and fixed 30 Nov 2026 (the control room's bar changing height); waiting for his eye | 30 Nov 2026, owner |
 | ZW-078 | Enhancement | The mill wheel turns but the water takes no part in it | Medium (proposed) | Shipped 30 Nov 2026, judged on stills; movement waits for the owner | 30 Nov 2026, owner |
 | ZW-079 | Enhancement | The river should be seen to flow; fish in it, and fish jumping | Medium (proposed) | Shipped 30 Nov 2026, judged on stills; movement waits for the owner | 30 Nov 2026, owner |
-| ZW-080 | Enhancement | River as heavy, fast water; the waterfall after the owner's picture | High | In progress 30 Nov 2026 | 30 Nov 2026, owner |
+| ZW-080 | Enhancement | River as heavy, fast water; the waterfall after the owner's picture | High | Shipped 30 Nov 2026, judged on stills; movement waits for the owner | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -931,3 +931,7 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Built, the river:** large torn streaks of pale aerated water and white water, in the water's own colour, carried downstream faster in the middle than at the banks; stretches of rapids and of smoother water; a ragged white edge along each bank; half as fast again. Boulders in the stream every forty metres or so, wet at the waterline, each with a wake of foam drawn out behind it and a collar of white round it.
 - **Built, the fall:** three sheets one in front of another, each with its own pattern and pace, so it has depth; whiter and denser; a slow cloud of mist at the foot, far larger than before; a white turning pool with rings going out.
 - **Fish:** not yet changed (he saw "hardly any").
+- **How it went:** three tries at the white water changed nothing in the stills. A diagnostic picture (the shader made to show its own working values as colours) showed the foam was there and unlit; see `knowledge/world.md`, "Heavy water". Once lit it was too much (the stretch by the mill nearly all white) and was pulled back, which was **not** re-rendered.
+- **Fish, after "hardly any":** a hundred and ten in the shoal, paler and larger; seven jumpers, larger, every one to four seconds, and they choose a spot in front of the camera when the river is in view.
+- **Seen in stills:** the river with white water (ford, mill, from the air); a rock in the stream; the fall wider and denser with mist at its foot.
+- **Not seen:** any movement; the rocks' wakes and collars close up; the fall's pool; the fish as changed.
