@@ -14,7 +14,7 @@ Made 26 Nov 2026 (ZW-058, ZW-059). The owner streams through OBS and had one add
 The scenes are still the pages they were. `live.html` holds one of them at a time in a frame. Where it runs decides what it is.
 
 - **In OBS: the picture.** Nothing but the scene, filling the source. Add it once, as a browser source of 1920 by 1080, and never change the address again. It starts on the scene it showed last (the world the first time).
-- **In a browser: the control room.** A bar at the top: a tab for each scene (Open world, City, Lasers, Liquid sky, Music stage, Hero film, Andie's Place), the one connection to OBS, **Show this in OBS**, and **Copy the address for OBS**. Under the bar, the scene of the tab with its own controls, as on its own page.
+- **In a browser: the control room.** A bar at the top: a tab for each scene (Open world, City, Lasers, Liquid sky, Blossom Falls, Music stage, Hero film, Andie's Place), the one connection to OBS, **Show this in OBS**, and **Copy the address for OBS**. Under the bar, the scene of the tab with its own controls, as on its own page.
 - Looking at a tab changes nothing on the stream. **Show this in OBS** does; the tab then carries a red "IN OBS" mark.
 - "Settings in OBS" takes what would be written in that scene's address (`input=rode`, `bpm=128`, `light=dusk`), kept per scene, sent with Show.
 
@@ -22,13 +22,24 @@ The scenes are still the pages they were. `live.html` holds one of them at a tim
 
 - The control room is connected to OBS's own remote control (`obsremote.js`, as before) and sends events that OBS hands to its browser sources:
   - `zeusLive` `{ cmd: 'show', scene, opts }`: change scene. The picture goes dark for a third of a second, loads the scene, and comes back. The scene before is thrown away, with its memory.
-  - `zeusWorld`, `zeusHero`, `zeusLiquid`, `zeusCity`: the scenes' own orders. OBS delivers them to `live.html`, which passes them into the frame.
+  - `zeusWorld`, `zeusHero`, `zeusLiquid`, `zeusBlossom`, `zeusCity`: the scenes' own orders. OBS delivers them to `live.html`, which passes them into the frame.
 - A scene shown inside the control room does not connect to OBS itself: it finds `parent.zeusLive` (see `host` in `source.js`) and sends through that. Its own password box is hidden. So one password, one connection.
 - An order for a scene that is not on screen is dropped, with one exception: a hero film told to play is put on screen first, and the order is kept until the film's page says it listens (`sceneReady`, a message to the page around it).
 - A scene that is in OBS by its own address (an old `hero.html` or `world.html` source left beside `live.html`) ignores numbered messages: they are meant for the scene inside `live.html`, and OBS hands every event to every source. Without this a film played twice, with two sounds (ZW-061). The old pages' own remotes send no number, so they still work.
 - Every message from the control room carries a number (`_n`); a scene obeys a number once (`onceOnly`), in case OBS ever hands an event to the frame as well as to the page.
 - Without OBS, two tabs of one browser work: `live.html?ui=0` in one, `live.html` in the other (a BroadcastChannel carries Show; the scenes' own channels carry their orders).
 - From outside, later (TikFinity): `window.zeusShow('hero')` on the picture.
+
+### Blossom Falls (ZW-082)
+
+`blossom.html` with the folder `blossom/` is a scene the owner built himself in another tool (30 Nov 2026) and sent as a zip: a wide waterfall into a lagoon, with a blossom branch, lotus, a leafy canopy, drifting petals, fish, birds and its own sound. It is three.js, about 5,000 lines, and draws every texture in code: no models, no pictures, nothing fetched. It is set in as he built it; only `blossom/main.js` and the page's two addresses were touched.
+
+- What was changed: its two polyfill packages were dropped (the settings panel's button is opened by hand where the browser lacks `commandfor`); `pageQuery()` hides the badge, the dock and the panel in OBS; the remote was added.
+- Its order is its whole state: `zeusBlossom` `{ view, mood, flow, mist, breeze, sound, paused }`, sent on every change. `view`: original, valley, closeup, lotus, aerial, orbit. `mood`: noon, golden, moonlit. The same names work in the address.
+- Dragging the picture with the mouse is not sent to OBS: the stream keeps to the named views.
+- Sound: inside the control room the sound button switches the sound on in OBS only, so it is not heard twice. On the page opened by itself it plays there.
+- It was written for three.js 0.172 and runs on this project's 0.187 without change (checked: loads with no errors, still looked at).
+- Its parts are the source for rebuilding the open world's own falls in this look (ZW-082, second half): `scene/waterfalls.js` (soft veils), `scene/blossoms.js` (branch and petals), `scene/foliage.js` (canopy, lotus), `scene/terrain.js` and `scene/textures.js` (rocks).
 
 ### Liquid Sky (ZW-060)
 
@@ -65,7 +76,7 @@ How it was found: his screen recording, taken apart with ffmpeg. Average brightn
 ### Known limits
 
 - The control room runs its own copy of the scene, so the computer draws the scene twice (once in Chrome, once in OBS). The world and the city are heavy; if the stream's frame rate suffers, look at a light tab (Hero film) after pressing Show, or ask for a "controls only" mode.
-- The world, the city, the hero film and Liquid Sky take live orders. The lasers, the stage and Andie's Place have none yet: their controls in the control room change the control room's copy only. What reaches OBS for them is the scene and its "Settings in OBS". Orders for the lasers (theme, gifts) are the natural next step.
+- The world, the city, the hero film, Liquid Sky and Blossom Falls take live orders. The lasers, the stage and Andie's Place have none yet: their controls in the control room change the control room's copy only. What reaches OBS for them is the scene and its "Settings in OBS". Orders for the lasers (theme, gifts) are the natural next step.
 - The control room cannot ask OBS what it is showing. "OBS was last told" is what this browser sent last.
 - After the hero film ends the picture stays on the film's last frame; going back to the scene before is by hand.
 

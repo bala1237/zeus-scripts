@@ -92,7 +92,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-079 | Enhancement | The river should be seen to flow; fish in it, and fish jumping | Medium (proposed) | Shipped 30 Nov 2026, judged on stills; movement waits for the owner | 30 Nov 2026, owner |
 | ZW-080 | Enhancement | River as heavy, fast water; the waterfall after the owner's picture | High | Shipped 30 Nov 2026, judged on stills; movement waits for the owner | 30 Nov 2026, owner |
 | ZW-081 | Enhancement | The waterfall redone completely, after the owner's picture of a wide fall into a turquoise pool | High | Built 30 Nov 2026; on the preview, waiting for the owner's check | 30 Nov 2026, owner |
-| ZW-082 | Enhancement | Bring the falls up to the owner's own "Blossom Falls" scene (blossom branch, lotus, leafy canopy on the wall, soft veils, drifting petals) | High | Waiting for the owner's code, 30 Nov 2026; nothing built | 30 Nov 2026, owner |
+| ZW-082 | Enhancement | Bring the falls up to the owner's own "Blossom Falls" scene (blossom branch, lotus, leafy canopy on the wall, soft veils, drifting petals) | High | Part 1 built 30 Nov 2026 (his scene is a tab in the control room), waiting for his check; part 2 (the open world's falls in this look) not started | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -960,4 +960,6 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 
 - **Asked:** 30 Nov 2026, by the owner, with a screenshot of a scene he built himself in another tool, running on his own computer ("Blossom Falls"): "looks absolutely stunning and real. code is there in my local".
 - **What his scene has that ours (ZW-081) lacks:** a branch of red and pink blossom across the foreground; pink lotus on lily pads; a thick canopy of large leaves along the top of the wall and hanging over it; veils that are soft and blurred, not striped; petals drifting through the air; big foreground rocks with rippling light on them; stronger, more saturated colour; views by name (Original View, Main Falls, Lotus Shore, Aerial Vista, Lagoon Glide).
-- **State:** waiting for his code. This session cannot reach his computer (no folder is shared with it). Nothing built.
+- **His code arrived** 30 Nov 2026 as a zip: a three.js scene of about 5,000 lines that draws everything in code.
+- **Part 1, built 30 Nov 2026:** his scene is in the control room as its own tab, "Blossom Falls", exactly as he built it. Controls hidden in OBS; his views, moods, three sliders, sound and pause steer the picture in OBS. Checked here: the page loads with no errors and a still without controls was looked at. Not checked: motion, sound, and the remote through real OBS. Waiting for the owner.
+- **Part 2, not started:** rebuild the open world's Falls of Zeus (ZW-081) with this scene's parts: soft veils, the blossom branch and petals, the leafy canopy, lotus, the rocks, the stronger colour.

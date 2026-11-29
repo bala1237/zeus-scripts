@@ -16,6 +16,7 @@ export const SCENES = {
   city: { name: 'City', page: 'city.html', event: 'zeusCity', hint: 'view=plaza' },
   laser: { name: 'Lasers', page: 'laser.html', hint: 'input=rode  or  bpm=128' },
   liquid: { name: 'Liquid sky', page: 'liquid.html', event: 'zeusLiquid', hint: 'pal=aurora' },
+  blossom: { name: 'Blossom Falls', page: 'blossom.html', event: 'zeusBlossom', hint: 'view=lotus  or  mood=golden' },
   stage: { name: 'Music stage', page: 'stage.html', hint: 'bpm=128' },
   hero: { name: 'Hero film', page: 'hero.html', event: 'zeusHero', hint: 'captions=1' },
   andie: { name: "Andie's Place", page: 'andie.html', hint: 'bpm=124' },
