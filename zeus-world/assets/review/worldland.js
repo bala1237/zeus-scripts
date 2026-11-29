@@ -94,9 +94,14 @@ export function createLand({ scene, tickers, trees, workers = Math.max(2, Math.m
   //   looking straight down into a river you see the bed; across it you see the sky.
   function water(color, speed, rough, ns, flow = [1, 0.6], banks = false) { const m = new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: 0, normalMap: ripple, normalScale: new THREE.Vector2(ns, ns), envMapIntensity: 1.5, transparent: true, opacity: 0.95 });
     const u = { uA: { value: new THREE.Vector2() }, uB: { value: new THREE.Vector2() }, uC: { value: new THREE.Vector2() } };
-    m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, u); sh.fragmentShader = 'uniform vec2 uA; uniform vec2 uB; uniform vec2 uC;\n' + sh.fragmentShader.replace('texture2D( normalMap, vNormalMapUv )', banks
+    m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, u);
+      /* Far away, a ripple is smaller than a dot of the screen: its bright side is caught in one frame and missed in the next, and the
+         water flickers (ZW-077; it showed from the story's first shot, high over Riverbend). So the ripples are flattened with distance:
+         full strength within 25 m, a tenth of it beyond 220 m (at 40 to 500 m the story's opening shot still showed speckle on the river). Far water should be a calm sheet with the sky in it anyway. */
+      sh.fragmentShader = sh.fragmentShader.replace('mapN.xy *= normalScale;', 'mapN.xy *= normalScale * mix( 1.0, 0.1, smoothstep( 25.0, 220.0, length( vViewPosition ) ) );');
+      sh.fragmentShader = 'uniform vec2 uA; uniform vec2 uB; uniform vec2 uC;\n' + sh.fragmentShader.replace('texture2D( normalMap, vNormalMapUv )', banks
       // the river: broad swells, the main ripples, and a fine glitter, all going the same way, each drawn out along the stream
-      ? '( texture2D( normalMap, vNormalMapUv * vec2( 0.31, 0.12 ) + uA + vec2( 0.37, 0.11 ) ) * 0.46 + texture2D( normalMap, vNormalMapUv * vec2( 0.83, 0.36 ) + uC ) * 0.38 + texture2D( normalMap, vNormalMapUv * vec2( 2.3, 0.95 ) + uB + vec2( 0.13, 0.61 ) ) * 0.16 )'
+      ? '( texture2D( normalMap, vNormalMapUv * vec2( 0.31, 0.12 ) + uA + vec2( 0.37, 0.11 ) ) * 0.5 + texture2D( normalMap, vNormalMapUv * vec2( 0.83, 0.36 ) + uC ) * 0.42 + texture2D( normalMap, vNormalMapUv * vec2( 1.5, 0.62 ) + uB + vec2( 0.13, 0.61 ) ) * 0.08 )'
       // the sea: no one direction; three sizes crossing
       : '( texture2D( normalMap, mat2( 0.92, 0.39, -0.39, 0.92 ) * vNormalMapUv + uC ) * 0.2 + texture2D( normalMap, mat2( 0.8, -0.6, 0.6, 0.8 ) * vNormalMapUv * 0.37 + uA ) * 0.3 + texture2D( normalMap, mat2( -0.28, 0.96, -0.96, -0.28 ) * vNormalMapUv * 0.113 + uB ) * 0.5 )');
       // a river (banks): `across` is 0 at a bank and 1 in midstream
@@ -113,11 +118,11 @@ export function createLand({ scene, tickers, trees, workers = Math.max(2, Math.m
             // flecks of foam drifting along each bank
             float fm = texture2D( normalMap, vNormalMapUv * 2.3 + uC * 1.6 ).r * 0.6 + texture2D( normalMap, vNormalMapUv * 5.1 + uC * 0.9 ).g * 0.4; diffuseColor.rgb = mix( diffuseColor.rgb, vec3( 0.94 ), smoothstep( 0.58, 0.72, fm ) * ( 1.0 - smoothstep( 0.03, 0.34, vAcross ) ) * 0.8 ); }`); } };
     tickers.push((t) => { const fx = t * speed * flow[0], fy = t * speed * flow[1]; u.uC.value.set(fx, fy);
-      if (banks) { u.uA.value.set(fx * 0.55, fy * 0.55); u.uB.value.set(fx * 1.7 + t * 0.006, fy * 1.7); }   // all downstream: the swells slower, the glitter faster
+      if (banks) { u.uA.value.set(fx * 0.55, fy * 0.55); u.uB.value.set(fx * 1.25 + t * 0.006, fy * 1.25); }   // all downstream: the swells slower, the glitter faster
       else { u.uA.value.set(-t * speed * 0.7, t * speed * 0.45); u.uB.value.set(t * speed * 0.3, -t * speed * 0.5); } }); return m; }
   // the sea: one great sheet at sea level that moves with the camera in whole steps of its pattern, so the pattern stays where it is
   const SEA_STEP = 96, seaGeo = new THREE.PlaneGeometry(64000, 64000).rotateX(-Math.PI / 2); { const uv = seaGeo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 64000 / SEA_STEP * 2, uv.getY(i) * 64000 / SEA_STEP * 2); }
-  const seaMat = water(0x0f5278, 0.014, 0.1, 0.17); /* stronger than this and the picture's repeat shows as a grid of lines out to sea */ seaMat.normalMap = ripple.clone(); seaMat.normalMap.anisotropy = 1; seaMat.normalMap.needsUpdate = true; const sea = new THREE.Mesh(seaGeo, seaMat); sea.position.y = 0; sea.receiveShadow = true; sea.renderOrder = 1; scene.add(sea);
+  const seaMat = water(0x0f5278, 0.014, 0.2, 0.17); /* stronger than this and the picture's repeat shows as a grid of lines out to sea */ seaMat.normalMap = ripple.clone(); seaMat.normalMap.anisotropy = 1; seaMat.normalMap.needsUpdate = true; const sea = new THREE.Mesh(seaGeo, seaMat); sea.position.y = 0; sea.receiveShadow = true; sea.renderOrder = 1; scene.add(sea);
   tickers.push(() => { if (last) sea.position.set(Math.round(last.x / SEA_STEP) * SEA_STEP, 0, Math.round(last.z / SEA_STEP) * SEA_STEP); });
   // the river: a ribbon laid along its course at the water's level; where the level drops steeply it becomes white water and, at the cliff, the falls
   const R = river(), F = falls(), rp = [], ruv = [], ri = [], wp = [], wuv = [], wi = []; const steep = (i) => { const a = R[Math.max(0, i - 1)], b = R[Math.min(R.length - 1, i + 1)]; return (a[3] - b[3]) / Math.max(1, b[4] - a[4]); };
@@ -129,7 +134,7 @@ export function createLand({ scene, tickers, trees, workers = Math.max(2, Math.m
   for (let i = 0; i < RF.length; i++) { const p = RF[i], a = RF[Math.max(0, i - 1)], b = RF[Math.min(RF.length - 1, i + 1)], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1, nx = -dz / l, nz = dx / l, w = p[2] + 2.5;
     rp.push(p[0] + nx * w, p[3], p[1] + nz * w, p[0], p[3], p[1], p[0] - nx * w, p[3], p[1] - nz * w); ruv.push(0, p[4] / 9, w / 9, p[4] / 9, w * 2 / 9, p[4] / 9); rac.push(0, 1, 0); rno.push(0, 1, 0, 0, 1, 0, 0, 1, 0); for (let q = 0; q < 3; q++) rta.push(-nx, 0, -nz, -1); if (i) { const k = (i - 1) * 3; ri.push(k, k + 1, k + 3, k + 1, k + 4, k + 3, k + 1, k + 2, k + 4, k + 2, k + 5, k + 4); } }
   const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(rp, 3)); rg.setAttribute('uv', new THREE.Float32BufferAttribute(ruv, 2)); rg.setAttribute('across', new THREE.Float32BufferAttribute(rac, 1)); rg.setAttribute('normal', new THREE.Float32BufferAttribute(rno, 3)); rg.setAttribute('tangent', new THREE.Float32BufferAttribute(rta, 4)); rg.setIndex(ri);
-  const rivMat = water(0x2b7072, 0.085, 0.08, 0.3, [0, -1], true); /* a river is smoother than a sea: at 0.55 it was a choppy lake */ rivMat.side = THREE.DoubleSide; const riv = new THREE.Mesh(rg, rivMat); riv.receiveShadow = true; riv.renderOrder = 1; scene.add(riv);
+  const rivMat = water(0x2b7072, 0.085, 0.2, 0.26, [0, -1], true); /* a river is smoother than a sea: at 0.55 it was a choppy lake */ rivMat.side = THREE.DoubleSide; const riv = new THREE.Mesh(rg, rivMat); riv.receiveShadow = true; riv.renderOrder = 1; scene.add(riv);
   // white water: a sheet of falling streaks over every steep stretch, strongest at the cliff
   const fallMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, uniforms: { uT: wind, uFog: { value: new THREE.Color(0xa9c8e6) }, uDen: { value: 0.00013 }, uDim: { value: 1 } },
     vertexShader: '#include <common>\n#include <logdepthbuf_pars_vertex>\nvarying vec2 vUv; varying float vK; varying float vD; attribute float k; void main() { vUv = uv; vK = k; vec4 mv = modelViewMatrix * vec4( position, 1.0 ); vD = -mv.z; gl_Position = projectionMatrix * mv;\n#include <logdepthbuf_vertex>\n}',

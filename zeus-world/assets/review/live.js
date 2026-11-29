@@ -46,7 +46,7 @@ if (OUT) { // ---------- the picture
   window.zeusShow = show; show(first || (SCENES[store.get('scene')] ? store.get('scene') : 'world'), first ? '' : store.get('opts') || '');
 } else { // ---------- the control room
   let tab = first || (SCENES[store.get('tab')] ? store.get('tab') : 'world'), sent = SCENES[store.get('sent')] ? store.get('sent') : null, obs = null, n = Date.now(), again = 0, tries = 0;
-  const say = (t) => { $('obsStatus').textContent = t; }, wrap = $('wrap'), fit = () => { wrap.style.top = $('bar').offsetHeight + 'px'; }; new ResizeObserver(fit).observe($('bar')); fit();
+  const say = (t) => { $('obsStatus').textContent = t; $('obsStatus').title = t; }, wrap = $('wrap'), fit = () => { wrap.style.top = $('bar').offsetHeight + 'px'; }; addEventListener('resize', fit); fit(); setTimeout(fit, 600);   /* The scene's top is set when the window is sized, never when the bar's own height changes: following the bar resized the scene every time a message wrapped, and the picture jumped (ZW-077). If the bar does grow, it lies over the top of the scene. */
   const mark = () => { for (const b of $('tabs').children) { b.classList.toggle('on', b.dataset.k === tab); b.classList.toggle('live', b.dataset.k === sent); }
     $('onAir').textContent = sent ? `OBS was last told: ${SCENES[sent].name}` : 'OBS has not been told a scene yet'; $('show').textContent = sent === tab ? `Send ${SCENES[tab].name} to OBS again` : `Show ${SCENES[tab].name} in OBS`; };
   function open(key) { tab = key; store.set('tab', key); $('opts').value = store.get('opts-' + key) || ''; $('opts').placeholder = SCENES[key].hint; view.src = address(key, '', false); mark(); }

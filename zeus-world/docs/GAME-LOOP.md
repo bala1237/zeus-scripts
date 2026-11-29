@@ -91,6 +91,8 @@ Everything a viewer does earns **Bolts**. Bolts do two things at once: they rais
 
 ## 5. Getting the stream's details into the world
 
+**The messages are now written out exactly in `LEDGER-BRIEF.md`**, the brief given to the session building the owner's app. Where this section and that file differ, that file is right.
+
 The owner is building the part that reads who gave what and has Zeya thank them. The world should show the same moment from the same message, so the two can never disagree.
 
 **Proposal: his app is the ledger; the world is the display.**

@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-077.**
+- **Next number: ZW-078.**
 
 ## Open
 
@@ -87,6 +87,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-074 | Enhancement | Show how a plot is built and grows: stages, luxury items, furniture, a tour inside the home | High | Planned, waiting for the owner's choices; nothing built | 29 Nov 2026, owner |
 | ZW-075 | Brainstorm | The game loop: Bolts, community buildings and the Top 20, statues, the catalogue, Super Fans and passports, Kings and Queens, and how the stream's details reach the world | High | Decided by the owner 29 Nov 2026 (`GAME-LOOP.md`, section 6). Building to follow in the order of section 8; nothing built yet | 29 Nov 2026, owner |
 | ZW-076 | Bug | The water does not look real or flowing; the waterfall the same | High | Fix shipped 29 Nov 2026, judged on stills; movement waits for the owner | 29 Nov 2026, owner |
+| ZW-077 | Bug | A flicker: the picture jumps in the control room | High | Cause found in the owner's recording and fixed 30 Nov 2026 (the control room's bar changing height); waiting for his eye | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -878,3 +879,22 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Owner, 29 Nov 2026:** "People supporting battle gets extra bolts. Think about the approach". Proposal written as section 6a of `GAME-LOOP.md`: Bolts doubled for everything during a battle, tripled in the last minute, a flat victory share for everyone who took part, nothing lost in defeat, the three greatest supporters named Defenders (with the existing hero film), all worked out in his app and only shown by the world. Waiting for his word on the numbers.
 - **Tuning after the first stills, 29 Nov 2026:** the river was calmed (ripple strength 0.55 to 0.3) and lightened; the sea's first version showed its repeat as a grid of lines, and was turned down (0.42 to 0.17); the fall was widened. Seen in stills: the river and the sea as tuned. **Not seen:** the fall as widened (the stills of it timed out on this machine).
 - **A fault caught before publishing:** a note added at the end of a long line commented out the code that made the river; the world would not load. It was on the branch for an hour and never on the preview.
+
+### ZW-077: A flicker
+
+- **Reported:** 30 Nov 2026, by the owner, after the merge of the new water: "there is a flicker now". He did not say where.
+- **Likely cause (a guess, from a still):** the new water. It was made very smooth (roughness 0.08) with a fine, fast layer of ripples, which gives pin-point reflections of the sun and sky. A reflection smaller than a dot on the screen is there in one frame and gone the next as the ripples move: that is flicker, worst far away.
+- **Changed:** the water is less mirror-sharp (roughness 0.2 on the river and the sea), and the fine layer is coarser, half as strong and slower.
+- **Not known:** whether this is what he saw. Other candidates if not: the widened sheet of the falls where it meets the cliff; the cuts between close shots in the tour; the mist at the foot of the falls.
+- **Owner, same day:** "its from the start in the story. from the begining". The story's first shot is from high above Riverbend, looking along the river: distant water. That agrees with the guess.
+- **Further change:** the ripples are flattened with distance (full strength within 40 m, a fifth beyond 500 m), since a ripple smaller than a dot of the screen is what flickers. Whether three.js still has the line this hooks into (`mapN.xy *= normalScale;`) is checked at build time only by eye; if a later version renames it, the fade silently stops.
+- **Not checked:** flicker cannot be seen in a still. Waiting for his eye.
+- **Tightened after a still of the story's opening shot:** with the fade set at 40 to 500 m the river still showed fine speckle from that height. Now 25 to 220 m, down to a tenth.
+- **Owner, 30 Nov 2026:** he wants to hand the rules (Bolts, building, the catalogue, statues, the community building, Kings and Queens) to the session building the app that captures gifts, taps and comments, and asked what to share. **Written:** `docs/LEDGER-BRIEF.md`, a brief that stands by itself: the arrangement (his app is the ledger), the decided rules, what the app must keep, how to send through OBS's remote control, the exact messages (moments, the state, the catalogue), the catalogue's ids, what the world does not do yet, and five questions back. That file is the agreement between the two sessions; change it there first.
+- **The owner's screen recording, 30 Nov 2026 (45 s, read frame by frame):** no flashing anywhere and no frame-to-frame oscillation, on the water or elsewhere. One event: at 18.7 s the picture shows more ground for a single frame, and from the next frame everything is about 8% larger. That is the picture's area changing size.
+- **Real cause:** in the control room (`live.html`) the scene sits under the top bar and is resized whenever the bar's height changes. The bar's status message changes as it connects to OBS or tries again, and a longer message wrapped onto another line. Each change of height resized the scene: one stretched frame, then a different framing. While OBS cannot be reached the message alternates every three seconds, so the picture jumps every three seconds. **It does not happen in OBS**, where there is no bar.
+- **So the first guess (the water) was wrong.** The softening of the water made for it (ZW-077's earlier entries) stays, since far water sparkling is a real risk, but it was not what he saw.
+- **Fixed:** the bar's changing messages keep to one line, cut short with dots (hover to read the whole), and each line of the bar has a fixed least height. The bar's height no longer depends on what the messages say.
+- **Not checked:** by eye in a real browser window at his size.
+- **Checked, 30 Nov 2026:** with a short, a very long and a middling status message, at windows 1900, 1280 and 900 wide, the scene's height does not change. At 900 wide the one-line rule alone was not enough (the bar still re-wrapped), so the scene no longer follows the bar's height at all; it is set when the window is sized.
+- **Owner, 30 Nov 2026, after the fix:** "it looks awesome now". Taken as the flicker gone.
