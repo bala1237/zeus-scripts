@@ -10,7 +10,7 @@
 //        newer events. A snapshot is the truth: whatever was believed before it is dropped. Anything with a seq at or below the last one
 //        seen is a repeat or older than the snapshot, and is ignored.
 //   out: a POST of one JSON message as text/plain (so the browser sends it without asking the app first). Every message has v: 1, a type
-//        and a cmd. A send that fails is sent again WITH THE SAME cmd, never a new one, so the app can tell a repeat from a second order.
+//        a cmd, and client (the id the stream was opened with). A send that fails is sent again WITH THE SAME cmd, never a new one, so the app can tell a repeat from a second order.
 //   hello after every opening of the stream; ping every 5 s with the last seq received.
 // env: stand-ins for the browser's fetch, EventSource and timers, for the tests (test/studiobus.test.mjs).
 export function createBus({ studio, role = 'control', build = 'dev', env = {} }) {
@@ -27,7 +27,7 @@ export function createBus({ studio, role = 'control', build = 'dev', env = {} })
   // ---------- out
   const cmd = () => `${client}-${(++n).toString(36)}`;
   // opts.while: sent again after a failure only while this is true (a line that has been replaced is not worth sending). opts.once: never sent again (a ping).
-  function send(msg, opts = {}) { const m = { v: 1, ...msg, cmd: msg.cmd || cmd() }; let tries = 0;
+  function send(msg, opts = {}) { const m = { v: 1, ...msg, cmd: msg.cmd || cmd(), client }; let tries = 0;   /* client: the id the stream was opened with, so that the app can set every message against this connection (ZW-088) */
     const attempt = () => { if (closed) return; if (tries && opts.while && !opts.while()) { say(`gave up ${m.type} ${m.cmd}: no longer wanted`); return; } tries++; if (m.type !== 'ping') record('->', m, tries > 1 ? `again (try ${tries}) ${brief(m)}` : '');
       let p; try { p = doFetch(`${studio}/output/bus`, { method: 'POST', headers: { 'content-type': 'text/plain' }, body: JSON.stringify(m) }); } catch (e) { p = Promise.reject(e); }
       Promise.resolve(p).then((res) => { if (res && res.ok === false) throw new Error(`the app answered ${res.status}`); opts.done?.(); }).catch((e) => { if (m.type !== 'ping') say(`POST failed: ${e?.message || e} (${m.type} ${m.cmd})`); if (!opts.once && !closed) later(attempt, Math.min(5000, 600 * 2 ** Math.min(tries - 1, 4))); }); };

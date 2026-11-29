@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-088.**
+- **Next number: ZW-089.**
 
 ## Open
 
@@ -98,6 +98,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-085 | Bug | Fish hang in mid air in front of the Falls of Zeus | High | Fixed 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
 | ZW-086 | Enhancement | One voice at a time: the tour asks the co-host app (Creator Studio) before every line, and obeys its cut and hush | High | Built 30 Nov 2026; failed the owner's test with the app (both voices at once); replaced by ZW-087 | 30 Nov 2026, owner (brief from the Creator Studio session) |
 | ZW-087 | Enhancement | One sound desk: the co-host app plays every voice, the tour's recordings too; the world talks to it over one bus | High | Built 30 Nov 2026; tested here without the app; waiting for the owner's test with the app | 30 Nov 2026, owner (brief from the Creator Studio session) |
+| ZW-088 | Enhancement | The bus: every message sent carries the client id the stream was opened with | Medium | Done 30 Nov 2026 | 30 Nov 2026, owner (from the Creator Studio session) |
 
 ## Closed
 
@@ -1027,3 +1028,9 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
   1. Recordings: `https://zeus-world-preview-bala-0416.vercel.app/zeya/tour/<clip>.mp3?v=<length in tenths of a second>`, for example `.../zeya/tour/falls-02.mp3?v=104`. Served as `audio/mpeg` with `access-control-allow-origin: *`, an `etag`, and `cache-control: public, max-age=0, must-revalidate`: no long cache; the browser asks each time and gets "not changed". The version changes when a line is recorded again (its length changes), not from one publishing to the next.
   2. Safari: never, as far as is known. The page is used in Chrome and inside OBS.
   3. What does not fit, or is guessed: see `knowledge/world.md`, "What the brief left open".
+
+### ZW-088: The bus: every message sent carries the client id
+
+- **Asked:** 30 Nov 2026, by the owner, passing on the Creator Studio session: include `client` (the id the stream was opened with) in every POST (`hello`, `ping`, `story.*`), so that the app can show the hello and the pings against the connection. The app's own reference client is its test page at `http://127.0.0.1:4311/output/world.html` (source: `WORLD_TEMPLATE` in `packages/host/src/page.ts` of the creator-studio repository).
+- **Done 30 Nov 2026:** `send()` in `studiobus.js` adds `client` to every message, so nothing sent can lack it. Tested (`test/worldvoice.test.mjs`).
+- **A question of the owner's, answered:** the app's `world.html` is the app's own stand-in page, served by the app. It is not our page. OBS shows our `live.html`, which holds our `world.html` inside it; the bus belongs to `live.html`.
