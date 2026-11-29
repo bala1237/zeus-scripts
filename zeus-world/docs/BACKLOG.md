@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-066.**
+- **Next number: ZW-067.**
 
 ## Open
 
@@ -76,6 +76,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-063 | Bug | Liquid Sky has lost its colour: grey in the control room and in OBS | High (proposed) | Fix shipped 27 Nov 2026; colour confirmed in a still, waiting for the owner | 27 Nov 2026, owner |
 | ZW-064 | Bug | The battle shows no soldiers | High (proposed) | Works again for the owner 27 Nov 2026 after he checked again; no code changed, cause not found | 27 Nov 2026, owner |
 | ZW-065 | Enhancement | Open world: a volume control | Medium (proposed) | Shipped 28 Nov 2026; waiting for the owner's ear | 28 Nov 2026, owner |
+| ZW-066 | Enhancement | Zeya's lines for the open world's journey | Medium (proposed) | Draft written 29 Nov 2026 (`NARRATION-DRAFT.md`); waiting for the owner. Nothing recorded or built | 29 Nov 2026, owner |
 
 ## Closed
 
@@ -751,3 +752,11 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Before:** the world's sound was on or off, at a fixed loudness (80%), or set once in the address with `vol=`.
 - **Built:** a Volume slider beside the Sound button. It sets the sound on this page and, through the remote or the control room, in OBS. It is remembered, in the browser and in OBS. Pressing "Show … in OBS" sends the present volume and whether sound is on.
 - **Checked:** that the slider's value reaches the sound's master level here and in a stand-in for OBS. **Not checked:** how it sounds; sound cannot be heard on the build machine.
+
+### ZW-066: Zeya's lines for the journey
+
+- **Asked:** 29 Nov 2026. The owner asked "did we add narration script for the open world?" (answer: no; only the hero films have narration), then "yes, draft the lines for zeya".
+- **Written:** `docs/NARRATION-DRAFT.md`: two sets of twelve short lines over the nine places of the journey, with a proposal for how often she speaks. Her manner is taken from the review of the existing Zeya and the world bible's storytelling guide, both on the branch `claude/keen-hawking-sq39kt` (ZW-057 there, not merged when this was written).
+- **Kept out on purpose:** any origin myth, any named inhabitant, any history stated as fact. Those are not decided.
+- **Not done:** recording (paid; needs his approval with the cost stated), and the code that plays the lines.
+- **Note:** this is the "first step" that was set aside on 27 Nov in favour of writing the world's identity first. He asked for it again on 29 Nov.
