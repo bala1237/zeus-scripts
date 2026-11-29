@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-085.**
+- **Next number: ZW-086.**
 
 ## Open
 
@@ -95,6 +95,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-082 | Enhancement | Bring the falls up to the owner's own "Blossom Falls" scene (blossom branch, lotus, leafy canopy on the wall, soft veils, drifting petals) | High | Part 1 built 30 Nov 2026 (his scene is a tab in the control room), waiting for his check; part 2: the veils redrawn his way 30 Nov, waiting for his check; the rest not started | 30 Nov 2026, owner |
 | ZW-083 | Bug | Blossom Falls has no sound in the control room | High | Fixed 30 Nov 2026; confirmed by the owner ("sound works") | 30 Nov 2026, owner |
 | ZW-084 | Enhancement | Take the learning from Blossom Falls (water, fish, birds), and a prompt for building Zeus World in the same tool | High | Learning written down and prompt written 30 Nov 2026; applying it to the open world not started | 30 Nov 2026, owner |
+| ZW-085 | Bug | Fish hang in mid air in front of the Falls of Zeus | High | Fixed 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -981,3 +982,10 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
   - His scene's water, falls, fish, birds and river code read through; what it does that ours does not is written in `knowledge/world.md` ("What Blossom Falls does that ours does not").
   - The prompt is `docs/GEMINI-PROMPT.md`.
 - **Not started:** applying the learning to the open world (with ZW-082 part 2). Order proposed: the falls' veils and pool, then fish and birds, then the river.
+
+### ZW-085: Fish hang in mid air in front of the Falls of Zeus
+
+- **Reported:** 30 Nov 2026, by the owner: "fish floating mid air. fish should be in the water below not on the waterfalll".
+- **Cause:** the fish (ZW-079) are placed along the river's list of points, at a height taken by sloping between one point's water level and the next. Since ZW-081 the level drops 36 m in one step at the lip of the falls, so a fish between the lip's point and the next one was put part way down that drop, in the air in front of the veils. (On the old chute and on the cliff the same sloping put fish in the white water, where it did not show.)
+- **Fix:** between the lip and the next point the fish are at the pool's level; on any other steep stretch (the cliff below the pool, rapids) a fish is moved downstream to the next level water. In `worldlife.js`, the function `at`.
+- **Checked:** by reading only; no still (fish are small and come and go). Waiting for the owner.

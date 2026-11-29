@@ -71,8 +71,13 @@ export async function createLife({ scene, built, places, heightAt, tickers, came
     /* a fish, half a metre long, lying along x with its nose at +x: a body, a tail and a back fin */
     const fishGeo = (() => { const body = new THREE.SphereGeometry(1, 10, 7); body.scale(0.25, 0.075, 0.045); const tail = new THREE.ConeGeometry(0.085, 0.16, 4); tail.rotateZ(-Math.PI / 2); tail.scale(1, 1, 0.18); tail.translate(-0.3, 0, 0); const fin = new THREE.ConeGeometry(0.05, 0.1, 3); fin.scale(1.6, 1, 0.15); fin.translate(0.02, 0.09, 0); return mergeGeometries([body, tail, fin].map((g) => g.toNonIndexed())); })();
     /* a place on the river: s is how far along the list of its points; across is -1 to 1 from bank to bank */
-    const at = (s, across, out) => { const i = Math.max(0, Math.min(RV.length - 2, Math.floor(s))), k = s - i, a = RV[i], b = RV[i + 1], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1, w = (a[2] + (b[2] - a[2]) * k) * 0.8;
-      out.x = a[0] + dx * k - dz / l * w * across; out.z = a[1] + dz * k + dx / l * w * across; out.y = a[3] + (b[3] - a[3]) * k; out.fx = dx / l * down; out.fz = dz / l * down; out.seg = l; return out; };
+    /* Where the river drops between two of its points there is no level water to be in: the list's levels slope across the gap, but the
+       water does not (ZW-085: fish hung in mid air in front of the new falls, half way between the lip and the pool). At the lip of the
+       falls the water below is the pool, at the pool's level. On any other steep stretch (the cliff, rapids) the fish is moved
+       downstream to the next level water. */
+    const FL = falls(), at = (s, across, out, tries = 0) => { const i = Math.max(0, Math.min(RV.length - 2, Math.floor(s))), k = s - i, a = RV[i], b = RV[i + 1], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1, w = (a[2] + (b[2] - a[2]) * k) * 0.8, lip = Math.abs(a[4] - FL.along) < 1 || Math.abs(b[4] - FL.along) < 1;
+      if (!lip && Math.abs(a[3] - b[3]) / l > 0.03 && tries < 8) return at(i + (down > 0 ? 1.05 : -0.05), across, out, tries + 1);
+      out.x = a[0] + dx * k - dz / l * w * across; out.z = a[1] + dz * k + dx / l * w * across; out.y = lip ? Math.min(a[3], b[3]) : a[3] + (b[3] - a[3]) * k; out.fx = dx / l * down; out.fz = dz / l * down; out.seg = l; return out; };
     const nearest = () => { let best = 0, bd = 1e12; for (let i = 0; i < RV.length; i++) { const d = (RV[i][0] - camera.position.x) ** 2 + (RV[i][1] - camera.position.z) ** 2; if (d < bd) { bd = d; best = i; } } return [best, Math.sqrt(bd)]; };
     /* the shoal: dark shapes under the surface, facing upstream, drifting a little and flicking */
     const N = 110, shoal = new THREE.InstancedMesh(fishGeo, new THREE.MeshStandardMaterial({ color: 0x4d666c, roughness: 0.4, metalness: 0.25 }), N);   /* thirty-six dark ones could hardly be found (the owner: "hardly any") */ shoal.frustumCulled = false; shoal.castShadow = false; scene.add(shoal);
