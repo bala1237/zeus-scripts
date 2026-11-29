@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-082.**
+- **Next number: ZW-083.**
 
 ## Open
 
@@ -92,6 +92,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-079 | Enhancement | The river should be seen to flow; fish in it, and fish jumping | Medium (proposed) | Shipped 30 Nov 2026, judged on stills; movement waits for the owner | 30 Nov 2026, owner |
 | ZW-080 | Enhancement | River as heavy, fast water; the waterfall after the owner's picture | High | Shipped 30 Nov 2026, judged on stills; movement waits for the owner | 30 Nov 2026, owner |
 | ZW-081 | Enhancement | The waterfall redone completely, after the owner's picture of a wide fall into a turquoise pool | High | Built 30 Nov 2026; on the preview, waiting for the owner's check | 30 Nov 2026, owner |
+| ZW-082 | Enhancement | Bring the falls up to the owner's own "Blossom Falls" scene (blossom branch, lotus, leafy canopy on the wall, soft veils, drifting petals) | High | Waiting for the owner's code, 30 Nov 2026; nothing built | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -955,3 +956,8 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
   - Zeya's first line at the falls still says "Eighty metres, straight down". The fall is now 36 m into the pool and about 110 m more down the cliff. One line to record again (about 80 credits) if he wants it changed.
   - The close shots for Zeya's lines at the falls are not set (the place shots are used).
 
+### ZW-082: The falls, up to the owner's "Blossom Falls" scene
+
+- **Asked:** 30 Nov 2026, by the owner, with a screenshot of a scene he built himself in another tool, running on his own computer ("Blossom Falls"): "looks absolutely stunning and real. code is there in my local".
+- **What his scene has that ours (ZW-081) lacks:** a branch of red and pink blossom across the foreground; pink lotus on lily pads; a thick canopy of large leaves along the top of the wall and hanging over it; veils that are soft and blurred, not striped; petals drifting through the air; big foreground rocks with rippling light on them; stronger, more saturated colour; views by name (Original View, Main Falls, Lotus Shore, Aerial Vista, Lagoon Glide).
+- **State:** waiting for his code. This session cannot reach his computer (no folder is shared with it). Nothing built.
