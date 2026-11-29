@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-089.**
+- **Next number: ZW-090.**
 
 ## Open
 
@@ -92,13 +92,14 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-079 | Enhancement | The river should be seen to flow; fish in it, and fish jumping | Medium (proposed) | Shipped 30 Nov 2026, judged on stills; movement waits for the owner | 30 Nov 2026, owner |
 | ZW-080 | Enhancement | River as heavy, fast water; the waterfall after the owner's picture | High | Shipped 30 Nov 2026, judged on stills; movement waits for the owner | 30 Nov 2026, owner |
 | ZW-081 | Enhancement | The waterfall redone completely, after the owner's picture of a wide fall into a turquoise pool | High | Built 30 Nov 2026; on the preview, waiting for the owner's check | 30 Nov 2026, owner |
-| ZW-082 | Enhancement | Bring the falls up to the owner's own "Blossom Falls" scene (blossom branch, lotus, leafy canopy on the wall, soft veils, drifting petals) | High | Part 1 built 30 Nov 2026 (his scene is a tab in the control room), waiting for his check; part 2: the veils redrawn his way 30 Nov, waiting for his check; the rest not started | 30 Nov 2026, owner |
+| ZW-082 | Enhancement | Bring the falls up to the owner's own "Blossom Falls" scene (blossom branch, lotus, leafy canopy on the wall, soft veils, drifting petals) | High | Part 1 built 30 Nov 2026 (his scene is a tab in the control room), waiting for his check; part 2: the falling water redrawn his way 30 Nov, **passed by the owner ("looks good")**; the pool and the rest not started | 30 Nov 2026, owner |
 | ZW-083 | Bug | Blossom Falls has no sound in the control room | High | Fixed 30 Nov 2026; confirmed by the owner ("sound works") | 30 Nov 2026, owner |
 | ZW-084 | Enhancement | Take the learning from Blossom Falls (water, fish, birds), and a prompt for building Zeus World in the same tool | High | Learning written down and prompt written 30 Nov 2026; applying it to the open world not started | 30 Nov 2026, owner |
 | ZW-085 | Bug | Fish hang in mid air in front of the Falls of Zeus | High | Fixed 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
 | ZW-086 | Enhancement | One voice at a time: the tour asks the co-host app (Creator Studio) before every line, and obeys its cut and hush | High | Built 30 Nov 2026; failed the owner's test with the app (both voices at once); replaced by ZW-087 | 30 Nov 2026, owner (brief from the Creator Studio session) |
 | ZW-087 | Enhancement | One sound desk: the co-host app plays every voice, the tour's recordings too; the world talks to it over one bus | High | Built 30 Nov 2026; tested here without the app; waiting for the owner's test with the app | 30 Nov 2026, owner (brief from the Creator Studio session) |
 | ZW-088 | Enhancement | The bus: every message sent carries the client id the stream was opened with | Medium | Done 30 Nov 2026 | 30 Nov 2026, owner (from the Creator Studio session) |
+| ZW-089 | Enhancement | Ten statues for the level 50s of the owner's room, each with her name shown | High | Visuals being made for the owner to choose from, 30 Nov 2026; nothing built | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -1034,3 +1035,13 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Asked:** 30 Nov 2026, by the owner, passing on the Creator Studio session: include `client` (the id the stream was opened with) in every POST (`hello`, `ping`, `story.*`), so that the app can show the hello and the pings against the connection. The app's own reference client is its test page at `http://127.0.0.1:4311/output/world.html` (source: `WORLD_TEMPLATE` in `packages/host/src/page.ts` of the creator-studio repository).
 - **Done 30 Nov 2026:** `send()` in `studiobus.js` adds `client` to every message, so nothing sent can lack it. Tested (`test/worldvoice.test.mjs`).
 - **A question of the owner's, answered:** the app's `world.html` is the app's own stand-in page, served by the app. It is not our page. OBS shows our `live.html`, which holds our `world.html` inside it; the bus belongs to `live.html`.
+
+### ZW-089: Ten statues for the level 50s of the owner's room
+
+- **Asked:** 30 Nov 2026, by the owner: "lets focus on the statute. there are level 50s in my room, which i will share when i go live and that name needs to be shown. lets have 10 statues. all by team level 50s are so for women. lets see some visuals before we build".
+- **What is known:** ten statues; each is for a person who has reached level 50 in his room; her name must be shown; all of them so far are women; he will give the names when he goes live; he wants to see pictures before anything is built.
+- **Not known yet:** where in the world they stand; what they are made of and how grand; how the name is shown (carved on the plinth, a plaque, a floating caption); whether the names are typed in by him or sent by the co-host app; whether all ten look alike or each is different; what an empty place looks like before its name is given.
+- **How this sits with what was decided before:** `DECISIONS.md` and `GAME-LOOP.md` have a statue for everyone whose support passes the day's mark, for that day, in "the Patrons' Walk". These ten are a different honour: lasting, for a level reached, not for a day. Both can stand; they should not look the same.
+- **Visuals made 30 Nov 2026** from models the catalogue already has (the citizen woman held in a pose and given one material, the plinth, cypress); no spend. The study page is `assets/review/statues.html` (`?set=styles`, `?set=walk`, `?set=ring`; `&make=marble|bronze|gold`; `&light=dusk`). Four stills sent to the owner: three materials side by side; the ten along a walk in marble; the same in gold at dusk; the ten in a half ring.
+- **Found while making them:** gold letters on a pale plaque cannot be read from any distance; a bronze plaque with pale raised letters can. Bronze and gold need something to mirror (an environment) or they come out nearly black. The victory column has a thunderbolt on its top, so a figure cannot simply stand on it.
+- **State:** waiting for the owner to choose the material, the arrangement and the place. Nothing built in the world.
