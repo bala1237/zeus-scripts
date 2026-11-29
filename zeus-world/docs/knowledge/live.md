@@ -56,6 +56,12 @@ Each scene is a heavy program with its own renderer, written as a page. Merging 
 - On the picture, the curtain between scenes lifts when the scene's page has loaded, at once when an order was waiting for it, and after five seconds whatever happens.
 - Checked with a throwaway script that tells the picture to play the film from the world, from the lasers and from the film itself, and reads the video's clock: it ran every time. The films are WebM, which the test browser can play.
 
+### The bar's height must not change (ZW-077)
+
+The scene's frame starts where the bar ends (`fit()` in `live.js`), so any change in the bar's height resizes the scene: the renderer makes one stretched frame and then a new framing. The owner saw it as a flicker. Anything in the bar whose text changes while a scene shows (`#obsStatus`, `#onAir`) is kept to one line with `text-overflow: ellipsis`, and the full text goes in its `title`. Do not put changing text in the bar without that. And as the real guard: the scene's top is set only when the window is sized (`fit()` on `resize`), not by watching the bar, so even if the bar does change height the scene is not resized; the bar then lies over its top edge. Checked at 1900, 1280 and 900 wide with a short, a very long and a middling message: the scene's height is the same for all three.
+
+How it was found: his screen recording, taken apart with ffmpeg. Average brightness per frame (`signalstats`) showed steps, not flashes; a tiled strip of the frames round a step showed one frame with a taller view.
+
 ### Known limits
 
 - The control room runs its own copy of the scene, so the computer draws the scene twice (once in Chrome, once in OBS). The world and the city are heavy; if the stream's frame rate suffers, look at a light tab (Hero film) after pressing Show, or ask for a "controls only" mode.
