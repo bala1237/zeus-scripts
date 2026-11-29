@@ -4,6 +4,8 @@ What changed, when and why. Newest first. One entry per piece of work, in plain 
 
 ## 29 Nov 2026
 
+- **Zeya's tour (ZW-072).** Tell the story is now a guided tour of fourteen places, about twenty minutes before it repeats, and it runs until stopped. She talks each place through, homes and stalls and all, and between places says how people earn a part in the world: speak, tap, stand behind it, earn a plot, build, grow. The camera waits for her at each place, so her words fit the picture.
+- **Heard in one place (ZW-070).** Connected to OBS, the control room is silent and OBS plays the world's sound and Zeya; a "Hear it here too" box brings the browser's sound back.
 - **Open world no longer black (ZW-067).** Adding Zeya's narration broke the camera's code and the world drew nothing, in the browser and in OBS. Fixed the same day; the tests now catch a page that throws errors.
 - **Zeya tells the story of the journey (ZW-066).** A Tell the story button on the open world: the journey starts again from the road and Zeya says, in nine lines over one lap, what Zeus World is and how to take a place in it. The world's sound drops under her. She can also tell it by herself every 10, 20 or 30 minutes. Works in OBS from the control room.
 

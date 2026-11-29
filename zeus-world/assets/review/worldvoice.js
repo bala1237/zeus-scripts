@@ -1,25 +1,32 @@
-// Zeya tells the story of the journey (ZW-066): nine recorded lines, one a place, started as the story reaches each place.
-// The lines are files in public/zeya/journey/; the words are in docs/NARRATION-DRAFT.md. Once started she tells it lap after lap until stopped.
-//   const voice = createVoice({ beats: cine.beats, total: cine.storyLength, volume: () => 0.8, duck: (k) => {}, onChange: () => {} });
-//   voice.begin({ silent });   voice.stop();   voice.update(storyAt, inStory) every frame;   voice.telling
-// `at` is how many seconds into the place her line starts. Mostly at once; later where a line has to meet a cut:
-// at the ford "The Falls of Zeus" should fall as the falls come on screen (16 s in), on the hill "Olympus" as the city does (11 s in).
-const LINES = { 'Riverbend': ['01-riverbend', 1.4], 'The Mill': ['02-mill', 1.4], 'The Old Ford': ['03-ford', 9], 'The Shepherds’ Hill': ['04-hill', 2.5], 'First Sight Hill': ['05-first-sight', 5], 'The Fields': ['06-fields', 1.2], 'Olympus': ['07-olympus', 1.4], 'Thalassa': ['08-thalassa', 1.2], 'The High Sanctuary': ['09-sanctuary', 2] };
+// Zeya's tour (ZW-072): she takes the picture to every place in turn and talks it through, and on the way to the next one says how
+// people take part. About twenty minutes, then round again, until she is stopped.
+// The words are zeyatour.js; the recordings are public/zeya/tour/ (made by assets/zeyarecord.mjs); their lengths are zeyatimes.js.
+//   const voice = createVoice({ go: (key, arrived) => {}, volume: () => 0.8, duck: (k) => {}, onChange: () => {} });
+//   voice.begin();   voice.stop();   voice.telling;   voice.at  → { key, name, line } while telling
+// How a place goes: the camera flies there (go) while she finishes what she was saying on the way; once it has arrived AND she has
+// finished, she says the place's lines one after another with a breath between, the camera working through the place's own shots for
+// as long as that takes. Then the next place is chosen, the camera leaves, and she says this place's "join" passage in flight.
+// The picture waits for her, never the other way round: that is what keeps words and picture together.
+// A line that will not play (a missing file, a browser that refuses sound) is waited out for its known length, so the tour never stalls.
+import { TOUR } from './zeyatour.js';
+import { TIMES } from './zeyatimes.js';
 
-export function createVoice({ beats, total, volume = () => 0.8, duck = () => {}, onChange = () => {} }) {
-  const cues = beats.filter((b) => b.title && LINES[b.title[0]]).map((b) => ({ at: b.t0 + LINES[b.title[0]][1], src: `./zeya/journey/${LINES[b.title[0]][0]}.mp3`, done: false, el: null }));
-  let telling = false, silent = false, armed = false, last = 0, now = null, failed = '';
-  // the files are fetched when a telling is first asked for, not with the page: most visits never hear her
-  const ready = () => { for (const c of cues) if (!c.el) { c.el = new Audio(c.src); c.el.preload = 'auto'; c.el.addEventListener('ended', () => { if (now === c) { now = null; duck(1); } }); } };
-  function say(c) { c.done = true; if (silent) return; now?.el.pause(); now = c; c.el.currentTime = 0; c.el.volume = Math.max(0, Math.min(1, volume())); duck(0.3);
-    c.el.play().catch((e) => { failed = e.message; now = null; duck(1); onChange(); }); }
-  // silent: the story runs here but she is heard somewhere else (in OBS), so that she is not heard twice
-  function begin({ silent: s = false } = {}) { ready(); failed = ''; telling = true; silent = s; armed = false; last = 0; for (const c of cues) c.done = false; onChange(); }
-  function stop() { if (!telling && !now) return; telling = false; if (now) { now.el.pause(); now = null; } duck(1); onChange(); }
-  // t: where the story is, in seconds from its start.
-  function update(storyAt, inStory) { if (!telling || !inStory) return; const t = ((storyAt % total) + total) % total;
-    if (!armed) { if (t < 5) armed = true; else return; }
-    if (t < last - 5) for (const c of cues) c.done = false;   // the lap is over: she tells it again, round and round, until she is stopped (ZW-072)
-    last = t; for (const c of cues) if (!c.done && t >= c.at && t < c.at + 2.5) say(c); }
-  return { begin, stop, update, level: () => { if (now) now.el.volume = Math.max(0, Math.min(1, volume())); }, get telling() { return telling; }, get silent() { return silent; }, get failed() { return failed; }, cues };
+export function createVoice({ go, volume = () => 0.8, duck = () => {}, onChange = () => {} }) {
+  const el = new Audio(); el.preload = 'auto'; let telling = false, i = 0, run = 0, wait = 0, failed = '', at = null;
+  const BREATH = 0.9;   // seconds of quiet between two lines: a pause, not a silence
+  const level = () => { el.volume = Math.max(0, Math.min(1, volume())); };
+  // say one recording, then call next. `mine` is the telling this belongs to: a telling that has been stopped says nothing more.
+  function say(file, next) { const mine = run, done = () => { if (mine !== run) return; clearTimeout(wait); el.onended = el.onerror = null; wait = setTimeout(() => { if (mine === run) next(); }, BREATH * 1000); };
+    const fallback = () => { el.onended = el.onerror = null; clearTimeout(wait); wait = setTimeout(done, (TIMES[file] || 6) * 1000); };
+    el.onended = done; el.onerror = fallback; el.src = `./zeya/tour/${file}.mp3`; level();
+    clearTimeout(wait); wait = setTimeout(done, ((TIMES[file] || 12) + 4) * 1000);   // if 'ended' never comes
+    el.play().catch((e) => { failed = e.message; if (mine === run) fallback(); onChange(); }); }
+  function lines(p, n) { if (n >= p.lines.length) { leave(p); return; } at = { key: p.key, name: p.name, line: n + 1 }; onChange(); say(`${p.key}-${String(n + 1).padStart(2, '0')}`, () => lines(p, n + 1)); }
+  // off to the next place, saying how to take part on the way; its lines begin when both the flight and the passage are over
+  function leave(p) { i = (i + 1) % TOUR.length; const nx = TOUR[i], mine = run; let here = false, said = false; const both = () => { if (mine === run && here && said) lines(nx, 0); };
+    at = { key: nx.key, name: nx.name, line: 0 }; onChange(); go(nx.key, () => { here = true; both(); }); say(`${p.key}-join`, () => { said = true; both(); }); }
+  function begin(from = 0) { stop(true); telling = true; failed = ''; run++; duck(0.35);   // the world's sound stays under her for the whole telling: lifting it between lines would pump
+    i = ((from % TOUR.length) + TOUR.length) % TOUR.length; const p = TOUR[i]; at = { key: p.key, name: p.name, line: 0 }; onChange(); go(p.key, () => {}); lines(p, 0); }   // the first place: she starts at once, over the flight in, so that pressing the button is answered by her voice
+  function stop(quiet = false) { if (!telling) return; telling = false; run++; clearTimeout(wait); el.onended = el.onerror = null; el.pause(); duck(1); at = null; if (!quiet) onChange(); }
+  return { begin, stop, level, update() {}, get telling() { return telling; }, get failed() { return failed; }, get at() { return at; }, el, places: TOUR.map((p) => p.key) };
 }

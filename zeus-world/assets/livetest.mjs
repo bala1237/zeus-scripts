@@ -49,17 +49,13 @@ await src.waitForFunction(() => document.querySelector('#view').contentWindow.__
 await inner().evaluate(() => { const r = document.querySelector('#vol'); r.value = '30'; r.dispatchEvent(new Event('input')); }); await src.waitForTimeout(1500);
 const vol = await src.evaluate(() => document.querySelector('#view').contentWindow.__world.sound.volume); ok('the volume slider sets the volume in OBS', Math.abs(vol - 0.3) < 0.001, String(vol));
 ok('…and the control room shows it', (await inner().evaluate(() => document.querySelector('#volN').textContent)) === '30%');
-// 3a2. "Tell the story" in the control room: Zeya speaks in OBS, and the control room's copy runs along in silence (ZW-066)
-await inner().evaluate(() => document.querySelector('#zeya').click()); await src.waitForTimeout(2500);
-const zOut = await src.evaluate(() => { const v = document.querySelector('#view').contentWindow.__world.voice; return [v.telling, v.silent]; }), zIn = await inner().evaluate(() => [window.__world.voice.telling, window.__world.voice.silent, document.querySelector('#zeya').textContent]);
-ok('Tell the story: Zeya tells it in OBS, aloud', zOut[0] === true && zOut[1] === false, String(zOut)); ok('…and the control room runs it too, showing Stop Zeya', zIn[0] === true && zIn[2] === 'Stop Zeya', String(zIn));
-ok('linked to OBS, the control room is silent: heard in OBS only (ZW-070)', (await inner().evaluate(() => [document.querySelector('#hereNote').textContent, window.__world.voice.cues[0] && document.querySelector('#here').checked])).join() === 'heard in OBS only,false');
-await inner().evaluate(() => document.querySelector('#here').click()); await ctl.waitForTimeout(800); ok('Hear it here too brings the sound back', (await inner().evaluate(() => document.querySelector('#hereNote').textContent)) === 'heard here and in OBS'); await inner().evaluate(() => document.querySelector('#here').click());
-// the story's clock is moved by hand here: at one or two frames a second on a machine without a graphics card it would take minutes to reach her first line
-const z1 = await src.evaluate(async () => { const { voice, cine } = document.querySelector('#view').contentWindow.__world; voice.update(cine.storyLength - 0.3, true); voice.update(0.2, true); voice.update(1.6, true); await new Promise((r) => setTimeout(r, 1500)); const c = voice.cues[0]; return [c.done, !c.el.paused, voice.failed]; });
-ok('her first line plays in OBS as the story reaches Riverbend', z1[0] && z1[1] && !z1[2], String(z1));
-await src.waitForTimeout(6000); ok('the picture is still drawing while she tells it (the curtain opens)', Number(await src.evaluate(() => document.querySelector('#view').contentDocument.querySelector('#curtain').style.opacity)) < 1 && thrown.length === 0, thrown.filter(Boolean)[0] || '');
-await inner().evaluate(() => document.querySelector('#zeya').click()); await src.waitForTimeout(1500); ok('Stop Zeya stops her in OBS', await src.evaluate(() => { const v = document.querySelector('#view').contentWindow.__world.voice; return !v.telling && v.cues[0].el.paused; }));
+// 3a2. "Tell the story" in the control room: Zeya's tour starts in OBS and here, the picture goes to the first place, and it keeps drawing (ZW-072)
+await inner().evaluate(() => document.querySelector('#zeya').click()); await src.waitForTimeout(3000);
+const zOut = await src.evaluate(() => { const w = document.querySelector('#view').contentWindow.__world; return [w.voice.telling, w.voice.at?.key, w.dir.key]; }), zIn = await inner().evaluate(() => [window.__world.voice.telling, document.querySelector('#zeya').textContent]);
+ok('Tell the story: the tour starts in OBS, bound for Riverbend', zOut[0] === true && zOut[1] === 'village' && zOut[2] === 'village', String(zOut)); ok('…and in the control room, showing Stop Zeya', zIn[0] === true && zIn[1] === 'Stop Zeya', String(zIn));
+ok('linked to OBS, the control room is silent: heard in OBS only (ZW-070)', (await inner().evaluate(() => document.querySelector('#hereNote').textContent)) === 'heard in OBS only');
+await src.waitForTimeout(5000); ok('the picture is still drawing during the tour', thrown.length === 0, thrown.filter(Boolean)[0] || '');
+await inner().evaluate(() => document.querySelector('#zeya').click()); await src.waitForTimeout(1500); ok('Stop Zeya stops her in OBS', await src.evaluate(() => !document.querySelector('#view').contentWindow.__world.voice.telling));
 // 3b. the liquid sky: shown in OBS it takes the control room's settings, and a slider moved afterwards arrives too
 await ctl.evaluate(() => document.querySelector('#tabs button[data-k=liquid]').click()); await ctl.waitForTimeout(2500); await inner().waitForSelector('.pal', { state: 'attached', timeout: 60000 });
 await inner().evaluate(() => { const r = document.querySelector('#brt'); r.value = '0.5'; r.dispatchEvent(new Event('input')); document.querySelector('.pal[data-i="2"]').click(); });

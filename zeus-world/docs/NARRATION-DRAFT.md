@@ -1,3 +1,11 @@
+# Zeya's narration: where it stands
+
+**29 Nov 2026.** What plays in the world now is **Zeya's tour** (ZW-072): fourteen places, each talked through in detail, with a passage on how people take part said on the way to the next. **The script is `assets/review/zeyatour.js`**; that file is what gets recorded, so it is the one to edit.
+
+The three drafts below came first and are kept for the record of what the owner turned down and why. None of them plays any more; the nine recordings of draft 2 were removed.
+
+---
+
 # Zeya's narration for the journey: draft 3
 
 **29 Nov 2026. Waiting for the owner's word before it is recorded.** Backlog: ZW-069. Draft 2 (below) is what plays in the world today.
