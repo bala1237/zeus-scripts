@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-087.**
+- **Next number: ZW-088.**
 
 ## Open
 
@@ -96,7 +96,8 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-083 | Bug | Blossom Falls has no sound in the control room | High | Fixed 30 Nov 2026; confirmed by the owner ("sound works") | 30 Nov 2026, owner |
 | ZW-084 | Enhancement | Take the learning from Blossom Falls (water, fish, birds), and a prompt for building Zeus World in the same tool | High | Learning written down and prompt written 30 Nov 2026; applying it to the open world not started | 30 Nov 2026, owner |
 | ZW-085 | Bug | Fish hang in mid air in front of the Falls of Zeus | High | Fixed 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
-| ZW-086 | Enhancement | One voice at a time: the tour asks the co-host app (Creator Studio) before every line, and obeys its cut and hush | High | Built 30 Nov 2026; tested here without the app; waiting for the owner's test with the app | 30 Nov 2026, owner (brief from the Creator Studio session) |
+| ZW-086 | Enhancement | One voice at a time: the tour asks the co-host app (Creator Studio) before every line, and obeys its cut and hush | High | Built 30 Nov 2026; failed the owner's test with the app (both voices at once); replaced by ZW-087 | 30 Nov 2026, owner (brief from the Creator Studio session) |
+| ZW-087 | Enhancement | One sound desk: the co-host app plays every voice, the tour's recordings too; the world talks to it over one bus | High | In progress 30 Nov 2026 | 30 Nov 2026, owner (brief from the Creator Studio session) |
 
 ## Closed
 
@@ -1007,3 +1008,10 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Answers sent back to the Creator Studio session:** the join passage is one file to a place and is asked for as its own line (`falls-join`, with `join: true`, `last: false`); the OBS copy knows itself (`role` is `obs` when the page has no controls, which is always so inside OBS, and with `?ui=0`); the only other scene that speaks is the Hero film (see `knowledge/live.md`).
 - **Checked here:** seven tests (`test/worldvoice.test.mjs`): nothing is said before go; cut by either road, obeyed once, same line again; hush and an answer of no; app closed and app refusing; stopping; moving on. On the real page with no app: the question and the event stream go out to 127.0.0.1:4311 and the first line plays. **Not checked: against the app itself** (it is not on this machine), and by ear.
 - **To know:** the hosted preview is an https page asking an http address on the same computer. Chrome allows that for 127.0.0.1, but the app must list the preview's address as allowed as well as `http://localhost:4180`, or it will refuse and the tour will simply talk as before.
+
+### ZW-087: One sound desk: the co-host app plays every voice; the world talks to it over one bus
+
+- **Asked:** 30 Nov 2026, by the owner, as a second brief from the Creator Studio session, after ZW-086 failed his test: both voices played at once, because asking leave before each line depends on messages that may not arrive. His words: "we should have a common audio interface which will have full control on whats going on. also a common event mechanism. we need to have a solid foundations."
+- **The new rule:** the co-host app plays EVERY voice, the tour's recordings included. The world plays no voice while the app's sound desk is in use. The world decides what is told and when the picture is ready; the app decides when it is said, plays it, and reports what happened. The picture waits for those reports as it waited for its own player.
+- **The brief, in short:** one bus at `<studio>/output/bus` (an event stream in, POSTs out; every message has `v: 1`, `type`, and a `cmd` that is reused when a send is retried); `hello` on opening, `ping` every 5 s; one `snapshot` on every attach, which is the truth; only the copy the snapshot names as driver sends story commands, with its epoch; `story.line` with an absolute address for the recording, then `accepted`, `started`, `ended` (finished, cut, stopped, replaced, failed) to act on only when line and play match; `story.end`; `duck`, `stop`, `voice`; a `scene` message; a debug panel under `?debug=1`. With a studio address set the world never plays a recording itself, not even when the app cannot be reached; only `?studio=off` plays locally. Eight tests.
+- **In progress.**
