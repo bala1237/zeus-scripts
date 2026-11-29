@@ -67,3 +67,9 @@ Decisions already taken, so they are not reopened by accident, and the questions
 - Open world: the page's memory has never been measured (parked).
 - Animals that walk and working people: the cost of rigging is not known (ZW-054, item 7).
 
+## 30 Nov 2026: the Kings and Queens' island (ZW-089)
+
+- **The Kings and Queens' quarter is an island in the sea.** The palaces and the statues stand on it. (The owner: "island - yes, statue and palace in the island.")
+- **The statues are for the highest supporters** (the level 50s of his room; all women so far), **ranked, each made for its person**, and they must look real and richly detailed. Five to begin with, ten places in all.
+- **The owner types the names himself**, in the control room.
+- Open: how the statues are made and at what cost; where the island lies; whether the first in rank is in colour.

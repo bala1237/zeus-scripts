@@ -391,3 +391,11 @@ ZW-086 had the tour ask the co-host app for leave before each line and then play
 - **`duck { what: 'music' }`** does nothing: the world has no music. The tour also keeps the world's sound low for the whole of a telling by itself, so nothing depends on the app sending `duck` for the tour's own lines.
 - **`scene`** is sent by the picture (`live.js`) when the scene on the stream changes, and after every snapshot. The control room does not send it: its tab is not the stream.
 - **The recordings' address** is the page's own origin, so the picture in OBS must be the hosted preview (or whatever the app can reach).
+
+## The island's statues: the names (ZW-089)
+
+`royals.js` keeps ten names, rank 1 first, in the browser (`zeus-royals`). The open world's panel has "Statue names" to type them; a change is kept and sent to OBS as `{ cmd: 'royals', list }` on the world's own remote, and again whenever the scene is put on the stream (the picture in OBS has its own browser storage, so it must be told). Typing in a name field does not steer the world: the field stops its key presses from reaching the page (the number keys go to places).
+
+The statues and the island are not in the world yet. `statues.html` is a study page made from catalogue models (`?set=styles|walk|ring`, `&make=marble|bronze|gold`, `&light=dusk`); it shows the typed names on its plaques. What it taught: gold letters on a pale plaque cannot be read from a distance, a bronze plaque with pale raised letters can; metal needs an environment to mirror or it is nearly black; the citizen figure enlarged is not good enough as a statue (the owner wants real carved detail).
+
+**Clicking this page in a test here does not work**: under software rendering a frame takes seconds and a click or key press times out. Set the fields and send their `change` event from the page instead.

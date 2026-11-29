@@ -6,6 +6,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { royals } from './royals.js';
 
 const q = new URLSearchParams(location.search), SET = q.get('set') || 'styles', DUSK = q.get('light') === 'dusk';
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = DUSK ? 0.95 : 1.05; document.body.appendChild(renderer.domElement);
@@ -42,7 +43,8 @@ function statue({ name, make = 'marble', on = 'plinth', clip = 'Stand', at = 0, 
   const front = B.max.z * k, w = (B.max.x - B.min.x) * k * (on === 'column' ? 0.5 : 0.66), h = w * 0.42, p = plaque(name, w, h, false);   /* always the bronze plaque with pale raised letters: gold letters on a pale plaque could not be read from any distance */ p.position.set((B.min.x + B.max.x) / 2 * k, on === 'column' ? (B.max.y * k) * 0.085 : top * 0.56, front + 0.03); g.add(p);
   return g; }
 const tree = (x, z, s = 1) => { const t = cypress.scene.clone(true); t.scale.setScalar(s); t.position.set(x, 0, z); t.traverse((o) => { if (o.isMesh) o.castShadow = true; }); scene.add(t); };
-const NAMES = ['HER NAME', 'QUEEN ARIA', 'LADY SELENE', 'MAYA ROSE', 'NOVA', 'ISABELLA', 'ZARA K', 'LUNA BELLE', 'SOPHIA', 'AMARA'];   /* made-up names, to show how a short and a long one sit; the real ones are the owner's to give */
+const EXAMPLES = ['HER NAME', 'QUEEN ARIA', 'LADY SELENE', 'MAYA ROSE', 'NOVA', 'ISABELLA', 'ZARA K', 'LUNA BELLE', 'SOPHIA', 'AMARA'], typed = royals.list();
+const NAMES = EXAMPLES.map((e, i) => (typed.some(Boolean) ? typed[i] || '—' : e));   /* the names the owner has typed in the control room (Statue names), if any; else made-up ones, to show how a short and a long one sit */
 const POSES = [['Stand', 0.2], ['Cheer', 0.45], ['Clap', 0.3], ['Idle', 0.5], ['Cheer', 0.7], ['Stand', 0.6], ['Clap', 0.7], ['Idle', 0.1], ['Cheer', 0.3], ['Stand', 0.9]];
 let tag = '';
 if (SET === 'styles') { tag = 'Three ways to make one   ·   A  white marble      B  bronze      C  gold, on a taller plinth';

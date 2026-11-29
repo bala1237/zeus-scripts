@@ -15,6 +15,7 @@ import { createAnimals } from './worldanimals.js';
 import { createLife } from './worldlife.js';
 import { createSound } from './worldsound.js';
 import { createVoice } from './worldvoice.js';
+import { royals } from './royals.js';
 import { createBus, mountBusPanel } from './studiobus.js';
 import { TOUR, LOOKS_CHECKED } from './zeyatour.js';
 import { TIMES } from './zeyatimes.js';
@@ -108,15 +109,21 @@ if ($('zeya')) $('zeya').addEventListener('click', () => { if (voice?.telling) {
 if ($('every')) { $('every').value = String(every); $('every').addEventListener('change', () => { setEvery($('every').value); tell({ cmd: 'every', min: every }); }); }
 window.worldTell = tellStory; window.worldHush = hushZeya;
 // the control room has just put this scene on the stream: tell it the sound's state, so that OBS starts as this page is set
-addEventListener('zeusShown', () => { if (sound) { tell({ cmd: 'volume', v: sound.volume }); tell({ cmd: 'sound', on: sound.on }); } tell({ cmd: 'every', min: every }); });
+addEventListener('zeusShown', () => { tell({ cmd: 'royals', list: royals.list() }); if (sound) { tell({ cmd: 'volume', v: sound.volume }); tell({ cmd: 'sound', on: sound.on }); } tell({ cmd: 'every', min: every }); });
 if (sound && (q.get('ui') === '0' || q.get('sound') === '1')) setSound(true);
 window.worldGo = go; window.worldStory = backToStory; window.worldLight = setAir; window.worldSound = setSound;
 // ---------- the remote (phase 4). A page without controls (a browser source in OBS) does what it is told: by OBS itself (an event OBS
 // hands to every browser source) or by another tab of the same browser. The page with controls is the remote: once connected to OBS on
 // this computer, Story and the place buttons steer the world in OBS as well as here.
-const chan = 'BroadcastChannel' in window ? new BroadcastChannel('zeus-world') : null, obey = (m) => { if (!m || typeof m !== 'object') return; if (m.cmd === 'go') go(m.key); else if (m.cmd === 'story') { voice?.stop(); backToStory(); } else if (m.cmd === 'air') setAir(m.key); else if (m.cmd === 'bolt') air.strike(); else if (m.cmd === 'sound') setSound(!!m.on); else if (m.cmd === 'volume') setVolume(m.v); else if (m.cmd === 'tell') tellStory(); else if (m.cmd === 'hush') hushZeya(); else if (m.cmd === 'every') setEvery(m.min); };
+/* The names on the island's statues (ZW-089): ten places, typed here, kept by the browser, sent to the picture in OBS. The statues are not
+   in the world yet; the names are ready for them (window.__world.royals), and assets/review/statues.html shows them on its plaques. */
+function drawRoyals() { const box = $('royalRows'); if (!box) return; const list = royals.list(); if (!box.children.length) list.forEach((_, i) => { const l = document.createElement('label'), inp = document.createElement('input'); l.style.cssText = 'display:flex;align-items:center;gap:6px;font-weight:500'; l.append(`${i + 1}`, inp); inp.maxLength = royals.LEN; inp.placeholder = i === 0 ? 'the greatest' : 'name'; inp.autocomplete = 'off'; inp.style.cssText = 'flex:1;min-width:0;font:inherit;padding:6px 8px;border-radius:6px;border:1px solid #3a4660;background:#141a26;color:#fff';
+    const keep = () => { const all = [...box.querySelectorAll('input')].map((e) => e.value); if (royals.set(all)) tell({ cmd: 'royals', list: royals.list() }); drawRoyals(); }; inp.addEventListener('change', keep); inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') inp.blur(); e.stopPropagation(); /* typing a name must not steer the world (the number keys go to places) */ }); box.append(l); });
+  [...box.querySelectorAll('input')].forEach((e, i) => { if (document.activeElement !== e) e.value = list[i]; }); const n = royals.named().length; if ($('royalCount')) $('royalCount').textContent = n ? `(${n} of ${royals.MAX})` : '(none yet)'; }
+drawRoyals();
+const chan = 'BroadcastChannel' in window ? new BroadcastChannel('zeus-world') : null, obey = (m) => { if (!m || typeof m !== 'object') return; if (m.cmd === 'go') go(m.key); else if (m.cmd === 'story') { voice?.stop(); backToStory(); } else if (m.cmd === 'air') setAir(m.key); else if (m.cmd === 'bolt') air.strike(); else if (m.cmd === 'sound') setSound(!!m.on); else if (m.cmd === 'volume') setVolume(m.v); else if (m.cmd === 'tell') tellStory(); else if (m.cmd === 'hush') hushZeya(); else if (m.cmd === 'every') setEvery(m.min); else if (m.cmd === 'royals') { royals.set(m.list); drawRoyals(); } };
 const fresh = onceOnly(); addEventListener('zeusWorld', (e) => { if (fresh(e.detail)) obey(e.detail); }); if (chan && q.get('ui') === '0') chan.onmessage = (e) => obey(e.data); sceneReady('world');
-let obs = null; const tell = (m) => { if (q.get('ui') === '0' || SHOT) return; chan?.postMessage(m); const via = host || obs; if (via) via.emit('zeusWorld', m).then(() => { $('obsStatus').textContent = m.cmd === 'go' ? `OBS: flying to ${cine.places[m.key].name[0]}` : m.cmd === 'air' ? `OBS: ${AIR[m.key].name.toLowerCase()}` : m.cmd === 'bolt' ? 'OBS: lightning' : m.cmd === 'sound' ? `OBS: sound ${m.on ? 'on' : 'off'}` : m.cmd === 'volume' ? `OBS: volume ${Math.round(m.v * 100)}%` : m.cmd === 'tell' ? 'OBS: Zeya is telling the story' : m.cmd === 'hush' ? 'OBS: Zeya stopped' : m.cmd === 'every' ? (m.min ? `OBS: Zeya tells it every ${m.min} minutes` : 'OBS: Zeya speaks only when asked') : 'OBS: back to the story'; }).catch((e) => { $('obsStatus').textContent = 'OBS: ' + e.message; }); };
+let obs = null; const tell = (m) => { if (q.get('ui') === '0' || SHOT) return; chan?.postMessage(m); const via = host || obs; if (via) via.emit('zeusWorld', m).then(() => { $('obsStatus').textContent = m.cmd === 'go' ? `OBS: flying to ${cine.places[m.key].name[0]}` : m.cmd === 'air' ? `OBS: ${AIR[m.key].name.toLowerCase()}` : m.cmd === 'bolt' ? 'OBS: lightning' : m.cmd === 'sound' ? `OBS: sound ${m.on ? 'on' : 'off'}` : m.cmd === 'volume' ? `OBS: volume ${Math.round(m.v * 100)}%` : m.cmd === 'tell' ? 'OBS: Zeya is telling the story' : m.cmd === 'hush' ? 'OBS: Zeya stopped' : m.cmd === 'every' ? (m.min ? `OBS: Zeya tells it every ${m.min} minutes` : 'OBS: Zeya speaks only when asked') : m.cmd === 'royals' ? 'OBS: statue names sent' : 'OBS: back to the story'; }).catch((e) => { $('obsStatus').textContent = 'OBS: ' + e.message; }); };
 if (host && !document.body.classList.contains('plain')) { $('obsPass').parentElement.style.display = $('obsConnect').style.display = 'none'; $('obsStatus').textContent = 'OBS is connected from the bar at the top'; }
 else if (!document.body.classList.contains('plain')) { const keep = { get: () => { try { return localStorage.getItem('world-obspass'); } catch { return null; } }, set: (v) => { try { localStorage.setItem('world-obspass', v); } catch { /* private window */ } } }; $('obsPass').value = keep.get() || '';
   // if OBS drops the connection (it does whenever its WebSocket settings are applied, or OBS restarts), the page says why and joins again by itself
@@ -148,7 +155,7 @@ let frameNo = 0;
 function frame(t) { for (const f of tickers) f(t); frameNo++; aimSun(); sun.shadow.needsUpdate = true; const nx = upcoming(); land.update(camera.position, false, nx ? { x: nx.p[0], y: nx.p[1], z: nx.p[2] } : null); trees.update(camera.position); animals?.update(camera.position); built.update(camera.position, focus); renderer.render(scene, camera);
   if (q.get('debug') === '1') { const s = land.stats(), i = renderer.info.render; $('dbg').style.display = 'block'; $('dbg').textContent = `${dir.mode}${dir.key ? ' ' + dir.key : ''}  shot ${dir.pose?.beat ?? '-'}  squares ${s.squares}/${s.wanted}  trees ${s.trees} (${s.inFull} full, ${s.inFar} close)  calls ${i.calls}  triangles ${(i.triangles / 1e6).toFixed(2)}M  fps ${fps.toFixed(0)}`; } }
 let fps = 0;
-window.__world = { air, sound, voice, lookFor, renderer, scene, camera, land, built, cine, dir, people, tickers, heightAt, places, city, go, backToStory };
+window.__world = { royals, air, sound, voice, lookFor, renderer, scene, camera, land, built, cine, dir, people, tickers, heightAt, places, city, go, backToStory };
 
 if (SHOT) { // one still: a story shot, a place, or a chosen camera
   let pose; if (q.get('cam')) { const c = q.get('cam').split(',').map(Number); pose = { p: c.slice(0, 3), t: c.slice(3, 6), fov: Number(q.get('fov')) || 40, roll: 0, shake: 0 }; }

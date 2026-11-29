@@ -99,7 +99,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-086 | Enhancement | One voice at a time: the tour asks the co-host app (Creator Studio) before every line, and obeys its cut and hush | High | Built 30 Nov 2026; failed the owner's test with the app (both voices at once); replaced by ZW-087 | 30 Nov 2026, owner (brief from the Creator Studio session) |
 | ZW-087 | Enhancement | One sound desk: the co-host app plays every voice, the tour's recordings too; the world talks to it over one bus | High | Built 30 Nov 2026; tested here without the app; waiting for the owner's test with the app | 30 Nov 2026, owner (brief from the Creator Studio session) |
 | ZW-088 | Enhancement | The bus: every message sent carries the client id the stream was opened with | Medium | Done 30 Nov 2026 | 30 Nov 2026, owner (from the Creator Studio session) |
-| ZW-089 | Enhancement | Ten statues for the level 50s of the owner's room, each with her name shown | High | Visuals being made for the owner to choose from, 30 Nov 2026; nothing built | 30 Nov 2026, owner |
+| ZW-089 | Enhancement | Ten statues for the level 50s of the owner's room, each with her name shown | High | The names setting built 30 Nov 2026; island agreed; the statues themselves waiting on the owner (how they are made, the five names) | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -1050,4 +1050,9 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **The owner's four pictures of the standard he wants, 30 Nov 2026:** a finely carved marble bust of a woman; a marble bust with a crown of flowers on a carved base; a painted and gilded queen seated on a throne with lions; a full-length figure in a flowing gown with a wreath. His words: "i guess each one should have a personality. and i will share top 5 for now. its defenitely in ascending oder".
   - So: each statue is made for its person and is different from the others; five to begin with, not ten; they are ranked, and the higher the rank the grander the statue.
   - These pictures are other people's work, to show the standard. Ours are to be made new in that spirit, not copied.
-- **State:** the island, and how each statue is made, are being discussed with the owner. Nothing built in the world.
+- **Decided by the owner, 30 Nov 2026:** "island - yes, statue and palace in the island. i will type the name. provide an option. it can be in settings as well".
+  - The Kings and Queens' quarter is an island in the sea; the statues and the palaces stand on it.
+  - He types the names himself.
+- **Built 30 Nov 2026: the names setting.** In the open world's panel, "Statue names": ten places, 1 the greatest. A name is kept by the browser, shown as typed (trimmed, 28 characters at most), and sent to the picture in OBS when connected and whenever the scene is put on the stream (`royals.js`; order `{ cmd: 'royals', list }`). The statues are not in the world yet: the names wait for them, and the study page `statues.html` shows them on its plaques. Checked: three tests; on the real page three names were set, kept and counted, with no errors. Not checked: through real OBS.
+- **Still to decide:** how each statue is made (the owner's pictures need made-to-order statues; one test bust proposed, to be priced before any spend; not yet approved); the five names in order with a few words about each; marble and gold for all, or colour for the first; where exactly the island lies.
+- **State:** the names setting is on the preview. No statue and no island in the world yet.
