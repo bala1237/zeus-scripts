@@ -105,3 +105,12 @@ ElevenLabs Sound Effects v2 (`eleven_text_to_sound_v2`), `loop: true` except the
 | night | 22 | A warm Mediterranean night in the countryside: steady crickets, a soft breeze, an owl hooting far off now and then. No people, no music. |
 | falls | 18 | A great waterfall dropping from a high cliff into a pool: a deep continuous roar of falling water with spray, heard from near its foot. No birds, no people, no music. |
 | wind | 20 | High open air above mountains: a broad steady wind with slow gusts, as heard by a bird gliding. No birds, no people, no music. |
+
+## The Kings and Queens' statues (ZW-089)
+
+Made to order, two steps at the 3D service (Meshy): a concept picture (`text-to-image`, model `nano-banana-2`, 3:4), then the model from that picture (`image-to-3d` with `input_task_id`, `ai_model: latest`, `geometry_resolution: 2k`, `texture_resolution: 4k`, `enable_pbr: true`, `should_remesh: true`, `target_polycount: 120000`). Then `node normalize.mjs raw/<name>.glb models/<name>.glb --fit 2.4 --yaw 0 --tris 120000 --tex 2048 --maxerr 0.002`. The concept picture is kept in `concepts/`.
+
+| Model | Cost | Concept prompt |
+| --- | --- | --- |
+| `royal_bust_test` (rank 5, the test) | 6 + 35 = 41 credits | A finely carved classical bust statue of an elegant young woman, head and shoulders, serene and regal expression, eyes carved in stone, intricately carved wavy hair gathered up at the back with loose curls falling on one shoulder, crowned with a wreath of roses and laurel leaves, a draped classical gown covering the shoulders and chest, made of polished ivory-white marble with the wreath and the trim of the gown gilded in rose gold, standing on an ornately carved round marble pedestal with acanthus scrollwork. Museum sculpture, extremely detailed chisel work, the whole object in frame from the top of the wreath to the bottom of the pedestal, straight front view at eye level, centred, plain neutral mid-grey studio background, soft even lighting, no shadows on the background, no text, no people. |
+

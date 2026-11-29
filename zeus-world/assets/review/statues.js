@@ -54,6 +54,14 @@ if (SET === 'styles') { tag = 'Three ways to make one   ·   A  white marble    
   const live = SkeletonUtils.clone(woman.scene); live.position.set(-3.7, 0, 2.6); live.rotation.y = 0.5; live.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } }); scene.add(live);   /* a living person, for size */
   for (let i = -3; i <= 3; i++) tree(i * 6.5 + 2, -10 - (i % 2) * 2, 1.5 + (i % 2) * 0.2);
   camera.position.set(0, 4.4, 19); camera.lookAt(0, 3.5, 0);
+} else if (SET === 'real') { tag = 'The test statue, made to order  ·  rank 5: a bust in marble and rose gold';
+  /* the first statue made for this (30 Nov 2026): a concept picture, then a 3D model from it. On the catalogue's plinth, with a name. ?cam=face for her face */
+  const bust = (await load('royal_bust_test')).scene; bust.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } });
+  const base = plinth.scene.clone(true), k = 2.1; base.scale.setScalar(k); base.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } }); scene.add(base); const top = PB.max.y * k; bust.position.y = top; bust.scale.setScalar(0.92); scene.add(bust);
+  const w = (PB.max.x - PB.min.x) * k * 0.66, pl = plaque(NAMES[4] === '—' ? 'HER NAME' : NAMES[4], w, w * 0.42, false); pl.position.set((PB.min.x + PB.max.x) / 2 * k, top * 0.56, PB.max.z * k + 0.03); scene.add(pl);
+  const live = SkeletonUtils.clone(woman.scene); live.position.set(-3.4, 0, 2.4); live.rotation.y = 0.6; live.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } }); scene.add(live);
+  for (let i = -3; i <= 3; i++) tree(i * 6.5 + 3, -10 - (i % 2) * 2, 1.6 + (i % 2) * 0.2);
+  if (q.get('cam') === 'face') { camera.fov = 26; camera.updateProjectionMatrix(); camera.position.set(2.2, top + 3.3, 7.5); camera.lookAt(0, top + 2.6, 0); } else { camera.position.set(3.5, 4.6, 15); camera.lookAt(0, 3.4, 0); }
 } else if (SET === 'walk') { tag = 'The ten along a walk  ·  five each side of a paved way, names facing in';
   const way = new THREE.Mesh(new THREE.PlaneGeometry(9, 76), new THREE.MeshStandardMaterial({ color: 0xe6dfd0, roughness: 0.9 })); way.rotation.x = -Math.PI / 2; way.position.set(0, 0.03, -26); way.receiveShadow = true; scene.add(way);
   for (let i = 0; i < 10; i++) { const side = i % 2 ? 1 : -1, row = Math.floor(i / 2), s = statue({ name: NAMES[i], make: q.get('make') || 'marble', on: 'plinth', clip: POSES[i][0], at: POSES[i][1] }); s.position.set(side * 8.2, 0, -row * 14); s.rotation.y = -side * 0.5; scene.add(s); tree(side * 13.5, -row * 14 - 7, 1.5); }
