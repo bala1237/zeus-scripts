@@ -1,6 +1,6 @@
 # Zeya's narration for the journey: draft 2
 
-**29 Nov 2026. A draft for the owner to approve, change or throw out.** Backlog: ZW-066. Nothing is recorded, nothing is built, no money has been spent.
+**29 Nov 2026.** Backlog: ZW-066. **Recorded the same day at the owner's word** ("go ahead and record it"): nine clips in `assets/review/public/zeya/journey/`, voice "Zeya - option a", ElevenLabs `eleven_v3`, 612 credits. Not yet played in the world; waiting for his ear.
 
 ## Why draft 1 was thrown out
 

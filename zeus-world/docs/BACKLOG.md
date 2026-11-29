@@ -76,7 +76,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-063 | Bug | Liquid Sky has lost its colour: grey in the control room and in OBS | High (proposed) | Fix shipped 27 Nov 2026; colour confirmed in a still, waiting for the owner | 27 Nov 2026, owner |
 | ZW-064 | Bug | The battle shows no soldiers | High (proposed) | Works again for the owner 27 Nov 2026 after he checked again; no code changed, cause not found | 27 Nov 2026, owner |
 | ZW-065 | Enhancement | Open world: a volume control | Medium (proposed) | Shipped 28 Nov 2026; waiting for the owner's ear | 28 Nov 2026, owner |
-| ZW-066 | Enhancement | Zeya's lines for the open world's journey | Medium (proposed) | Draft 2 written 29 Nov 2026 (`NARRATION-DRAFT.md`) after the owner rejected draft 1; waiting for him. Nothing recorded or built | 29 Nov 2026, owner |
+| ZW-066 | Enhancement | Zeya's lines for the open world's journey | Medium (proposed) | Draft 2 recorded 29 Nov 2026 (nine clips, 612 ElevenLabs credits); waiting for the owner's ear. Not yet played in the world | 29 Nov 2026, owner |
 
 ## Closed
 
@@ -762,3 +762,8 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Note:** this is the "first step" that was set aside on 27 Nov in favour of writing the world's identity first. He asked for it again on 29 Nov.
 - **Owner, 29 Nov 2026, to draft 1:** "it has to have a very engaging narration so people know what it is. you are merely giving something for the sake of it". Draft 1 (24 separate one-line remarks) is thrown out.
 - **Draft 2, same day:** one piece told across the whole journey, built like the hero films: a hook (the traveller on the road), a question (who built this?), the reveal at First Sight Hill, what Zeus World is and what you do in it, and an ending that pays off the hook ("that traveller is you") and asks for one thing. About 215 words. Three of its lines promise things the stream does not yet do by itself; each has a version that promises nothing. Proposed to play on a "Tell the story" button and every twenty minutes or so, not every lap.
+- **Owner, 29 Nov 2026, to draft 2:** "go ahead and record it, tell me the cost". Taken as approval of the words as written (with the three promises) and of the spend.
+- **Recorded 29 Nov 2026.** Nine clips, one a place, in `assets/review/public/zeya/journey/` (`01-riverbend.mp3` to `09-sanctuary.mp3`). Voice "Zeya - option a" (ElevenLabs, model `eleven_v3`, stability 0.5), one take each. **Cost: 612 ElevenLabs credits** for 1,260 characters (the service's own figure, returned with each clip). The price of a credit in money depends on his plan, which cannot be read from here.
+- **Lengths:** 10.6, 9.4, 14.4, 3.2, 12.9, 7.6, 15.8, 7.3 and 6.0 seconds. Each fits its place's time on screen (23, 17, 30, 9, 27, 9, 28, 10, 11 seconds).
+- **Not checked:** how it sounds. Sound cannot be heard on the build machine; the held silences written as "…" came out short. Waiting for his ear.
+- **Not built:** playing the clips in the world (the "Tell the story" button, the timing to the shots, the world's sound dipping under her).
