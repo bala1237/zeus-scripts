@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-081.**
+- **Next number: ZW-082.**
 
 ## Open
 
@@ -91,6 +91,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-078 | Enhancement | The mill wheel turns but the water takes no part in it | Medium (proposed) | Shipped 30 Nov 2026, judged on stills; movement waits for the owner | 30 Nov 2026, owner |
 | ZW-079 | Enhancement | The river should be seen to flow; fish in it, and fish jumping | Medium (proposed) | Shipped 30 Nov 2026, judged on stills; movement waits for the owner | 30 Nov 2026, owner |
 | ZW-080 | Enhancement | River as heavy, fast water; the waterfall after the owner's picture | High | Shipped 30 Nov 2026, judged on stills; movement waits for the owner | 30 Nov 2026, owner |
+| ZW-081 | Enhancement | The waterfall redone completely, after the owner's picture of a wide fall into a turquoise pool | High | In discussion 30 Nov 2026; nothing built | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -935,3 +936,10 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Fish, after "hardly any":** a hundred and ten in the shoal, paler and larger; seven jumpers, larger, every one to four seconds, and they choose a spot in front of the camera when the river is in view.
 - **Seen in stills:** the river with white water (ford, mill, from the air); a rock in the stream; the fall wider and denser with mist at its foot.
 - **Not seen:** any movement; the rocks' wakes and collars close up; the fall's pool; the fish as changed.
+
+### ZW-081: The waterfall, redone completely
+
+- **Asked:** 30 Nov 2026, by the owner, after seeing ZW-080's fall, with the first of his four pictures again: "waterfalls needs to be re done comepletely. check this one and lemme know what you think".
+- **The picture:** a wide, low cliff covered in green, with five to seven separate veils of white water of different widths falling into a broad, calm, turquoise pool; grey boulders in the foreground; a branch of pink blossom; pink water lilies.
+- **How it differs from what is built:** ours is one stream down a bare cliff 84 m high, with no pool to speak of. In the picture most of what the eye takes in is the setting (the green cliff, the pool's colour, the rocks and flowers), not the water itself.
+- **In discussion.** Nothing built.
