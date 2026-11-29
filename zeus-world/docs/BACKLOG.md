@@ -1047,4 +1047,7 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **The owner's answer to the first pictures, 30 Nov 2026:** "this should be a different section. we talked about the kings and queens community. palaces and statues. i guess its best to keep it as island in the ocean. what you think? the statutes are for high gifters and it should looks very real and feel like lot of details went into it."
   - So: the statues belong to the Kings and Queens' quarter (`GAME-LOOP.md`, `DECISIONS.md`), with its palaces, and he proposes that quarter be **an island in the sea**.
   - And: the first pictures are not good enough as statues. They were the small citizen figure enlarged; he wants statues that look real and richly detailed.
-- **State:** the island and the way to get detailed statues are being discussed with the owner. Nothing built in the world.
+- **The owner's four pictures of the standard he wants, 30 Nov 2026:** a finely carved marble bust of a woman; a marble bust with a crown of flowers on a carved base; a painted and gilded queen seated on a throne with lions; a full-length figure in a flowing gown with a wreath. His words: "i guess each one should have a personality. and i will share top 5 for now. its defenitely in ascending oder".
+  - So: each statue is made for its person and is different from the others; five to begin with, not ten; they are ranked, and the higher the rank the grander the statue.
+  - These pictures are other people's work, to show the standard. Ours are to be made new in that spirit, not copied.
+- **State:** the island, and how each statue is made, are being discussed with the owner. Nothing built in the world.
