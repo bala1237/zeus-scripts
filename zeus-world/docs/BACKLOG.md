@@ -96,7 +96,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-083 | Bug | Blossom Falls has no sound in the control room | High | Fixed 30 Nov 2026; confirmed by the owner ("sound works") | 30 Nov 2026, owner |
 | ZW-084 | Enhancement | Take the learning from Blossom Falls (water, fish, birds), and a prompt for building Zeus World in the same tool | High | Learning written down and prompt written 30 Nov 2026; applying it to the open world not started | 30 Nov 2026, owner |
 | ZW-085 | Bug | Fish hang in mid air in front of the Falls of Zeus | High | Fixed 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
-| ZW-086 | Enhancement | One voice at a time: the tour asks the co-host app (Creator Studio) before every line, and obeys its cut and hush | High | In progress 30 Nov 2026 | 30 Nov 2026, owner (brief from the Creator Studio session) |
+| ZW-086 | Enhancement | One voice at a time: the tour asks the co-host app (Creator Studio) before every line, and obeys its cut and hush | High | Built 30 Nov 2026; tested here without the app; waiting for the owner's test with the app | 30 Nov 2026, owner (brief from the Creator Studio session) |
 
 ## Closed
 
@@ -995,4 +995,15 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 
 - **Asked:** 30 Nov 2026, by the owner, as a brief written by the Creator Studio session. His words in it: "the whole voice engine needs to be centralized so there is no 2 voices happening at the same time"; "they can in fact hand over between each other"; "when a big gift lands, Zeya should definitely stop the narrator and take over."
 - **The brief, in short:** the app (default `http://127.0.0.1:4311`, to be a setting) decides who speaks. Before each line the tour asks it (`POST /output/story`, `cmd: 'line'`, with the line's id, length, place, whether it is the last at the place, and whether this page is the OBS copy or the control room) and waits for the answer however long it takes, the camera still circling. `go: true`: say it. `go: false`: stop the tour. App closed or request refused: say the line as before. When a line ends, tell the app (`cmd: 'ended'`); when the tour stops, `cmd: 'end'`. Two messages come back, as `zeusEvent` through OBS and on an event stream at `/output/world`: `cut` (stop the line at once, ask for the same line again, say it from the start when allowed) and `hush` (stop the tour). The recordings, `worldvoice.js` and "the picture waits for her" stay. Tests for: no line before go; cut; hush; app closed.
-- **In progress.**
+- **Built 30 Nov 2026** (`worldvoice.js`; `world.js` for the setting and the role; `live.js` passes `zeusEvent` into the scene on screen):
+  - Before every line the tour asks and says nothing until answered; no time limit. The camera goes on circling, the world's sound stays ducked.
+  - `go: false` and `hush` stop the tour and send the picture back to its story, as "Stop Zeya" does.
+  - `cut` stops the line at once, does not count it as said, asks for the same line again and says it from the start when allowed.
+  - App closed, or refusing the page: the line is said as before.
+  - `ended` is sent when a line's sound ends, before the breath; `end` when the tour stops. Starting again at another place sends no `end`: the next question shows the host moved on.
+  - Orders are heard as `zeusEvent` and on the app's event stream (opened only while the tour runs); a repeat within three seconds is ignored.
+  - The setting: `?studio=http://127.0.0.1:4311` in the address (remembered), `?studio=off` for none.
+  - The control room shows "(waiting for her turn)" beside the line while it waits on a running LIVE.
+- **Answers sent back to the Creator Studio session:** the join passage is one file to a place and is asked for as its own line (`falls-join`, with `join: true`, `last: false`); the OBS copy knows itself (`role` is `obs` when the page has no controls, which is always so inside OBS, and with `?ui=0`); the only other scene that speaks is the Hero film (see `knowledge/live.md`).
+- **Checked here:** seven tests (`test/worldvoice.test.mjs`): nothing is said before go; cut by either road, obeyed once, same line again; hush and an answer of no; app closed and app refusing; stopping; moving on. On the real page with no app: the question and the event stream go out to 127.0.0.1:4311 and the first line plays. **Not checked: against the app itself** (it is not on this machine), and by ear.
+- **To know:** the hosted preview is an https page asking an http address on the same computer. Chrome allows that for 127.0.0.1, but the app must list the preview's address as allowed as well as `http://localhost:4180`, or it will refuse and the tour will simply talk as before.

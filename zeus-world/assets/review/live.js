@@ -42,6 +42,8 @@ if (OUT) { // ---------- the picture
   for (const [key, s] of Object.entries(SCENES)) if (s.event) addEventListener(s.event, (e) => { const d = e.detail;
     if (key !== now) { if (key === 'hero' && d?.cmd === 'play') show('hero', store.get('opts-hero') || ''); else return; }   // an order for a scene that is not on screen is dropped; a film told to play comes on screen
     if (listening) hand(key, s.event, d); else (kept[key] ||= []).push([s.event, d]); });
+  // what the co-host app sends (zeusEvent) is for whichever scene is on screen: OBS gives it to this page only, so it is passed inside (ZW-086)
+  addEventListener('zeusEvent', (e) => { if (listening) hand(now, 'zeusEvent', e.detail); });
   // OBS tells its sources when they are shown and hidden; the hero film starts over on that
   for (const name of ['obsSourceVisibleChanged', 'obsSourceActiveChanged']) addEventListener(name, (e) => hand(now, name, e.detail));
   window.zeusShow = show; show(first || (SCENES[store.get('scene')] ? store.get('scene') : 'world'), first ? '' : store.get('opts') || '');

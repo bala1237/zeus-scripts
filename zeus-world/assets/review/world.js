@@ -71,7 +71,10 @@ if ($('vol')) { if (sound) setVolume(sound.volume); else $('vol').disabled = tru
 // The page in OBS is where she is heard. A page with controls that is linked to OBS is silent unless "Hear it here too" is ticked (see audible()).
 const keepN = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : Number(v) || 0; } catch { return d; } };
 let every = q.has('tell') ? Number(q.get('tell')) || 0 : 0, quiet = 0;   // ?tell=1: she starts by herself after that many minutes (for a source nobody is steering); otherwise only when asked
-voice = SHOT ? null : createVoice({ go: tourGo, volume: () => (audible() ? (sound ? sound.volume : 0.8) : 0), duck: (k) => sound?.duck(k), onChange: () => markZeya() });
+/* The co-host app that decides who speaks (ZW-086). Its address is a setting: ?studio=http://127.0.0.1:4311 (remembered), ?studio=off for none. */
+const STUDIO = (() => { let v = q.get('studio'); try { if (v != null) localStorage.setItem('zeus-studio', v); else v = localStorage.getItem('zeus-studio'); } catch { /* private window */ } v = (v ?? 'http://127.0.0.1:4311').trim().replace(/\/+$/, ''); return v === 'off' || v === '0' ? '' : v; })();
+voice = SHOT ? null : createVoice({ go: tourGo, volume: () => (audible() ? (sound ? sound.volume : 0.8) : 0), duck: (k) => sound?.duck(k), onChange: () => markZeya(), studio: STUDIO, role: q.get('ui') === '0' ? 'obs' : 'control',
+  onHush: () => { quiet = 0; backToStory(); markZeya(); } /* the app stopped her: the picture goes back to the journey, as with "Stop Zeya" */ });
 // ---------- the close shots of the tour (ZW-073): as each of her lines begins, the camera cuts to the thing the line is about.
 // Where that is comes from `looks` in zeyatour.js, in metres from the place's centre; here it becomes a point in the world.
 const farm0 = built.spots.farms.reduce((b, f) => (Math.hypot(f.x + 334, f.z + 78) < Math.hypot(b.x + 334, b.z + 78) ? f : b)), CENTRE = { village: places.village, mill: built.spots.mill, jetty: built.spots.jetty, ford: places.ford, hills: places.hut1, farm: farm0, grove: places.grove, ruins: places.ruins, crest: places.crest, city: { x: 0, z: 0 }, harbour: built.spots.harbour, sanctuary: places.sanctuary };
@@ -85,7 +88,7 @@ let lookKey = '';
 function tourLook() { const at = voice?.telling && voice.at; if (!at || !at.line) { lookKey = ''; return; } const id = at.key + at.line; if (id === lookKey) return; lookKey = id;
   const p = TOUR.find((x) => x.key === at.key), L = LOOKS_CHECKED.includes(at.key) ? lookFor(at.key, p?.looks?.[at.line - 1]) : null, sec = (TIMES[`${at.key}-${String(at.line).padStart(2, '0')}`] || 10) + 1.0;
   dir.key = at.key; dir.clock = 0; if (L) { dir.look = L; dir.lookSec = sec; dir.mode = 'look'; } else if (dir.mode !== 'place') dir.mode = 'place'; }
-function markZeya() { tourLook(); const b = $('zeya'); if (!b || !voice) return; b.classList.toggle('on', voice.telling); b.textContent = voice.telling ? 'Stop Zeya' : 'Tell the story'; const n = $('zeyaAt'); if (n) n.textContent = voice.telling && voice.at ? (voice.at.line ? `Zeya: ${voice.at.name}, ${voice.at.line}` : `Zeya: on the way to ${voice.at.name}`) : ''; }
+function markZeya() { tourLook(); const b = $('zeya'); if (!b || !voice) return; b.classList.toggle('on', voice.telling); b.textContent = voice.telling ? 'Stop Zeya' : 'Tell the story'; const n = $('zeyaAt'); if (n) n.textContent = voice.telling && voice.at ? (voice.at.line ? `Zeya: ${voice.at.name}, ${voice.at.line}` : `Zeya: on the way to ${voice.at.name}`) + (voice.waiting && voice.conducted ? ' (waiting for her turn)' : '') : ''; }
 function tellStory() { if (!voice) return; quiet = 0; voice.begin(0); }
 function hushZeya() { if (!voice?.telling) return; voice.stop(); quiet = 0; backToStory(); }   // the picture goes back to the journey
 function setEvery(min) { every = Math.max(0, Number(min) || 0); quiet = 0; try { localStorage.setItem('world-tell-every', String(every)); } catch { /* private window */ } if ($('every')) $('every').value = String(every); }
