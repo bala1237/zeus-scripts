@@ -2,8 +2,25 @@
 
 What changed, when and why. Newest first. One entry per piece of work, in plain language, with the backlog number where there is one. The commit history has the line-by-line detail.
 
+## 29 Nov 2026
+
+- **Water and waterfall remade (ZW-076).** The river now mirrors the sky, runs one way with lines of foam on the current, and is clear looking down. The sea has natural chop in place of stripes. The waterfall comes down in white strands and pulses with spray, wider at the lip, with a boil of mist at its foot.
+- **Zeya's tour: close shots (ZW-073).** At Riverbend, the mill and the ford the camera now moves in on the thing she is talking about. The other places follow as each is checked.
+- **Zeya's tour (ZW-072).** Tell the story is now a guided tour of fourteen places, about twenty minutes before it repeats, and it runs until stopped. She talks each place through, homes and stalls and all, and between places says how people earn a part in the world: speak, tap, stand behind it, earn a plot, build, grow. The camera waits for her at each place, so her words fit the picture.
+- **Heard in one place (ZW-070).** Connected to OBS, the control room is silent and OBS plays the world's sound and Zeya; a "Hear it here too" box brings the browser's sound back.
+- **Open world no longer black (ZW-067).** Adding Zeya's narration broke the camera's code and the world drew nothing, in the browser and in OBS. Fixed the same day; the tests now catch a page that throws errors.
+- **Zeya tells the story of the journey (ZW-066).** A Tell the story button on the open world: the journey starts again from the road and Zeya says, in nine lines over one lap, what Zeus World is and how to take a place in it. The world's sound drops under her. She can also tell it by herself every 10, 20 or 30 minutes. Works in OBS from the control room.
+
+## 28 Nov 2026
+
+- **Open world: volume control (ZW-065).** A Volume slider beside the Sound button. It also sets the volume in OBS, and is remembered.
+
 ## 27 Nov 2026
 
+- **Liquid Sky has its colour back (ZW-063).** It was drawn grey, in the control room and in OBS. A timing fault from the original file turned the colour into "not a number" on the first frame, for good.
+- **The city's buttons steer OBS (ZW-062).** In the control room, the city's view links, Battle, Tour, Rotate and Reset now act on the picture in OBS too. Views are flown to; only a change of light loads the city again.
+- **No second sound on the hero film (ZW-061).** An old source of a scene left in OBS beside `live.html` no longer obeys the control room, so a film is not played twice.
+- **Hero film in the control room is no longer a black box (ZW-061).** The owner sent a film and saw only black. The control room now plays the film along, silently, while it runs in OBS. The dark moment between scenes in OBS is limited to five seconds, and a film that cannot start with sound starts without it.
 - **Open world: sound (ZW-054, item 6).** The world has sound that follows the camera: birds and cicadas in the country, birdsong in the forest, the river, the mill wheel, the sea and gulls at the coast, a market murmur in the village, the harbour and the city, sheep on the hills, fires crackling, crickets at night, wind high up, the roar of the falls, rain in the storm and thunder after each stroke of lightning. A Sound button on the page; in OBS it starts by itself.
 - **Open world: sky and weather (ZW-054, item 5).** Night has a real night sky with the Milky Way, in place of a darkened dusk picture. The storm has a real overcast sky, so no blue shows through the cloud. Both are free scanned skies.
 - **Open world: the story visits the new places (ZW-054, item 4).** The newcomer's journey now stops at the mill behind the village, the shepherds' hill before First Sight Hill, and a farm in the fields before the city; after the city it shows Thalassa and ends at the High Sanctuary above the falls, then begins again. Five new shots, about 48 seconds longer. The mill also has its own Go-to button.
@@ -11,6 +28,9 @@ What changed, when and why. Newest first. One entry per piece of work, in plain 
 
 ## 26 Nov 2026
 
+- **Liquid Sky joins Zeus Live (ZW-060).** The owner's flash-safe show (no strobes, no blackouts) is now a scene with its own tab. Its colours and sliders in the control room steer the picture in OBS.
+- **One page for every scene: Zeus Live (ZW-059).** `live.html` is the only address OBS needs. In OBS it shows the picture; opened in Chrome it is a control room with a tab for each scene (open world, city, lasers, music stage, hero film, Andie's Place), one connection to OBS, and a "Show this in OBS" button that changes what the stream sees. A hero film told to play comes on screen by itself. The old addresses still work.
+- **Controls never show inside OBS (ZW-058).** The owner added `world.html` to OBS and saw its controls. Every page now knows when it is inside OBS and shows the picture only, whatever the address.
 - **Open world: the water (ZW-054, item 2).** The river and the sea no longer show a patchwork of straight seams: the ripple pattern did not tile, and every repeat left a line. The river is laid on a finer, curved line and lit as flat water, so it reflects the sky smoothly; it is pale and clear in the shallows by each bank, with flecks of foam there. On the sea shore the sand is dark where it is wet and a line of foam runs up it and back.
 - **World remote keeps its link to OBS (ZW-055).** The owner connected and then saw "connection to OBS closed". The page now says why OBS closed the link and joins again by itself.
 - **Open world: things move (ZW-054, item 1).** The mill wheel turns, and the mill now stands on a shelf at the water's edge with its wheel in the stream. Boats rise and roll on the water. Banners, awnings and sails stir in the wind. Smoke rises from the shepherds' huts and the travellers' fires. Gulls circle over Thalassa, the city's shore and the village jetty. People stand at the new spots: a farmer by each pen and barn, a shepherd by each hut, the miller, someone on the jetty, a traveller at the ruins.

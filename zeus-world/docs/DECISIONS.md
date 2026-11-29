@@ -7,6 +7,13 @@ Decisions already taken, so they are not reopened by accident, and the questions
 | Topic | Decision |
 | --- | --- |
 | Plot size | 16 × 12 m on a 2 m grid |
+| Taking part (29 Nov 2026, owner) | Nothing is given for arriving; a place is earned. Everything a viewer does earns Bolts, and **Bolts are spent** (on building and upgrading), not only counted |
+| The Top 20 (29 Nov 2026) | The board in a community building shows the twenty who gave it the most, counted over the **last seven days**, so a name stays only while its owner keeps coming |
+| Statues (29 Nov 2026) | **Everyone whose support passes the mark in a day gets a statue for that day.** The mark is 10k. It is a rule inside the system: never shown, never spoken |
+| Citizenship (29 Nov 2026) | A **TikTok Super Fan** is a citizen for good and has a passport |
+| Kings and Queens (29 Nov 2026) | Anyone who sends one of the biggest items (30k or more) or passes 50k in a day. They have a quarter of their own. The marks are never shown or spoken |
+| Where the truth lives (29 Nov 2026) | The owner's own app (the one that reads the stream and has Zeya thank people) is the ledger. The world only displays what it is told |
+| Support and standing (29 Nov 2026) | **The constitution's rule against ranking by support is overruled by the owner:** "support is what makes the stream successful and business runs on making money but also provide value." Supporters are honoured openly (statues, the royal quarter). Still kept: amounts are never shown or said, and Zeya never says "gift" |
 | Interiors | Exteriors only for now |
 | Cost | Keep spend low. Hard-edged and modular items are scripted in Blender for free; paid generation only for organic pieces (plants, citizens, statues, landmarks) |
 | Quality bar | "Visual excellence is non-negotiable" (owner) |

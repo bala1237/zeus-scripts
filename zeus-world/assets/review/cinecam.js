@@ -115,6 +115,12 @@ export function createCine({ heightAt, road, riverPath, places }) {
   function place(key, seconds) { const pl = PLACE[key]; if (!pl) return null; const all = pl.shots.reduce((s, b) => s + b.sec, 0), t = ((seconds % all) + all) % all; let acc = 0, b = pl.shots[0]; for (const x of pl.shots) { if (t < acc + x.sec) { b = x; break; } acc += x.sec; }
     const pose = shoot(b, (t - acc) / b.sec); pose.title = seconds > 0.6 && seconds < 6.5 ? pl.name : null; pose.fade = 0; pose.beat = pl.shots.indexOf(b); return pose; }
 
+  // ---------- the close shot (ZW-073): the camera on one thing while Zeya talks about it. An orbit close in: a slow arc, a push in
+  // (r0 to r1) or a rise (h0 to h1), whichever the settings give. s = { x, z, o: orbit's settings, min: nearest to the ground }
+  function look(s, u) { const pose = SHOTS.orbit({ p: [s.x, heightAt(s.x, s.z), s.z], d: [1, 0, 0], s: 0 }, clamp(u), s.o); pose.p = clear(pose.p, s.min ?? 0.9); pose.shake = s.shake ?? 0.45; pose.fade = 0; pose.title = null; pose.beat = -1; return pose; }
+  // one of a place's own shots, by its number, played once through
+  function placeShot(key, n, u) { const pl = PLACE[key]; if (!pl) return null; const b = pl.shots[((n % pl.shots.length) + pl.shots.length) % pl.shots.length], pose = shoot(b, clamp(u)); pose.fade = 0; pose.title = null; pose.beat = n; return pose; }
+
   // ---------- the flight between two views: lift, cross the land at height so that its distance is felt, lean into the turn, and come down.
   function flight(a, b, u) { const k = ease(u), d = Math.hypot(b.p[0] - a.p[0], b.p[2] - a.p[2]), lift = clamp(d * 0.16, 30, 420), arc = Math.sin(Math.PI * k), p = lerp(a.p, b.p, k); p[1] += lift * arc;
     // look where the flight is going while it is under way, and settle on the new view at the end
@@ -122,5 +128,5 @@ export function createCine({ heightAt, road, riverPath, places }) {
     const t = lerp(lerp(ahead, a.t, w0), b.t, w), cross = (a.t[0] - a.p[0]) * (b.p[2] - a.p[2]) - (a.t[2] - a.p[2]) * (b.p[0] - a.p[0]);
     return { p: clear(p, 8), t, fov: mix(mix(a.fov, b.fov, k), 58, arc * 0.8), roll: Math.sign(cross || 1) * 0.3 * Math.sin(Math.PI * clamp(u * 1.25)) * clamp(d / 600), shake: 0.3, fade: 0, title: null }; }
   const flightSeconds = (a, b) => clamp(4.5 + Math.hypot(b.p[0] - a.p[0], b.p[2] - a.p[2]) / 900, 5, 8.5);
-  return { story, place, flight, flightSeconds, storyLength: total, beats: STORY, places: PLACE, SHOTS, road: R, river: V };
+  return { story, place, look, placeShot, flight, flightSeconds, storyLength: total, beats: STORY, places: PLACE, SHOTS, road: R, river: V };
 }

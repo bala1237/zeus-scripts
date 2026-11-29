@@ -56,3 +56,10 @@ Scripted models are built at real size, facing the front, so the normaliser only
 ## Andie's Place
 
 `review/andie.html`. Stills: `PAGE=andie.html node shot.mjs renders/x.png "shot&beats=calm"` for the calm room; `"shot&beats=3.2&cue=chase"` for a cue (glow, chase, oracle, fill, strobe); add `mode=lasers&lasers&pattern=fan` for the lasers. Buttons: `node clicktest.mjs http://localhost:4180/andie.html demo,mode,tap,stop,listen`.
+
+## Zeus Live, the tour and their checks
+
+- `node livetest.mjs` (after `npm run build`): the one page (`live.html`) as picture and as control room, against a stand-in for OBS. Slow without a graphics card.
+- `node citytest.mjs`: one city obeying the control room's orders.
+- `node zeyarecord.mjs [place]`: records Zeya's tour from `review/zeyatour.js`. **Paid** (ElevenLabs); skips lines already recorded.
+- `node looksheet.mjs <folder> [place]`: a still of every close shot of the tour, to check what each line shows before a place is added to `LOOKS_CHECKED`.

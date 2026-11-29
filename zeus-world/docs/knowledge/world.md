@@ -131,6 +131,8 @@ The ground was flat colour with a grain. It now wears four real surfaces, scanne
 
 ## The remote (phase 4, 26 Nov 2026)
 
+Since ZW-059 the usual way to steer the world in OBS is the control room, `live.html` (see `live.md`): the world's page, shown inside it, sends through the control room's connection. Inside OBS the controls are hidden without `ui=0` (ZW-058). What follows still holds for `world.html` used by itself.
+
 The page with controls is the remote for the same page running without them as a browser source in OBS (`world.html?ui=0`).
 
 - "Connect to OBS" (the password is from OBS: Tools, WebSocket Server Settings) uses `obsremote.js`, as the hero film does. Once connected, **Story** and the place buttons steer the world in OBS as well as in the remote's own window. The message is the event `zeusWorld` with `{ cmd: 'go', key }` or `{ cmd: 'story' }`.
@@ -216,6 +218,20 @@ The owner measured 35 frames a second at the low end of the story and 32 to 35 a
 - **The river ribbon** is resampled to a point every 9 m on a curve through the river's points, three points across, with normals straight up and given tangents. Its material takes `banks = true`: an attribute `across` (0 at a bank, 1 in midstream) makes the shallows pale and half clear and puts drifting flecks of foam there.
 - **The sea shore** is done in the ground's shader, since the sea is one flat sheet that knows nothing of the shore: ground within about 0.6 m above sea level is darkened as wet sand, and a band of white follows a height that rises and falls with time and place (`lap`). Bright sand hides foam drawn on it; the wet band under it is what makes it show. A steep shore makes the band very thin.
 
+## Water, second making (ZW-076)
+
+The owner: "Water doesn't look real and flowing." What was learned, in `worldland.js`:
+
+- **The ripple picture needs many waves.** Six cosines make rings and cells (jelly). Fifty-two waves with whole numbers of crests across the picture (so it still tiles), amplitudes falling with their fineness, crests sharpened (`c + 0.35 c |c|`), read as water. Built once at load, 256 square.
+- **Water is not a metal.** With `metalness` above zero the mirror image is tinted by the water's own colour. At 0, with low roughness (river 0.08, sea 0.09), the material's own physics gives a dark body colour looking down and the sky towards the horizon.
+- **A river goes one way.** The three ripple layers all move downstream (`flow`), at 0.55, 1 and 1.7 times the speed, and each is squeezed along the stream (its uv scaled about 2.4 times less along than across) so that features are long in the direction of flow. Three layers going three ways is a pond.
+- **Strength.** The river's `normalScale` is 0.3. At 0.55 it was a choppy lake. The sea's is 0.17, with half the weight on the largest layer: at 0.42 the picture's repeat showed as a grid of lines out to the horizon.
+- **Clear looking down.** In the river's shader the opacity falls to 62% where the view is straight down and rises to full along the surface.
+- **Current lines:** long thin streaks of pale foam in midstream, from the same picture sampled very stretched (2.9 across, 0.16 along).
+- **The fall** (`fallMat`): density is thick strands (`ropes`, slow across) plus threads pushed about by them (`veil`) plus spray (`fine`), all times a slow `pulse`; colour goes blue-grey, pale, white with density; the edges are ragged by a noise down each side. The sheet is 1.9 times the river's width where it is steepest.
+- **Mist:** forty puffs; every third is "low", a quick thick boil that stays within nine metres of the foot.
+- **A slip made twice in one day:** this file's lines are long and hold several statements. A `//` note added after one statement comments out every statement after it on that line. The second time it swallowed the making of the river, which `node --check` cannot see (it is a missing name at run time, "riv is not defined"). **In these files use `/* … */` for a note inside a line, and load the page once after any edit.** The first time: a `//` comment added after a statement that shared its line with the closing `});` commented the closing out. The page then would not load at all (a 500 from the review server, "invalid JS syntax" from the build). `node --check` on a copy named `.mjs` finds such things in a second.
+
 ## Trees close up (ZW-054 item 3)
 
 Two causes made near crowns look like broken glass, and both are fixed in `worldtrees.js`:
@@ -241,3 +257,21 @@ A story line whose anchor is not on the road uses `at(x, z)` in `cinecam.js` (a 
 - **Starting:** a browser will not let a page make sound before a click, so the page with controls has a Sound button. With `?ui=0` (a browser source in OBS) it starts by itself. In OBS the source must have **Control audio via OBS** ticked or nothing is heard there. `?sound=0` never, `?sound=1` at once, `?vol=0.5`. Remote: `{cmd:'sound', on}`.
 - **Thunder:** `worldair.js` tells `onStrike` how far off each stroke is; the clap is later and softer with distance.
 - **Check:** `node renders/soundtest.mjs` prints which sounds are up at nine places and hours. It cannot tell whether they sound good.
+
+## Volume (ZW-065)
+
+`sound.setVolume(0..1)` in `worldsound.js` eases the master level (every layer and the thunder pass through it). The page's slider calls it, keeps the value in `localStorage` (`world-vol`) and sends `{ cmd: 'volume', v }` on the remote; the page in OBS keeps it too, so it survives a restart. `?vol=0.5` in the address wins over the remembered value. In OBS the source needs "Control audio via OBS" ticked for the sound to reach the mixer; OBS's own fader then works on top of this one.
+
+## Zeya's tour (ZW-072; replaces the nine-line telling of ZW-066)
+
+- **What it is.** "Tell the story" starts a tour: the camera goes to each place in `TOUR` (`zeyatour.js`) in order, she says that place's lines, then on the flight to the next place she says the place's `join` passage (how people take part). After the last place it starts again. It runs until "Stop Zeya", the Story button, or a Go-to button.
+- **The script is `assets/review/zeyatour.js`.** Edit the words there. A place's `key` is its key in `cinecam.js` (`PLACE`); to add a place to the tour, add an entry (the place must exist in `PLACE`).
+- **Recording:** `node zeyarecord.mjs` in `assets/` records every line that has no file yet into `review/public/zeya/tour/` (`<key>-01.mp3` …, `<key>-join.mp3`) and rewrites `review/zeyatimes.js` (each file's length). **Paid:** about half an ElevenLabs credit a character; it prints the cost. To retake a line, delete its file and run it again; `node zeyarecord.mjs village` does one place. Voice "Zeya - option a", id `s7ugItAmclb7mUrC0kmu`, model `eleven_v3`, stability 0.5. In a cloud session the request is signed by the session's connection to ElevenLabs.
+- **The player is `worldvoice.js`.** One `Audio` element plays the lines one after another with 0.9 s between. The rule that keeps words on the picture: **the picture waits for her.** A place's lines start only when the flight has arrived and the passage said in flight is over; the camera leaves only when the place's last line has ended. Her lines are never timed against the clock.
+- **If a file will not play** (missing, or a browser refusing sound) the line is waited out for its length from `zeyatimes.js`, so the tour and the camera keep going. That is also how a silent copy stays in step.
+- **The camera at a place** is `cine.place(key, clock)`: the place's two or three shots, round and round, for as long as she talks (one to two and a half minutes). `tourGo` in `world.js` is `go` without stopping her, with a call back on arrival.
+- **Sound.** The world's sound is held at 35% for the whole telling (`sound.duck`), not lifted between lines, which pumped. Her loudness follows the Volume slider.
+- **Remote:** `{ cmd: 'tell' }` starts it in OBS, `{ cmd: 'hush' }` stops it and returns the picture to the journey. The control room and OBS each run the tour by themselves from the same click; nothing keeps them in step afterwards, so the control room's picture can drift a little from OBS's.
+- **`?tell=1`** in the address starts her by herself after that many minutes, for a source nobody is steering.
+- **What it promises** viewers is in the `join` passages: the five who speak most and the five who tap most are known; those who stand behind the world earn a plot, build and grow; what is earned stays. The world does not do these by itself yet (ZW-071).
+- **History.** ZW-066: nine lines over the 19-shot journey, started by the story's clock; the owner found words and pictures apart and too much silence. A statement put inside `step()`'s three-way choice blacked the world out (ZW-067): never add anything between the arms of that `if / else if / else`.

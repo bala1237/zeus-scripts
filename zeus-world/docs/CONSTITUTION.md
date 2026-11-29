@@ -8,6 +8,8 @@ Zeus World is a miniature civilization that the audience collectively governs an
 
 It supersedes the first design draft on every point where they differ, and absorbs the critical design review's seven challenges. Tooling choices (Unity vs Three.js, Meshy vs Tripo) are deliberately downstream of this document.
 
+> **Changed by the owner, 29 Nov 2026.** Where this document says that support may not be ranked or may not earn visible standing, it no longer holds. His words: "support is what makes the stream successful and business runs on making money but also provide value." Supporters are honoured openly: a statue for a day's great support, a royal quarter for the greatest. Principle 5 is narrowed, not dropped: amounts and coin values are still never shown or spoken, and Zeya never says "gift". Belonging without spending (principle 1) stays: comments, taps and coming back earn Bolts and a place too. The rules as decided are in `DECISIONS.md` and `GAME-LOOP.md`.
+
 ## Constitution: ten inviolable principles
 
 Every feature, mechanic, and line of narration is tested against these. A proposal that breaks one is rejected, however good it looks on stream.

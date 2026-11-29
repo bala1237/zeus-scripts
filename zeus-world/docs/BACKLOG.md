@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-057.**
+- **Next number: ZW-077.**
 
 ## Open
 
@@ -68,6 +68,25 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-054 | Enhancement | Open world polish round, in an agreed order: motion, water, trees close up, the story visits the new places, sky and weather, sound, moving animals and working people | High | Items 1 to 6 published and accepted by the owner (27 Nov 2026: \"love it\"). Item 7 (animals that walk, working people) open: paid, not priced, not started | 26 Nov 2026, owner |
 | ZW-055 | Bug | World remote: "connection to OBS closed" after connecting | High (proposed) | Cause confirmed 26 Nov 2026: OBS's WebSocket server was switched off. Owner: "connected now". Whether the buttons steer the OBS source is not yet reported | 26 Nov 2026, owner |
 | ZW-056 | Enhancement | Open world: camera controls by hand (pan, zoom and so on), as the city page has | Medium (proposed) | Parked by the owner 27 Nov 2026 until after the story brainstorm | 27 Nov 2026, owner |
+| ZW-058 | Bug | The controls show when a page is added to OBS by its address | High (proposed) | Fix shipped 26 Nov 2026; checked against a stand-in, waiting for the owner in OBS | 26 Nov 2026, owner |
+| ZW-059 | Enhancement | One page for every scene, switched from the browser | High (proposed) | First version shipped 26 Nov 2026 (`live.html`); waiting for the owner in OBS | 26 Nov 2026, owner |
+| ZW-060 | Enhancement | Liquid Sky, the flash-safe show, as a scene in Zeus Live | Medium (proposed) | Shipped 26 Nov 2026; waiting for the owner in OBS | 26 Nov 2026, owner |
+| ZW-061 | Bug | Hero film sent from the control room: only a black screen | High (proposed) | Fix shipped 27 Nov 2026 for the control room; the OBS side could not be made to fail here, waiting for the owner | 27 Nov 2026, owner |
+| ZW-062 | Bug | City in the control room: views and the battle do not reach OBS | High (proposed) | Fix shipped 27 Nov 2026; waiting for the owner in OBS | 27 Nov 2026, owner |
+| ZW-063 | Bug | Liquid Sky has lost its colour: grey in the control room and in OBS | High (proposed) | Fix shipped 27 Nov 2026; colour confirmed in a still, waiting for the owner | 27 Nov 2026, owner |
+| ZW-064 | Bug | The battle shows no soldiers | High (proposed) | Works again for the owner 27 Nov 2026 after he checked again; no code changed, cause not found | 27 Nov 2026, owner |
+| ZW-065 | Enhancement | Open world: a volume control | Medium (proposed) | Shipped 28 Nov 2026; waiting for the owner's ear | 28 Nov 2026, owner |
+| ZW-066 | Enhancement | Zeya's lines for the open world's journey | Medium (proposed) | Recorded and built into the world 29 Nov 2026 (nine clips, 612 ElevenLabs credits; a Tell the story button); waiting for the owner's eye and ear | 29 Nov 2026, owner |
+| ZW-067 | Bug | Open world goes black after Zeya's narration was added | High | Fix shipped 29 Nov 2026; reproduced and confirmed fixed here, waiting for the owner | 29 Nov 2026, owner |
+| ZW-068 | Bug | Tell the story: no voice in the control room, though the world's sound is heard | High (proposed) | Fix shipped 29 Nov 2026; waiting for the owner's ear | 29 Nov 2026, owner |
+| ZW-069 | Enhancement | Zeya's narration: keep talking, match the pictures, walk through the homes and how to join | High | Answered by ZW-072 (the tour); draft 3 was never recorded | 29 Nov 2026, owner |
+| ZW-070 | Bug | Open world: Zeya and the world's sound echo, heard from the control room and OBS at once | High | Fix shipped 29 Nov 2026; waiting for the owner's ear | 29 Nov 2026, owner |
+| ZW-071 | Enhancement | How viewers take part: earned places (top commenters, top tappers, a plot for big support) | High | In discussion with the owner 29 Nov 2026; nothing built | 29 Nov 2026, owner |
+| ZW-072 | Enhancement | Zeya's narration: continuous, every place, about thirty minutes before it repeats | High | Shipped 29 Nov 2026 as Zeya's tour: 14 places, 102 lines, about 20 minutes a round (8,222 ElevenLabs credits); waiting for the owner's eye and ear | 29 Nov 2026, owner |
+| ZW-073 | Enhancement | Zeya's tour: a close shot on each thing as she speaks of it, with camera movement | High | In progress 29 Nov 2026 | 29 Nov 2026, owner |
+| ZW-074 | Enhancement | Show how a plot is built and grows: stages, luxury items, furniture, a tour inside the home | High | Planned, waiting for the owner's choices; nothing built | 29 Nov 2026, owner |
+| ZW-075 | Brainstorm | The game loop: Bolts, community buildings and the Top 20, statues, the catalogue, Super Fans and passports, Kings and Queens, and how the stream's details reach the world | High | Decided by the owner 29 Nov 2026 (`GAME-LOOP.md`, section 6). Building to follow in the order of section 8; nothing built yet | 29 Nov 2026, owner |
+| ZW-076 | Bug | The water does not look real or flowing; the waterfall the same | High | Fix shipped 29 Nov 2026, judged on stills; movement waits for the owner | 29 Nov 2026, owner |
 
 ## Closed
 
@@ -679,3 +698,183 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Open questions put to him:** whether moving the camera by hand on the Chrome page should also move the camera in the OBS source (the two are separate pages, joined only by the remote); and how the story resumes afterwards (a button, or by itself after a pause).
 - **Also from the same message, recorded here so it is not lost:** he confirmed the frame rate held ("yes it did. came it amazing"); he runs the OBS source at 30 frames a second, to keep memory down, because TikTok LIVE Studio and OBS run together; and he wants a full brainstorm of its own on voice-overs and story for the game ("adding voice overs and telling a story is whats gonna make interesting. This deserves a full brainstrorming by itself").
 - **Parked, 27 Nov 2026.** Owner: "park 1 and 2 and we will come back to it after 3. item 3 is the core that can make the game to be looked at a different level and ensure it becomes a success". Parked: these camera controls, and measuring the world's memory. First: the brainstorm on voice-overs and story.
+
+### ZW-058: The controls show in OBS
+
+- **Reported:** 26 Nov 2026, by the owner: "for world.html, we have it streamed to obs via websocket. when we give the world.html url in obs, it also shows the controls. we should not have that." And: "the controls should be available only in the browser".
+- **Cause:** the controls were hidden only if the address ended in `ui=0`. The plain address shows them.
+- **Changed:** every page (world, city, lasers, stage, hero film, Andie's Place) now knows when it is inside OBS and hides its controls there by itself, whatever the address. `ui=1` brings them back. The stage, which had no controls-off option, has one.
+- **Checked:** all six pages against a stand-in for OBS (`assets/livetest.mjs`). **Not checked in OBS itself.**
+- **Limit:** TikTok LIVE Studio gives a page no sign; there the address still needs `ui=0`.
+
+### ZW-059: One page for every scene
+
+- **Asked:** 26 Nov 2026, by the owner: "we have different htmls like laser, city.html and hero and so on. we should consolidate all into one. since we have the web scokets connected, we should be able to show whichever tab we want. what do you think?"
+- **Built:** `live.html`. In OBS it is the picture: one browser source, one address, never changed. In a browser it is the control room: a tab per scene with that scene's controls, one connection to OBS, and "Show this in OBS". Detail in `knowledge/live.md`.
+- **Chosen, and why:** the scenes stay separate pages inside a frame, rather than being merged into one program. Nothing is rewritten, one scene is in memory at a time, and the old addresses keep working.
+- **Checked:** against a stand-in for OBS. **Not checked in OBS itself.**
+- **Not done yet:** live orders for the lasers, stage, city and Andie's Place (today only the scene and its settings reach OBS for them); returning to the scene before when a hero film ends; a "controls only" control room that does not draw the scene a second time.
+
+### ZW-060: Liquid Sky in Zeus Live
+
+- **Asked:** 26 Nov 2026, by the owner, after seeing the tabs of `live.html`: "we did one for accessabilty. the little cloud", then "liquid cloud", then the file itself, `Liquid_Sky_Laser.html`.
+- **What it is:** a show he made outside this project: a flowing sheet of light overhead, made to be safe for viewers sensitive to flashing. No strobes, no blackouts, fades of three seconds, colour that cannot snap, slower when the viewer's device asks for less motion, and a "laser show on · flash-safe" badge.
+- **Built:** the file is now `assets/review/liquid.html`, unchanged in look. It has a tab in the control room ("Liquid sky"). In OBS it shows no panel and starts by itself. Its palette, sliders, badge and Start/Stop in the control room steer the copy in OBS, and pressing Show sends the control room's present settings with it.
+- **Checked:** against a stand-in for OBS. Not checked in OBS itself; how it looks in motion is the owner's to judge, though nothing in the picture was changed.
+
+### ZW-061: The hero film is sent but the screen is black
+
+- **Reported:** 27 Nov 2026, by the owner: "the hero movie is sent, but i don't see the movie playing. just the black screen".
+- **Not known:** which screen was black, the control room in Chrome or the picture in OBS.
+- **Found, control room:** "Play in OBS" was built not to play the film in Chrome, so the Hero film tab stays a black box while the film runs in OBS. That reads as "nothing is playing".
+- **Tried, OBS side:** with a page that believes it is in OBS, the film was told to play while the world was showing, while the lasers were showing, and when already on the film, with and without the browser's permission to start sound unasked. It came on screen and played every time. So no fault was reproduced there.
+- **Changed:** (1) the control room now plays the film along, without sound, when it is sent to OBS, and stops with "Stop in OBS"; (2) the dark moment between scenes can never last more than five seconds, and lifts at once when a film is waiting to play; (3) if a browser refuses to start the film with sound, it starts without sound instead of staying black.
+- **If OBS itself is still black:** the next things to check are whether the source's address is `live.html` and has been refreshed (OBS keeps old copies of pages), and whether the film plays in OBS at `hero.html?autoplay` by itself.
+- **Owner, 27 Nov 2026, after the fix:** "2 sounds from the browser and the obs for hero". So the film now plays in OBS. **Known from the code:** the control room's copy has both of its sound players muted when it plays along, so it should be silent. **Not known:** where the second sound comes from. Likely sources (guesses): an older `hero.html` browser source still in OBS, which receives the same order as `live.html` and plays too, about a second apart; another Chrome tab with the hero page open, which obeys through the tab-to-tab channel; or OBS playing the source's sound straight to the speakers because "Control audio via OBS" is not ticked. Asked the owner to check these.
+- **Owner, same day:** "i clicked on play it in obs and it happenned". So the second sound follows "Play in OBS" alone. The control room's copy is muted in the code, which leaves a second listener as the likely cause (still a guess). **Changed:** a scene that sits in OBS by its own address now ignores orders sent from the control room, so an old `hero.html` source left beside `live.html` no longer plays as well; and the control room's copy has its volume set to nothing as well as muted. **Not verified:** sound cannot be heard on the build machine.
+
+### ZW-062: The city's buttons do not reach OBS
+
+- **Reported:** 27 Nov 2026, by the owner: "check city. none of the scene switch is working. the battle dind't show up in obs but works in browser".
+- **Cause:** the city had no orders it could take from outside (listed as a limit when `live.html` shipped). Its buttons changed the control room's copy only.
+- **Changed:** the city's page tells the picture what was pressed. The view links (wide, plaza, street, …) make the camera in OBS fly to that view, without loading the city again. Battle starts the same battle (same winner). Tour, Rotate and Reset carry over. The light links (cycle, day, dusk) load the city again in OBS, because the light is set when the city is built.
+- **Not carried over:** zoom, pan and dragging the view with the mouse.
+- **Read as:** "scene switch" taken to mean the view links inside the city. If the tabs along the top were meant, that is a different fault.
+
+### ZW-063: Liquid Sky is grey
+
+- **Reported:** 27 Nov 2026, by the owner, with two pictures (the picture in OBS and the control room, both grey, palette Royal): "its not colorful anymore why?"
+- **Cause, found and reproduced:** a fault that was already in his original file, which only showed by luck of timing. On the very first frame the browser's clock can read a hair earlier than the moment the page's script began, so time ran backwards for one frame. The place in the palette became -1, the colour became "not a number", and it never recovered: everything drawn grey. Brought into the project the page starts a moment later than it did as a loose file, which makes the bad timing the usual case. His untouched original is grey on the build machine too.
+- **Changed:** time can no longer run backwards, and a colour that is not a number is replaced by the palette's first colour.
+- **Checked:** a still of `liquid.html?ui=0`, blue (Ocean) where it was grey. **My mistake:** when ZW-060 shipped I said the look was untouched without looking at a still. Stills are now part of checking this page.
+
+### ZW-064: The battle is gone
+
+- **Reported:** 27 Nov 2026, by the owner, after ZW-062 was published: "oops, the battle is completely gone. i don't see any of the battle people".
+- **Not known yet:** whether in OBS, in the control room, or both; whether ZW-062 caused it.
+- **Owner, same day:** "battle is missing in both obs and browser", then, after checking again, "battle is working now".
+- **Tried meanwhile:** with the current code the soldiers draw in a posed still (`shot&battle=0.5&view=battle`) and in a live battle started with the Battle button on `city.html`. The Battle button inside the control room's City tab was not tested to the end (the owner stopped the run).
+- **Nothing was changed for this.** Cause not found. Guesses only: an older copy of the page still held by Chrome or OBS until the refresh; or the "battle" view link (top row, camera only) pressed instead of the ⚔ Battle button. If it comes back, note which button, and whether the camera flies to the gate with nobody there.
+
+### ZW-065: Volume control for the open world
+
+- **Asked:** 28 Nov 2026, by the owner: "i need volume control for open world."
+- **Before:** the world's sound was on or off, at a fixed loudness (80%), or set once in the address with `vol=`.
+- **Built:** a Volume slider beside the Sound button. It sets the sound on this page and, through the remote or the control room, in OBS. It is remembered, in the browser and in OBS. Pressing "Show … in OBS" sends the present volume and whether sound is on.
+- **Checked:** that the slider's value reaches the sound's master level here and in a stand-in for OBS. **Not checked:** how it sounds; sound cannot be heard on the build machine.
+
+### ZW-066: Zeya's lines for the journey
+
+- **Asked:** 29 Nov 2026. The owner asked "did we add narration script for the open world?" (answer: no; only the hero films have narration), then "yes, draft the lines for zeya".
+- **Written:** `docs/NARRATION-DRAFT.md`: two sets of twelve short lines over the nine places of the journey, with a proposal for how often she speaks. Her manner is taken from the review of the existing Zeya and the world bible's storytelling guide, both on the branch `claude/keen-hawking-sq39kt` (ZW-057 there, not merged when this was written).
+- **Kept out on purpose:** any origin myth, any named inhabitant, any history stated as fact. Those are not decided.
+- **Not done:** recording (paid; needs his approval with the cost stated), and the code that plays the lines.
+- **Note:** this is the "first step" that was set aside on 27 Nov in favour of writing the world's identity first. He asked for it again on 29 Nov.
+- **Owner, 29 Nov 2026, to draft 1:** "it has to have a very engaging narration so people know what it is. you are merely giving something for the sake of it". Draft 1 (24 separate one-line remarks) is thrown out.
+- **Draft 2, same day:** one piece told across the whole journey, built like the hero films: a hook (the traveller on the road), a question (who built this?), the reveal at First Sight Hill, what Zeus World is and what you do in it, and an ending that pays off the hook ("that traveller is you") and asks for one thing. About 215 words. Three of its lines promise things the stream does not yet do by itself; each has a version that promises nothing. Proposed to play on a "Tell the story" button and every twenty minutes or so, not every lap.
+- **Owner, 29 Nov 2026, to draft 2:** "go ahead and record it, tell me the cost". Taken as approval of the words as written (with the three promises) and of the spend.
+- **Recorded 29 Nov 2026.** Nine clips, one a place, in `assets/review/public/zeya/journey/` (`01-riverbend.mp3` to `09-sanctuary.mp3`). Voice "Zeya - option a" (ElevenLabs, model `eleven_v3`, stability 0.5), one take each. **Cost: 612 ElevenLabs credits** for 1,260 characters (the service's own figure, returned with each clip). The price of a credit in money depends on his plan, which cannot be read from here.
+- **Lengths:** 10.6, 9.4, 14.4, 3.2, 12.9, 7.6, 15.8, 7.3 and 6.0 seconds. Each fits its place's time on screen (23, 17, 30, 9, 27, 9, 28, 10, 11 seconds).
+- **Not checked:** how it sounds. Sound cannot be heard on the build machine; the held silences written as "…" came out short. Waiting for his ear.
+- **Not built:** playing the clips in the world (the "Tell the story" button, the timing to the shots, the world's sound dipping under her).
+- **Owner, 29 Nov 2026:** "build it into the world and lemme check". **Built:** a **Tell the story** button on the world's controls (beside Sound and Volume). The journey goes back to the start of the road and Zeya's nine lines fall at their places over one lap; the world's sound drops under her and comes back. Press again ("Stop Zeya") to stop her. "by herself" sets her to tell it every 10, 20 or 30 minutes; it starts at "only when asked". From the control room she is heard in OBS and the control room's copy runs along in silence. The Volume slider sets her too.
+- **Checked:** the button reaches a stand-in for OBS; her first line starts as the story reaches Riverbend; all nine fire in one lap and the telling ends when the lap does; Stop stops her. **Not checked:** how she sounds, and whether each line meets its picture: the start of each line within its place was set by arithmetic from the clips' lengths (the Falls line and "Olympus" are meant to land on their cuts). Waiting for his eye and ear.
+
+### ZW-067: The open world is black
+
+- **Reported:** 29 Nov 2026, by the owner, with a picture of the control room minutes after ZW-066 was published: the Open world tab all black, the controls still there, the button reading "Stop Zeya".
+- **Cause (mine, from ZW-066):** the line that runs Zeya's narration was put between the "story" case and the "place" case of the camera's three-way choice in `step()` in `world.js`. That detached the other two cases from the first and attached them to the new line. In story mode the camera then also ran the "flight" case with no flight set, which threw an error on every frame. Nothing was drawn and the dark curtain stayed down. It was black from the moment the page loaded, not only after pressing the button, on the page with controls and in OBS alike.
+- **Why the tests passed:** they checked that her lines fired and that orders arrived, not that the picture was still being drawn or that the page was free of errors.
+- **Fixed:** the line is after the three-way choice, with a note saying it must stay there.
+- **Checked:** reproduced here (711 errors in twelve seconds, curtain stuck), then after the fix no errors, the curtain opening, the story's clock running, from the story and from a place. `livetest.mjs` now fails if any page throws an error at any time, and checks that the curtain opens during a telling.
+
+### ZW-068: No voice when the story is told
+
+- **Reported:** 29 Nov 2026, by the owner, with a picture of the control room (connected to OBS, Sound on, the button reading "Stop Zeya", the world drawing again): "no voice yet. i can hear music".
+- **Cause, as far as the picture shows:** by design. A control room linked to OBS ran the telling in silence, so that she would be heard once, in OBS. But the world's own sound plays in the control room and in OBS alike, so sound without her voice reads as broken.
+- **Changed:** linked to OBS, she is also heard in the control room whenever its Sound is on. With Sound off there, it stays silent and she is heard in OBS only.
+- **Not known:** whether she was heard in OBS itself during his test. That needs "Control audio via OBS" ticked on the source, or OBS playing the source to the speakers. Asked him.
+- **If both are heard at once and it echoes:** mute the Zeus Live tab in Chrome (right-click the tab, Mute site); OBS is unaffected.
+- **Owner, same day, with a second picture:** "i see speaker in browser", and "its wroks when i change it to 10 mins". So he listens to the browser, and heard her there once "by herself" was set: a telling started by the timer was never silenced, while one started by the button was. That confirms the cause above.
+- **Also changed:** when "by herself" fires on a page with controls, that page now starts the telling in OBS at the same moment, so the two do not drift apart; the picture in OBS waits twenty seconds longer than the page, so it only starts by itself when no control room is open.
+
+### ZW-069: The narration should keep talking and match the places
+
+- **Reported:** 29 Nov 2026, by the owner, after hearing draft 2 in the world: "the voice and places are not matching and she should be keep talking. explain what it is and how people can become part of the zeus world. repeated after explaining a place. focus on homes, and individual items, talk thru it and explain. make it more interesting. pause inbetween but silence will bore people".
+- **Why the words missed the pictures:** nine long clips, one a place, each started at a second worked out by arithmetic. Never heard against the picture before he did.
+- **Draft 3** (`NARRATION-DRAFT.md`): nineteen lines, one for every shot, each written to fit its shot's seconds and started with the shot, so words and picture cannot drift. She speaks for about three quarters of the lap. Each line names what is on screen, and how to join comes back after each place.
+- **Not recorded.** Paid: about 800 ElevenLabs credits. Waiting for his word.
+
+### ZW-070: Echo between the control room and OBS
+
+- **Reported:** 29 Nov 2026, by the owner, minutes after ZW-068 was published: "echoing now".
+- **Cause (mine, ZW-068):** to answer "no voice" the control room was made to speak whenever its Sound was on. He hears OBS as well, so she was heard twice, a moment apart. The world's own sound has always played in both places; a voice makes the doubling obvious.
+- **Changed:** one rule for all of the world's sound, Zeya included. A page with controls that is linked to OBS is silent; OBS is the one heard. A tick box, **Hear it here too**, brings the page's sound back, and a note beside it says which it is ("heard in OBS only" / "heard here and in OBS"). A page not linked to OBS is always heard. The choice is remembered.
+- **Checked:** against a stand-in for OBS, that the linked page's sound is muted and the tick box brings it back. **Not checked:** by ear.
+
+### ZW-071: How viewers take part
+
+- **Raised:** 29 Nov 2026, by the owner, about the narration: "the explaining places are fine. but people need to know , what they have to do to participate. lets discuss".
+- **First proposal (session's):** type your name in the chat and a named traveller appears on the road. He said "lets do it", then, before anything was built, corrected it.
+- **The owner's rule, 29 Nov 2026 (his words):** "typing a name doesn't get anything. they need to earn it. top 5 commentors and top 5 tappers. big support gets them a plot and they can start building. we need to say it in a subtle way and not mention gift".
+- **So:** nothing is given for arriving. Three earned ways in: the five who comment most, the five who tap most, and a plot to build on for big support. Zeya says it without the word "gift", without amounts and without ranking anyone by spend (the constitution's rules too).
+- **Not decided:** what the two top fives receive; whether the fives are live or awarded at set moments; what counts as big support and where plots are; whether anything is remembered between streams; how the stream's events reach the page (TikFinity, EulerStream, the Zeya app) and a by-hand version first.
+- **Nothing built.** Narration draft 3 (ZW-069) is on hold: its "comment, tap, share, and you're a citizen" lines are wrong under this rule.
+
+### ZW-072: A continuous, thirty-minute narration
+
+- **Asked:** 29 Nov 2026, by the owner: "the tell story switches off. it has to be continous and cycling every place in a loop. the talking length is too short. it should be 30 mins or so. every bit explained in story mode. and in repetiton between then how people can be part of this world. like you can get a plot, build the house, upgrade and so on."
+- **Done at once:** a telling no longer ends after one lap. Once started she tells it lap after lap until "Stop Zeya". (Still the nine short lines of draft 2, so it repeats every three minutes.)
+- **Planned, not built:** a tour of every place (fifteen, where the story today passes nine), the camera staying at each for as long as she talks about it, and a short passage on how to take part during each flight between places. About thirty minutes before anything repeats.
+- **Size and cost:** about 4,300 words, some 25,000 characters. At the rate measured on the first recording (0.49 credits a character), **about 12,000 ElevenLabs credits**. Proposed first: a pilot of three places and three joining passages, about 2,400 credits, to settle her manner before the rest is recorded.
+- **Depends on ZW-071:** the joining passages say what the rules are, which are still being settled.
+- **Owner, 29 Nov 2026:** "eevrything works. no test is needed. stop the test. lets build for 30 mins. get the best engaging interesting script and make in funny, engaging, interesting, how people can grow and influence the zeus world and so on." Taken as approval of the whole narration and its spend (about 12,000 credits had been quoted), without a pilot.
+- **Built: Zeya's tour.** "Tell the story" now takes the picture to fourteen places in turn: Riverbend, the mill, the ford, the Shepherds' Hill, a farm, the olive grove, the Old Stones, First Sight Hill, Olympus, the coast, Thalassa, the Falls of Zeus, the High Sanctuary, the High Country; then round again until "Stop Zeya". At each place she says five to ten lines about what stands there (homes, stalls, the well, the wheel, the boats), the camera working through that place's shots for as long as she talks. On the flight to the next place she says how people take part: the five who speak most and the five who tap most are known, those who stand behind the world earn a plot, build a home and grow it, and what is earned is never taken away. Never the word "gift", no amounts.
+- **Why words and picture now match:** the picture waits for her. The camera does not leave a place until she has finished it, and she does not start a place until the camera has arrived.
+- **The script** is `assets/review/zeyatour.js` (102 lines, about 3,200 words). Recorded by `assets/zeyarecord.mjs`.
+- **Not checked:** by eye or ear. The owner said no tests; this went out built and loaded, not run against the stand-in.
+- **Recorded 29 Nov 2026:** 102 lines, 16,949 characters, **8,222 ElevenLabs credits** (quoted: about 12,000). 18.4 minutes of speech; with the breaths between lines a round of the tour is about twenty minutes, short of the thirty asked for. More places or more lines a place would lengthen it, at about 450 credits a minute.
+- **Checked here:** the tour starts, heads for Riverbend, shows where she is beside the button, throws no errors, and stops. Not seen here: a whole place played through, because the camera's flight takes minutes at this machine's frame rate.
+
+### ZW-073: Close shots in Zeya's tour
+
+- **Reported:** 29 Nov 2026, by the owner, after hearing the tour: "The talking is fine. Now the focus of those individual items needs a close up when said. For now it's not happening. Tour up close with cinemas movement".
+- **Before:** at a place the camera went round the place's two or three general shots while she spoke, so a line about the well could play over a view of the whole village.
+- **Built:** every line can have its own camera move on the thing it is about (`looks` in `assets/review/zeyatour.js`): 72 of the 102 lines have one; the coast, the falls and the High Country, which have no single things to show, keep their own shots. A close shot is an arc round the thing, a push in or a rise. The picture cuts to it as the line begins and holds it for the length of the line.
+
+### ZW-074: Show a plot being built and growing, and the inside of a home
+
+- **Asked:** 29 Nov 2026, by the owner: "Also I guess we need to show how a plot is build and grows, getting upgraded with luxury items and furniture and inside home tour".
+- **What exists to do it with:** the homes are already made of parts in four grades (stone, ochre and gold-marble walls; plaster and marble upper floors; terracotta, slate, azure, garden and gold roofs; Doric and Ionic porches), there is a building kit (scaffolding, crane, stone blocks, timber, crates), and about twenty garden pieces (wall, gate, planters, pots, bench, lantern, pergola, dining set, bust, sundial, statue, lion head, plaque). The city page already has a way of raising a building from the ground behind scaffolding (`life.js`).
+- **What does not exist:** anything inside a home. The project has been exteriors only by a standing decision (`ROADMAP.md`, open question 3; `ASSET-BIBLE.md`, part 3). A tour inside needs a room and furniture to be modelled.
+- **Proposed in two steps (not started):** (1) a show plot by the road outside the city, which goes from bare ground to a grand villa in stages as Zeya talks it through, the garden pieces arriving one at a time, each with its close shot; all from existing models. (2) the inside: one furnished room for each grade of home, built by Blender script, with the camera going in through the door.
+- **Waiting for:** his word on step 1; for step 2, how the inside is shown (through the door, or the roof lifting off) and how many rooms.
+
+### ZW-075: The game loop
+
+- **Asked:** 29 Nov 2026, by the owner, in one long message ending "Let's expand on it". His words are kept whole in `GAME-LOOP.md`, part 1.
+- **Written:** `docs/GAME-LOOP.md`: the loop in one table, each piece worked out, eight further ideas, how his gifting details could reach the world (his app as the ledger, the world as the display, through OBS's remote control, with a by-hand panel first), seven decisions for him, a starting table for Bolts, and an order of building.
+- **Flagged to him:** statues for top supporters and a royal quarter rank people by support, which the constitution forbids (principles 1 and 5). His to overrule; if so, change it in writing.
+- **Nothing built.**
+- **The owner's seven answers, 29 Nov 2026:** statues at 10k for everyone who passes it that day; the Top 20 over seven days; TikTok's Super Fan; Kings and Queens at one item of 30k or more, or 50k in a day; his app is the ledger; Bolts are spent; and on the constitution, "support is what makes the stream successful and business runs on making money but also provide value". Recorded in `DECISIONS.md`, `GAME-LOOP.md` and as a dated note at the head of `CONSTITUTION.md`.
+
+### ZW-076: The water and the waterfall do not look real
+
+- **Reported:** 29 Nov 2026, by the owner: "Water doesn't look real and flowing. I have seen great water that looks real. Same with waterfall."
+- **Seen in stills before changing anything:** the river was a dark navy sheet with rings and cells on it, like jelly; the sea had regular stripes; the waterfall was a thin, even, pale blue strip like a ribbon of paper.
+- **Causes found:**
+  1. The ripple picture was six plain cosine waves. Six waves interfere into rings and cells; real water is hundreds of waves.
+  2. The river's three layers of ripples moved three different ways, so nothing went downstream.
+  3. The water was shaded half as a metal, which tints what it mirrors with its own colour: a sky seen in it came out navy.
+  4. The fall was one even field of streaks at one speed.
+- **Changed:**
+  1. The ripple picture is built from fifty-two waves of many lengths and directions, with sharpened crests.
+  2. All of the river's layers travel downstream, at three speeds, drawn out along the current; thin lines of foam ride the middle of the stream.
+  3. Water is no longer shaded as a metal: it has its own deep colour looking down and mirrors the sky towards the horizon. Looking straight down into the river it is clear; across it, a mirror.
+  4. The fall comes down in thick white strands with thinner blue-grey water between, in pulses, with spray on it and ragged edges; it is nearly twice as wide where it goes over; there is more mist and a quick white boil at the foot.
+- **Checked:** stills of the falls, the ford, the mill and the coast, before and after.
+- **Not checked:** the movement, which is half of what was asked for. Stills cannot show whether it flows. The owner's eye on the preview.
+- **Known to remain:** the river runs in a steep-sided trench that reads as a canal; that is the ground's shape, not the water.
+- **Owner, 29 Nov 2026:** "People supporting battle gets extra bolts. Think about the approach". Proposal written as section 6a of `GAME-LOOP.md`: Bolts doubled for everything during a battle, tripled in the last minute, a flat victory share for everyone who took part, nothing lost in defeat, the three greatest supporters named Defenders (with the existing hero film), all worked out in his app and only shown by the world. Waiting for his word on the numbers.
+- **Tuning after the first stills, 29 Nov 2026:** the river was calmed (ripple strength 0.55 to 0.3) and lightened; the sea's first version showed its repeat as a grid of lines, and was turned down (0.42 to 0.17); the fall was widened. Seen in stills: the river and the sea as tuned. **Not seen:** the fall as widened (the stills of it timed out on this machine).
+- **A fault caught before publishing:** a note added at the end of a long line commented out the code that made the river; the world would not load. It was on the branch for an hour and never on the preview.
