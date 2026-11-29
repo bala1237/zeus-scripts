@@ -256,6 +256,36 @@ The owner called the river "frozen" twice after changes that did move it. What w
 - **Rocks** (`worldlife.js`): boulders made in code every forty metres or so, kept clear of the ford, mill, jetty, harbour and boats, each with a wake (a sliding foam picture shown through a V-shaped mask) and a collar.
 - **The fall** is three sheets in one mesh (the attribute `lay`), each further out, with its own pattern and pace; a slow cloud of twenty-six large puffs; and a pool of four flat foam discs, one turning and three opening as rings.
 
+## What Blossom Falls does that ours does not (ZW-084)
+
+The owner's own scene (`assets/review/blossom/`, see `live.md`) looks more real than our falls, river, fish and birds. Its code was read to find out why. In short: **it draws each thing with a shader written for that thing, and it works motion out; we patch a general material and slide a picture.**
+
+**Still water (`scene/water.js`).**
+- The surface's height is worked out at every dot of the screen from moving noise, and the normal is taken from three such heights side by side. So the ripples really travel and change shape. Ours slides one fixed ripple picture three ways.
+- The second layer of noise is pushed about by the first (the usual name is domain warping). That is what stops it looking like a pattern.
+- Rings spread from each place a veil lands and from round the boulder: a sine of the distance, less a clock, fading with distance. The fall's positions are handed to the water for this. Ours has none.
+- Colour: shallow to deep by distance from the falls, plus a shimmer of light on the bed in the shallows.
+- The sky's reflection is mixed in by hand by the angle of view (more towards the horizon), and there are two sun glints: a broad soft one and a very sharp one that sparkles.
+- Foam: a solid white core where each veil lands, and round it a wider ring broken up by drifting noise; a collar round the boulder.
+- The sheet itself heaves a little (the points are moved up and down).
+
+**Falling water (`scene/waterfalls.js`).**
+- Each veil is a finely divided ribbon (22 by 34), not a strip: it rolls back over the lip, arcs outward, flares a quarter wider by the bottom, and bulges in the middle across its width like a pillow. Ours is a two-point-wide strip.
+- The ribbon's points surge in and out as it falls, most in the middle of the drop.
+- The streaks speed up downward (the downward number is raised to a power below 1), in three layers at three speeds, the second pushed about by the first.
+- The edges are feathered by noise, so no veil has a straight side.
+- Thick in the middle of its width, thin at the sides; thin water is see-through blue-green, thick water white. White at the lip and whiter still at the foot.
+- A second, faster, fainter ribbon a little further out on the big veils.
+- 92 mist puffs weighted to the big veils, and spray as points.
+
+**Fish (`scene/fish.js`).** A modelled body with back fin, side fins and a forked tail that wags, coloured point by point as koi and trout. A jumper spends a third of its cycle in the air on an arc, tail going fast, then swims back under water to where it started. A ring spreads where it leaves and where it lands, and droplets fly in arcs. Others only swim, under the surface. Ours are plain shapes.
+
+**Birds (`scene/birds.js`).** A flock on a path; each beats its wings for a while, then glides.
+
+**The river (`scene/river.js`).** Faster in the middle than at the banks, turquoise in the middle to emerald at the banks, foam streaks along the current, white wakes behind boulders. Close to what ZW-080 does, but again in its own shader.
+
+**What to take, in order:** the veils (ribbon shape, speeding up, feathered edges, thin-to-thick colour); the pool (worked-out waves, rings from the veils, the two sun glints, foam cores); the fish and the birds; then the river and the sea. Our water must keep three things his does not need: the log depth buffer, the fog, and the flattening of ripples with distance (ZW-077), because our camera goes from 2 m to 2 km.
+
 ## The Falls of Zeus, rebuilt (ZW-081)
 
 A wide fall of 36 m in seven veils into a calm turquoise pool, after the owner's picture. Stills: `?shot&place=falls&at=3`.

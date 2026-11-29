@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-084.**
+- **Next number: ZW-085.**
 
 ## Open
 
@@ -93,7 +93,8 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-080 | Enhancement | River as heavy, fast water; the waterfall after the owner's picture | High | Shipped 30 Nov 2026, judged on stills; movement waits for the owner | 30 Nov 2026, owner |
 | ZW-081 | Enhancement | The waterfall redone completely, after the owner's picture of a wide fall into a turquoise pool | High | Built 30 Nov 2026; on the preview, waiting for the owner's check | 30 Nov 2026, owner |
 | ZW-082 | Enhancement | Bring the falls up to the owner's own "Blossom Falls" scene (blossom branch, lotus, leafy canopy on the wall, soft veils, drifting petals) | High | Part 1 built 30 Nov 2026 (his scene is a tab in the control room), waiting for his check; part 2 (the open world's falls in this look) not started | 30 Nov 2026, owner |
-| ZW-083 | Bug | Blossom Falls has no sound in the control room | High | Fixed 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
+| ZW-083 | Bug | Blossom Falls has no sound in the control room | High | Fixed 30 Nov 2026; confirmed by the owner ("sound works") | 30 Nov 2026, owner |
+| ZW-084 | Enhancement | Take the learning from Blossom Falls (water, fish, birds), and a prompt for building Zeus World in the same tool | High | Learning written down and prompt written 30 Nov 2026; applying it to the open world not started | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -970,4 +971,12 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Reported:** 30 Nov 2026, by the owner: "sound is missing. the sound was not there in the attached file?"
 - **Cause:** the sound is in his file (it is made in code, in `blossom/scene/audio.js`: there is no sound file). When the scene was set into the control room (ZW-082), its sound button was made to switch the sound on in OBS only, so as not to be heard twice. But it did that whether OBS was connected or not, so with no OBS it was silent everywhere.
 - **Fix:** the button plays the sound on the page unless the control room is connected to OBS; connected, it plays in OBS only.
-- **Checked:** not by ear (no sound on this machine). Waiting for the owner.
+- **Checked:** not by ear here. **Confirmed by the owner 30 Nov 2026:** "sound works".
+
+### ZW-084: Take the learning from Blossom Falls; a prompt for building Zeus World in the same tool
+
+- **Asked:** 30 Nov 2026, by the owner: "i want you to may attention to the details of this. the birds, fish and the water flowing looks so real. we defenitely need to take this learning. also provide a prompt, which i will share it to gemini and see how its builds the Zeus world".
+- **Done 30 Nov 2026:**
+  - His scene's water, falls, fish, birds and river code read through; what it does that ours does not is written in `knowledge/world.md` ("What Blossom Falls does that ours does not").
+  - The prompt is `docs/GEMINI-PROMPT.md`.
+- **Not started:** applying the learning to the open world (with ZW-082 part 2). Order proposed: the falls' veils and pool, then fish and birds, then the river.

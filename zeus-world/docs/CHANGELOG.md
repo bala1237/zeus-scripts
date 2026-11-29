@@ -4,6 +4,7 @@ What changed, when and why. Newest first. One entry per piece of work, in plain 
 
 ## 30 Nov 2026
 
+- **What Blossom Falls teaches, written down; and a prompt for building Zeus World in the same tool (ZW-084).** Why the owner's scene looks more real than ours (water, falls, fish, birds) is in `knowledge/world.md`. The prompt is `GEMINI-PROMPT.md`. Nothing in the picture changed.
 - **Blossom Falls: sound in the control room (ZW-083).** Its sound button was silent in the control room when OBS was not connected. It now plays on the page unless OBS is connected, when it plays in OBS.
 - **Blossom Falls, the owner's own scene, in the control room (ZW-082, part 1).** The waterfall scene he built himself is a new tab, shown as he made it. In OBS it shows only the picture; his views, lighting moods, sliders, sound and pause steer it from the browser. Checked by loading it and looking at a still; motion, sound and OBS wait for him.
 - **The Falls of Zeus rebuilt (ZW-081).** After the owner's picture: a wide green wall with seven white veils falling 36 m into a broad, calm, turquoise pool, with grey boulders, bushes on the wall and trees along the top. The pool lies on a shelf at the top of the great cliff; the river leaves it and goes on down the cliff as white water, so the falls are now in two leaps. New camera shots low across the pool. Also put right: the white water on the cliff and the rapids had been drawn running uphill. Checked in stills; motion waits for the owner.

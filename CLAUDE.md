@@ -30,6 +30,7 @@ Then read whatever the task touches:
 | The one page OBS shows, and the control room | `zeus-world/docs/knowledge/live.md` |
 | The music stage: the owner's brief, audit and phased plan | `zeus-world/docs/STAGE-PLAN.md` |
 | Hero films: story films that celebrate a battle's top givers; the rules and the scripts | `zeus-world/docs/hero-films/` |
+| A prompt for building Zeus World from nothing in another tool (the owner's experiment) | `zeus-world/docs/GEMINI-PROMPT.md` |
 | Art style and model catalogue | `zeus-world/docs/ASSET-BIBLE.md` |
 | Asset pipeline commands | `zeus-world/assets/README.md` |
 
