@@ -85,7 +85,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-072 | Enhancement | Zeya's narration: continuous, every place, about thirty minutes before it repeats | High | Shipped 29 Nov 2026 as Zeya's tour: 14 places, 102 lines, about 20 minutes a round (8,222 ElevenLabs credits); waiting for the owner's eye and ear | 29 Nov 2026, owner |
 | ZW-073 | Enhancement | Zeya's tour: a close shot on each thing as she speaks of it, with camera movement | High | In progress 29 Nov 2026 | 29 Nov 2026, owner |
 | ZW-074 | Enhancement | Show how a plot is built and grows: stages, luxury items, furniture, a tour inside the home | High | Planned, waiting for the owner's choices; nothing built | 29 Nov 2026, owner |
-| ZW-075 | Brainstorm | The game loop: Bolts, community buildings and the Top 20, statues, the catalogue, Super Fans and passports, Kings and Queens, and how the stream's details reach the world | High | Draft written 29 Nov 2026 (`GAME-LOOP.md`); waiting for the owner's seven decisions. Nothing built | 29 Nov 2026, owner |
+| ZW-075 | Brainstorm | The game loop: Bolts, community buildings and the Top 20, statues, the catalogue, Super Fans and passports, Kings and Queens, and how the stream's details reach the world | High | Decided by the owner 29 Nov 2026 (`GAME-LOOP.md`, section 6). Building to follow in the order of section 8; nothing built yet | 29 Nov 2026, owner |
 
 ## Closed
 
@@ -855,3 +855,4 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Written:** `docs/GAME-LOOP.md`: the loop in one table, each piece worked out, eight further ideas, how his gifting details could reach the world (his app as the ledger, the world as the display, through OBS's remote control, with a by-hand panel first), seven decisions for him, a starting table for Bolts, and an order of building.
 - **Flagged to him:** statues for top supporters and a royal quarter rank people by support, which the constitution forbids (principles 1 and 5). His to overrule; if so, change it in writing.
 - **Nothing built.**
+- **The owner's seven answers, 29 Nov 2026:** statues at 10k for everyone who passes it that day; the Top 20 over seven days; TikTok's Super Fan; Kings and Queens at one item of 30k or more, or 50k in a day; his app is the ledger; Bolts are spent; and on the constitution, "support is what makes the stream successful and business runs on making money but also provide value". Recorded in `DECISIONS.md`, `GAME-LOOP.md` and as a dated note at the head of `CONSTITUTION.md`.

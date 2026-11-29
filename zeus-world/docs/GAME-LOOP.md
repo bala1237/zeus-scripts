@@ -1,6 +1,6 @@
 # Zeus World: how people take part (the game loop)
 
-**Draft 1, 29 Nov 2026. For the owner to react to. Nothing here is built.** Backlog: ZW-075 (and ZW-071, ZW-074). Part 1 is his brief in his words. The rest is the session's proposal and is not decided until he says so.
+**Draft 1, 29 Nov 2026, with the owner's decisions of the same day (section 6). Nothing here is built yet.** Backlog: ZW-075 (and ZW-071, ZW-074). Part 1 is his brief in his words. The rest is the session's proposal and is not decided until he says so.
 
 ## 1. The owner's brief, 29 Nov 2026
 
@@ -105,15 +105,19 @@ The owner is building the part that reads who gave what and has Zeya thank them.
 
 If his app cannot reach OBS, the fallback is a small page-to-page link on the same computer; the messages stay the same.
 
-## 6. What the owner needs to decide
+## 6. Decided by the owner, 29 Nov 2026
 
-1. **Statues:** the top three of the day (replaced when overtaken), or everyone who passes the mark that day?
-2. **The board's window:** seven days rolling, or per stream, or all time?
-3. **Super Fan:** TikTok's own Super Fan subscription, or his own definition?
-4. **Kings and Queens:** what makes one?
-5. **The ledger:** is it right that his app holds the truth and the world only displays?
-6. **Rates for Bolts** (section 7), and whether Bolts are spent on homes or only counted.
-7. **The constitution.** It says no ranking by support and nothing shown that points at amounts (principles 1 and 5). Statues for the top supporters and a royal quarter are ranking by support. He can overrule it (principle 10); if so it should be changed in writing, with the line kept that amounts are never shown or said.
+| Question | His answer | So |
+| --- | --- | --- |
+| Statues: the top three, or everyone past the mark? | "We ca make it 10k" | Everyone whose support passes 10k in a day gets a statue for that day. The number is never shown or said |
+| The board's window | "ok" (to seven days) | The Top 20 counts the last seven days |
+| Super Fan | "Tiktok superfan" | TikTok's own Super Fan: citizen for good, with a passport |
+| Kings and Queens | "Anyone who send 30k or more like the bigger gifts and if they sent 50k or more in a day" | One item of 30k or more, or 50k in a day |
+| His app as the ledger | "Yes" | The world displays; it never works out standings itself |
+| Bolts | "bolts needs to be spent." | Bolts are a balance: earned by taking part, spent on building and upgrading |
+| The constitution | "support is what makes the stream successful and business runs on making money but also provide value." | Overruled where it forbids ranking by support; recorded in `CONSTITUTION.md` and `DECISIONS.md`. Amounts still never shown or said |
+
+**Still open:** the rates for Bolts (section 7 is only a start); what things cost in Bolts; whether a statue lasts only the day or stays until the next stream; whether a King or Queen keeps the title for good.
 
 ## 7. A starting table for Bolts (to be changed)
 
