@@ -4,6 +4,7 @@ What changed, when and why. Newest first. One entry per piece of work, in plain 
 
 ## 30 Nov 2026
 
+- **The bus names itself in every message (ZW-088).** Each message to the co-host app now carries the id of the connection it belongs to, so the app can match them up.
 - **One sound desk (ZW-087; replaces ZW-086).** The co-host app now plays every voice, Zeya's tour recordings included; the world plays none while the app's address is set, and waits for the app's reports. One channel between the two, with a debug panel (`?debug=1`). With the app closed the tour is now silent and the picture holds; `?studio=off` makes the tour speak by itself as before. Tested without the app; the test with it waits for the owner.
 - **One voice at a time (ZW-086).** Zeya's tour now asks the co-host app before every line and waits for its turn; the app can cut a line (it is said again afterwards) or stop the tour. With the app closed the tour runs as before. Tested without the app; the test with it waits for the owner.
 - **Fish no longer hang in the air at the falls (ZW-085).** They are in the pool below, and never on a drop.

@@ -378,6 +378,7 @@ ZW-086 had the tour ask the co-host app for leave before each line and then play
 - **The snapshot is the truth.** The driver compares it with the line in hand: the same line, take its state; the line gone and the request known to have arrived (`sent`, set when the POST succeeded), it ended while the bus was away, move on; the line gone and the host has pressed Stop, end the telling. A copy just made the driver takes over the line the other copy asked for and does not ask again.
 - **A copy that follows sends nothing.** It runs the same tour and takes each new line's number from the report that mentions it. If a report names the recording (`clip`) and it is not the one this copy is at, the copy goes to it. Opened in mid telling, it joins at the place the snapshot names.
 - **No time limits anywhere on the bus side.** The only timers are the breath between lines and the bus's own retries.
+- **Every message sent carries `client`**, the id the stream was opened with (ZW-088); `send()` adds it, so no message can lack it. The app's own reference client is its test page `http://127.0.0.1:4311/output/world.html` (`WORLD_TEMPLATE` in `packages/host/src/page.ts` of the creator-studio repository): the app's stand-in, not our `world.html`.
 - **`seq` drops repeats and anything older than the snapshot**; the same event may arrive twice (the stream's plain messages and its named events are both listened to).
 - **The tests clean up after themselves** (`afterEach` closes every bus): a bus retries for ever, so one left open keeps the run from ending.
 

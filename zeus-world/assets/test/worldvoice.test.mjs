@@ -25,7 +25,7 @@ function rig({ studio = true, app = 'open', role = 'stream' } = {}) { const post
 const live = async (o) => { const r = rig(o); r.open(); r.snapshot(); r.voice.begin(0); await tick(); return r; };
 
 test('the bus: hello after opening, the address carries client and role, a ping carries the last seq', async () => { const r = rig({ role: 'control' }); assert.match(r.streams[0].url, /^http:\/\/127\.0\.0\.1:4311\/output\/bus\?client=zw-[a-z0-9-]+&role=control$/); r.open(); await tick();
-  const h = r.of('hello')[0]; assert.deepEqual({ v: h.v, role: h.role, build: h.build, type0: h.type0 }, { v: 1, role: 'control', build: 'test123', type0: 'text/plain' }); assert.ok(h.cmd); assert.ok(h.url.endsWith('/output/bus'));
+  const h = r.of('hello')[0]; assert.deepEqual({ v: h.v, role: h.role, build: h.build, type0: h.type0 }, { v: 1, role: 'control', build: 'test123', type0: 'text/plain' }); assert.ok(h.cmd); assert.ok(h.url.endsWith('/output/bus')); const cid = decodeURIComponent(r.streams[0].url.match(/client=([^&]+)/)[1]); assert.equal(h.client, cid, 'hello carries the id the stream was opened with'); assert.equal(r.bus.client, cid);
   r.snapshot(); const before = r.bus.seq; r.app({ type: 'voice', speaker: 'persona', seq: 3 }); assert.equal(r.bus.seq, before, 'anything older than the snapshot is dropped'); r.app({ type: 'something.new', x: 1 }); assert.ok(r.bus.text().includes('something.new'), 'a type it does not know is logged, and nothing breaks'); r.bus.close(); });
 
 test('1. with a studio address set, no audio element ever plays a tour recording, the app open or closed', async () => { const r = await live(); r.app({ type: 'story.line.started', line: r.lines()[0].line, play: 1 }); await tick(30); assert.equal(r.audios.length, 0, 'not even an audio element is made');
@@ -33,7 +33,7 @@ test('1. with a studio address set, no audio element ever plays a tour recording
   c.open(); c.drop(); await tick(60); assert.equal(c.audios.length, 0, 'nor after the stream is lost'); r.bus.close(); c.bus.close(); });
 
 test('the line that is asked for: an absolute address with a version, the epoch, the telling, the place', async () => { const r = await live(); const q = r.lines()[0];
-  assert.deepEqual({ v: q.v, epoch: q.epoch, clip: q.clip, url: q.url, seconds: q.seconds, place: q.place, last: q.last }, { v: 1, epoch: 7, clip: 'village-01', url: 'https://world.example/zeya/tour/village-01.mp3?v=115', seconds: 11.5, place: 'Riverbend', last: false }); assert.ok(q.telling && q.line && q.cmd); assert.equal(r.of('story.preload')[0].urls.length, 3);
+  assert.deepEqual({ v: q.v, epoch: q.epoch, clip: q.clip, url: q.url, seconds: q.seconds, place: q.place, last: q.last }, { v: 1, epoch: 7, clip: 'village-01', url: 'https://world.example/zeya/tour/village-01.mp3?v=115', seconds: 11.5, place: 'Riverbend', last: false }); assert.ok(q.telling && q.line && q.cmd); assert.equal(r.of('story.preload')[0].urls.length, 3); assert.ok(r.posts.length >= 3 && r.posts.every((m) => m.client === r.bus.client), 'every message sent carries the same client id (ZW-088)');
   r.app({ type: 'story.line.accepted', line: q.line, waiting: 'co-host' }); assert.equal(r.voice.why, 'waiting for the co-host'); r.bus.close(); });
 
 test('2. it advances only on an ended that is finished or failed and whose line and play match; a stale or repeated one does nothing', async () => { const r = await live(); const L = r.lines()[0].line;
