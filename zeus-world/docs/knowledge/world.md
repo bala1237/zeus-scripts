@@ -361,3 +361,19 @@ A story line whose anchor is not on the road uses `at(x, z)` in `cinecam.js` (a 
 - **`?tell=1`** in the address starts her by herself after that many minutes, for a source nobody is steering.
 - **What it promises** viewers is in the `join` passages: the five who speak most and the five who tap most are known; those who stand behind the world earn a plot, build and grow; what is earned stays. The world does not do these by itself yet (ZW-071).
 - **History.** ZW-066: nine lines over the 19-shot journey, started by the story's clock; the owner found words and pictures apart and too much silence. A statement put inside `step()`'s three-way choice blacked the world out (ZW-067): never add anything between the arms of that `if / else if / else`.
+
+### One voice at a time: the tour asks the co-host app (ZW-086)
+
+The co-host app (Creator Studio, another repository) decides who speaks. The whole of it is in `worldvoice.js`, described at the top of that file; the brief it was built to is in `BACKLOG.md` under ZW-086.
+
+- **A line in hand has three states:** asking, playing, breath. `cut` acts only on a playing line; a line that is being asked for is already waiting, and one in its breath has already ended and been reported.
+- **Every answer is checked against the question it belongs to** (a count kept with the line), and against the telling (`run`). An old answer that arrives after a stop, a cut or a move to another place does nothing. Without that, a late "go" would start a second voice.
+- **Any failure is a yes.** A network error, a refusal, an answer that is not JSON: the line is said. The app being closed must never silence the tour.
+- **No time limit on the question.** The fallback timers (for a recording that will not play, or never reports its end) start when the line starts playing, not when it is asked for.
+- **The event stream is opened when the tour begins and closed when it stops**, so a page that is not telling makes no requests to the app and prints no errors while it is closed.
+- **OBS gives `zeusEvent` to `live.html` only**; `live.js` hands it to the scene on screen.
+- **The setting:** `?studio=http://127.0.0.1:4311` in the address (remembered in the browser), `?studio=off` for none.
+- **The tests stand in for the browser** through `env` (`Audio`, `fetch`, `EventSource`, `window`) and a short `breath`. Run: `npm test` in `assets`.
+- Moments of kind `highlight` and `award` need no ignoring yet: the world does not act on any `zeusEvent` moment. When it does (the Bolts work), it must skip those two; an overlay page of the app draws them.
+- The hosted preview is an https page asking an http address on the same computer. Chrome allows that for 127.0.0.1, but the app must list the preview's address as allowed, or it refuses and the tour talks as before.
+
