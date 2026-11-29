@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-083.**
+- **Next number: ZW-084.**
 
 ## Open
 
@@ -93,6 +93,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-080 | Enhancement | River as heavy, fast water; the waterfall after the owner's picture | High | Shipped 30 Nov 2026, judged on stills; movement waits for the owner | 30 Nov 2026, owner |
 | ZW-081 | Enhancement | The waterfall redone completely, after the owner's picture of a wide fall into a turquoise pool | High | Built 30 Nov 2026; on the preview, waiting for the owner's check | 30 Nov 2026, owner |
 | ZW-082 | Enhancement | Bring the falls up to the owner's own "Blossom Falls" scene (blossom branch, lotus, leafy canopy on the wall, soft veils, drifting petals) | High | Part 1 built 30 Nov 2026 (his scene is a tab in the control room), waiting for his check; part 2 (the open world's falls in this look) not started | 30 Nov 2026, owner |
+| ZW-083 | Bug | Blossom Falls has no sound in the control room | High | Fixed 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -963,3 +964,10 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **His code arrived** 30 Nov 2026 as a zip: a three.js scene of about 5,000 lines that draws everything in code.
 - **Part 1, built 30 Nov 2026:** his scene is in the control room as its own tab, "Blossom Falls", exactly as he built it. Controls hidden in OBS; his views, moods, three sliders, sound and pause steer the picture in OBS. Checked here: the page loads with no errors and a still without controls was looked at. Not checked: motion, sound, and the remote through real OBS. Waiting for the owner.
 - **Part 2, not started:** rebuild the open world's Falls of Zeus (ZW-081) with this scene's parts: soft veils, the blossom branch and petals, the leafy canopy, lotus, the rocks, the stronger colour.
+
+### ZW-083: Blossom Falls has no sound in the control room
+
+- **Reported:** 30 Nov 2026, by the owner: "sound is missing. the sound was not there in the attached file?"
+- **Cause:** the sound is in his file (it is made in code, in `blossom/scene/audio.js`: there is no sound file). When the scene was set into the control room (ZW-082), its sound button was made to switch the sound on in OBS only, so as not to be heard twice. But it did that whether OBS was connected or not, so with no OBS it was silent everywhere.
+- **Fix:** the button plays the sound on the page unless the control room is connected to OBS; connected, it plays in OBS only.
+- **Checked:** not by ear (no sound on this machine). Waiting for the owner.

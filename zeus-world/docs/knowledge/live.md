@@ -37,7 +37,7 @@ The scenes are still the pages they were. `live.html` holds one of them at a tim
 - What was changed: its two polyfill packages were dropped (the settings panel's button is opened by hand where the browser lacks `commandfor`); `pageQuery()` hides the badge, the dock and the panel in OBS; the remote was added.
 - Its order is its whole state: `zeusBlossom` `{ view, mood, flow, mist, breeze, sound, paused }`, sent on every change. `view`: original, valley, closeup, lotus, aerial, orbit. `mood`: noon, golden, moonlit. The same names work in the address.
 - Dragging the picture with the mouse is not sent to OBS: the stream keeps to the named views.
-- Sound: inside the control room the sound button switches the sound on in OBS only, so it is not heard twice. On the page opened by itself it plays there.
+- Sound is made in code (`scene/audio.js`); there is no sound file, and it starts only when the sound button is pressed. In a control room connected to OBS the button switches it on in OBS only, so it is not heard twice. Not connected, or on the page opened by itself, it plays there (ZW-083: the first version was silent in the control room even with no OBS).
 - It was written for three.js 0.172 and runs on this project's 0.187 without change (checked: loads with no errors, still looked at).
 - Its parts are the source for rebuilding the open world's own falls in this look (ZW-082, second half): `scene/waterfalls.js` (soft veils), `scene/blossoms.js` (branch and petals), `scene/foliage.js` (canopy, lotus), `scene/terrain.js` and `scene/textures.js` (rocks).
 

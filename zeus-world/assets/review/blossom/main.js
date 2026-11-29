@@ -276,8 +276,9 @@ document.querySelectorAll('.mood-btn').forEach((btn) => {
 
 const btnSound = document.getElementById('btn-sound');
 btnSound.addEventListener('click', async () => {
-  /* inside the control room the sound is for the stream: it is switched on in OBS, not here, or it would be heard twice */
-  if (host) { state.sound = !state.sound; btnSound.setAttribute('aria-pressed', String(state.sound)); tell(); return; }
+  /* in a control room that is CONNECTED to OBS the sound is for the stream: it is switched on in OBS, not here, or it would be heard
+     twice. Not connected, it plays here (ZW-083: at first it was silent in the control room whether OBS was there or not) */
+  if (linked()) { state.sound = !state.sound; btnSound.setAttribute('aria-pressed', String(state.sound)); tell(); return; }
   const active = await audio.toggle();
   state.sound = active;
   btnSound.setAttribute('aria-pressed', String(active));
@@ -334,6 +335,7 @@ document.getElementById('btn-reset-view').addEventListener('click', () => {
 // mood, the three sliders, sound, and pause. Dragging the picture with the mouse is not sent: the stream keeps to the named views.
 // =========================================================================
 const chan = 'BroadcastChannel' in window ? new BroadcastChannel('zeus-blossom') : null;
+function linked() { return !!host?.connected?.(); }
 const num = (v, lo, hi) => Math.max(lo, Math.min(hi, Number(v)));
 function remoteState() { return { view: state.view, mood: state.activeMood, flow: state.flowSpeed, mist: state.mistDensity, breeze: state.breezeStrength, sound: !!state.sound, paused: state.userPaused }; }
 function tell() { if (PLAIN) return; const s = remoteState(); chan?.postMessage(s); if (host) host.emit('zeusBlossom', s).catch(() => {}); }
@@ -347,7 +349,7 @@ async function obey(s) {
   if (s.paused != null) { state.userPaused = s.paused === true || s.paused === '1' || s.paused === 'true'; btnPlay.setAttribute('aria-pressed', String(state.userPaused)); audio.setPaused(state.userPaused); }
   if (s.sound != null) { const want = s.sound === true || s.sound === '1' || s.sound === 'true'; btnSound.setAttribute('aria-pressed', String(want));
     /* the sound itself plays only where the picture is for the stream, or on a page opened by itself */
-    if (!host && want !== !!state.sound) { const active = await audio.toggle(); state.sound = active; audio.setFlowSpeed(state.flowSpeed); btnSound.setAttribute('aria-pressed', String(active)); } else state.sound = want; }
+    if (!linked() && want !== !!state.sound) { const active = await audio.toggle(); state.sound = active; audio.setFlowSpeed(state.flowSpeed); btnSound.setAttribute('aria-pressed', String(active)); } else state.sound = want; }
 }
 const fresh = onceOnly();
 addEventListener('zeusBlossom', (e) => { if (fresh(e.detail)) obey(e.detail); });
