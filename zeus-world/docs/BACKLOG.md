@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-086.**
+- **Next number: ZW-087.**
 
 ## Open
 
@@ -96,6 +96,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-083 | Bug | Blossom Falls has no sound in the control room | High | Fixed 30 Nov 2026; confirmed by the owner ("sound works") | 30 Nov 2026, owner |
 | ZW-084 | Enhancement | Take the learning from Blossom Falls (water, fish, birds), and a prompt for building Zeus World in the same tool | High | Learning written down and prompt written 30 Nov 2026; applying it to the open world not started | 30 Nov 2026, owner |
 | ZW-085 | Bug | Fish hang in mid air in front of the Falls of Zeus | High | Fixed 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
+| ZW-086 | Enhancement | One voice at a time: the tour asks the co-host app (Creator Studio) before every line, and obeys its cut and hush | High | In progress 30 Nov 2026 | 30 Nov 2026, owner (brief from the Creator Studio session) |
 
 ## Closed
 
@@ -989,3 +990,9 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Cause:** the fish (ZW-079) are placed along the river's list of points, at a height taken by sloping between one point's water level and the next. Since ZW-081 the level drops 36 m in one step at the lip of the falls, so a fish between the lip's point and the next one was put part way down that drop, in the air in front of the veils. (On the old chute and on the cliff the same sloping put fish in the white water, where it did not show.)
 - **Fix:** between the lip and the next point the fish are at the pool's level; on any other steep stretch (the cliff below the pool, rapids) a fish is moved downstream to the next level water. In `worldlife.js`, the function `at`.
 - **Checked:** by reading only; no still (fish are small and come and go). Waiting for the owner.
+
+### ZW-086: One voice at a time: the tour asks the co-host app before every line
+
+- **Asked:** 30 Nov 2026, by the owner, as a brief written by the Creator Studio session. His words in it: "the whole voice engine needs to be centralized so there is no 2 voices happening at the same time"; "they can in fact hand over between each other"; "when a big gift lands, Zeya should definitely stop the narrator and take over."
+- **The brief, in short:** the app (default `http://127.0.0.1:4311`, to be a setting) decides who speaks. Before each line the tour asks it (`POST /output/story`, `cmd: 'line'`, with the line's id, length, place, whether it is the last at the place, and whether this page is the OBS copy or the control room) and waits for the answer however long it takes, the camera still circling. `go: true`: say it. `go: false`: stop the tour. App closed or request refused: say the line as before. When a line ends, tell the app (`cmd: 'ended'`); when the tour stops, `cmd: 'end'`. Two messages come back, as `zeusEvent` through OBS and on an event stream at `/output/world`: `cut` (stop the line at once, ask for the same line again, say it from the start when allowed) and `hush` (stop the tour). The recordings, `worldvoice.js` and "the picture waits for her" stay. Tests for: no line before go; cut; hush; app closed.
+- **In progress.**
