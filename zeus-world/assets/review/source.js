@@ -12,5 +12,11 @@ export const host = (() => { try { return parent !== window && parent.zeusLive ?
 const ALONE_IN_OBS = IN_OBS && (() => { try { return parent === window; } catch { return false; } })();
 // shell: live.html itself, which is what the numbered messages are for
 export function onceOnly(shell = false) { let seen = null; return (m) => { if (m && m._n != null) { if ((ALONE_IN_OBS && !shell) || m._n === seen) return false; seen = m._n; } return true; }; }
+// The co-host app (Creator Studio), which is the sound desk (ZW-087). Its address is a setting: ?studio=http://127.0.0.1:4311 in the page's address
+// (remembered by the browser, and shared by every page of this site), ?studio=off for none. Always 127.0.0.1, never localhost.
+export function studioAddress(q) { let v = q.get('studio'); try { if (v != null) localStorage.setItem('zeus-studio', v); else v = localStorage.getItem('zeus-studio'); } catch { /* private window */ } v = (v ?? 'http://127.0.0.1:4311').trim().replace(/\/+$/, '').replace('//localhost', '//127.0.0.1'); return v === 'off' || v === '0' || v === '' ? '' : v; }
+// The bus to that app belongs to the outermost page (live.html when there is one), so that it lasts while scenes come and go.
+export const sharedBus = () => { try { return parent !== window && parent.zeusBus ? parent.zeusBus : null; } catch { return null; } };
+export const BUILD = typeof __BUILD__ !== 'undefined' ? __BUILD__ : 'dev';
 // Tell the page around this one (live.html) that this scene now listens, so that messages kept for it can be handed over.
 export function sceneReady(scene) { try { if (parent !== window) parent.postMessage({ zeusReady: scene }, location.origin); } catch { /* not inside another page */ } }

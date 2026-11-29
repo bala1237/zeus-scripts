@@ -30,6 +30,13 @@ The scenes are still the pages they were. `live.html` holds one of them at a tim
 - Without OBS, two tabs of one browser work: `live.html?ui=0` in one, `live.html` in the other (a BroadcastChannel carries Show; the scenes' own channels carry their orders).
 - From outside, later (TikFinity): `window.zeusShow('hero')` on the picture.
 
+### Which scenes speak (asked by the Creator Studio session, ZW-086)
+
+- **Open world:** Zeya's tour. With the co-host app's address set, the app plays its recordings and the page plays none (ZW-087, `knowledge/world.md`).
+- **Hero film:** a narrated film with its own sound, and a spoken name line. **Not covered:** it would talk over Zeya. The app is told when it is on the stream (`scene` with `speaks: true`).
+- **Open world, Blossom Falls:** otherwise the sound of the place only (water, birds, wind), no speech.
+- **City, Lasers, Music stage, Andie's Place, Liquid sky:** no sound of their own. The first three listen to the music; they do not play any.
+
 ### Blossom Falls (ZW-082)
 
 `blossom.html` with the folder `blossom/` is a scene the owner built himself in another tool (30 Nov 2026) and sent as a zip: a wide waterfall into a lagoon, with a blossom branch, lotus, a leafy canopy, drifting petals, fish, birds and its own sound. It is three.js, about 5,000 lines, and draws every texture in code: no models, no pictures, nothing fetched. It is set in as he built it; only `blossom/main.js` and the page's two addresses were touched.

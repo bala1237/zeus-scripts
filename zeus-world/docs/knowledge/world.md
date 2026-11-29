@@ -302,7 +302,7 @@ A wide fall of 36 m in seven veils into a calm turquoise pool, after the owner's
 **The water (`worldland.js`, after the river).**
 - The river's ribbon is left out from 50 m above the lip to the pool's outlet; the old white sheet is switched off there.
 - The shelf and the pool are flat sheets using `water()` in its calm (sea) form. The pool's colour is given point by point (`vertexColors`, four numbers a point so that the shore is clearer than the middle): no picture needed.
-- The veils: one strip each, two sheets deep, following the curve of falling water (level at the lip, then down as the square of the distance). They use a copy of the white-water material with `VEIL` defined, which makes them lace. **A copy of a `ShaderMaterial` copies its numbers:** the clock (`uT`) and the day's brightness (`uDim`) have to be pointed back at the shared ones, or the copy stands still.
+- The veils (redone in ZW-082 part 2, after Blossom Falls): a ribbon of 12 by 26 to each, with its own material. Its streak pattern is the owner's, with the sizes multiplied for a fall four times as high, the streaks' width tied to the veil's width (attribute `q.w`), and our depth, haze and day's brightness added. The first version was one strip each using a copy of the white-water material; that material still carries a `VEIL` branch, now unused. **A copy of a `ShaderMaterial` copies its numbers:** the clock (`uT`) and the day's brightness (`uDim`) have to be pointed back at the shared ones, or the copy stands still.
 - **The white water's pattern travels towards larger values of its second texture number.** So that number must grow downstream and downhill. On the cliff and the rapids it grew upstream from ZW-076 until this was found: the water ran uphill, and nobody could see it in stills.
 - `THREE.MathUtils.smoothstep(x, min, max)` gives nonsense if `min` is larger than `max` (unlike this project's own `smooth(a, b, v)`, which may be given either way round). The pool first came out white for that reason.
 - Boulders are made here (lumpy balls, grey, darker at the waterline) because the catalogue's rock models are brown.
@@ -312,6 +312,8 @@ A wide fall of 36 m in seven veils into a calm turquoise pool, after the owner's
 **Not there:** the blossom tree and water lilies of the owner's picture (no models).
 
 ## A river seen to flow, and its fish (ZW-079)
+
+**The river's levels slope between its points; the water does not always (ZW-085).** Anything set on the river at a height taken between two points' levels is wrong where the level drops: at the lip of the falls it lands in mid air. The fish's `at` in `worldlife.js` uses the pool's level at the lip and moves off any other steep stretch. Anything new put on the river must do the same.
 
 - **Ripples do not show flow.** They only change how light glances off the water, and far water has them flattened (ZW-077). Flow is shown by what the water carries: in the river's shader (`worldland.js`), bands of lighter and darker water (the ripple picture sampled 0.55 across by 0.045 along, sliding at 0.55 of the current), flecks of foam (two samples, sliding at 1.5 and 1.15), and the current's lines. All are in the water's colour, so they are seen from the air too. Too many flecks and the river is rapids: the threshold is 0.69 to 0.725.
 - **Fish** are in `worldlife.js`, and need the camera (`createLife({ …, camera })`): they live on the stretch of river nearest it and are hidden beyond 420 m. A fish is a shape made in code (a stretched ball, a flattened cone for the tail, a small fin), nose along +x. The shoal is one instanced mesh of thirty-six, noses upstream. The three jumpers follow an arc for about a second, pitched along it, with a ring where they leave and where they land.
@@ -359,3 +361,32 @@ A story line whose anchor is not on the road uses `at(x, z)` in `cinecam.js` (a 
 - **`?tell=1`** in the address starts her by herself after that many minutes, for a source nobody is steering.
 - **What it promises** viewers is in the `join` passages: the five who speak most and the five who tap most are known; those who stand behind the world earn a plot, build and grow; what is earned stays. The world does not do these by itself yet (ZW-071).
 - **History.** ZW-066: nine lines over the 19-shot journey, started by the story's clock; the owner found words and pictures apart and too much silence. A statement put inside `step()`'s three-way choice blacked the world out (ZW-067): never add anything between the arms of that `if / else if / else`.
+
+### One sound desk: the co-host app plays every voice (ZW-087)
+
+ZW-086 had the tour ask the co-host app for leave before each line and then play the line itself. In the owner's test both voices played at once: a late or lost answer and the page played anyway. So the rule changed: **the app plays every voice. With its address set, this page plays no recording, ever**, not when the app is slow and not when it cannot be reached. The world decides what is told and when the picture is ready; the app decides when it is said, plays it, and reports. The brief is in `BACKLOG.md` under ZW-087.
+
+**The parts.**
+- `studiobus.js`: the bus, and the debug panel. It knows nothing about the tour.
+- `worldvoice.js`: the tour. Made with a bus, the app says the lines; made without one, the page's own player does (the same code as before ZW-086). Decided once, when it is made.
+- The bus belongs to the outermost page: `live.js` makes it (role `stream` for the picture, `control` for the control room) and the scene inside finds it as `parent.zeusBus` (`sharedBus()` in `source.js`); `world.js` makes its own only when opened by itself. So it lasts while scenes come and go. `live.js` drops the leaving scene's listeners (`bus.off('voice')`) before it changes the frame: a listener left behind belongs to a page that no longer exists.
+- The setting: `studioAddress()` in `source.js`. `?studio=<address>` or `?studio=off`, remembered by the browser for every page of the site. `localhost` is turned into `127.0.0.1`.
+
+**What keeps it from going wrong.**
+- **A line in hand has a state:** unsent, waiting, playing, breath. It is sent only by `pump()`, and only when the bus is connected and this copy drives; `pump()` is called when a line is wanted and on every snapshot.
+- **A report is acted on only if its line is the one in hand and its play fits.** After a cut, plays up to the one that was cut are refused (`minPlay`), so a late "finished" for the cut play is not an end. After an end is taken, the line is in its breath and takes no more reports.
+- **The snapshot is the truth.** The driver compares it with the line in hand: the same line, take its state; the line gone and the request known to have arrived (`sent`, set when the POST succeeded), it ended while the bus was away, move on; the line gone and the host has pressed Stop, end the telling. A copy just made the driver takes over the line the other copy asked for and does not ask again.
+- **A copy that follows sends nothing.** It runs the same tour and takes each new line's number from the report that mentions it. If a report names the recording (`clip`) and it is not the one this copy is at, the copy goes to it. Opened in mid telling, it joins at the place the snapshot names.
+- **No time limits anywhere on the bus side.** The only timers are the breath between lines and the bus's own retries.
+- **`seq` drops repeats and anything older than the snapshot**; the same event may arrive twice (the stream's plain messages and its named events are both listened to).
+- **The tests clean up after themselves** (`afterEach` closes every bus): a bus retries for ever, so one left open keeps the run from ending.
+
+**What the brief left open, and what was done.** These went back to the Creator Studio session.
+- **How a following copy knows which line a report is about.** `accepted`, `started` and `ended` carry a line number the follower has never seen. It works because both copies run the same tour; it would be exact if those reports also carried `clip` and `place` (the follower already uses them when present).
+- **Starting the tour from the control window.** "Tell the story" there reaches the picture in OBS through OBS's own remote control (the world's `zeusWorld` message), not the bus. If the control window does not drive and OBS's remote is not connected, the tour cannot be started from it. A bus message for "start" and "stop" would close that gap.
+- **`stop { on: true }` and `accepted { waiting: 'host-stop' }` pull two ways.** Here `stop on` ends a telling that is under way; a telling begun while Stop is still on sits waiting and says so.
+- **The join passage** is sent as a line with `last: false` and an extra `join: true`. It plays while the camera flies to the next place; the next place's first line is not asked for until both the flight and the passage are over.
+- **Named or plain stream events:** both are listened for.
+- **`duck { what: 'music' }`** does nothing: the world has no music. The tour also keeps the world's sound low for the whole of a telling by itself, so nothing depends on the app sending `duck` for the tour's own lines.
+- **`scene`** is sent by the picture (`live.js`) when the scene on the stream changes, and after every snapshot. The control room does not send it: its tab is not the stream.
+- **The recordings' address** is the page's own origin, so the picture in OBS must be the hosted preview (or whatever the app can reach).

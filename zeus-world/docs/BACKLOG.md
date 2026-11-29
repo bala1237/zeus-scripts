@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-085.**
+- **Next number: ZW-088.**
 
 ## Open
 
@@ -92,9 +92,12 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-079 | Enhancement | The river should be seen to flow; fish in it, and fish jumping | Medium (proposed) | Shipped 30 Nov 2026, judged on stills; movement waits for the owner | 30 Nov 2026, owner |
 | ZW-080 | Enhancement | River as heavy, fast water; the waterfall after the owner's picture | High | Shipped 30 Nov 2026, judged on stills; movement waits for the owner | 30 Nov 2026, owner |
 | ZW-081 | Enhancement | The waterfall redone completely, after the owner's picture of a wide fall into a turquoise pool | High | Built 30 Nov 2026; on the preview, waiting for the owner's check | 30 Nov 2026, owner |
-| ZW-082 | Enhancement | Bring the falls up to the owner's own "Blossom Falls" scene (blossom branch, lotus, leafy canopy on the wall, soft veils, drifting petals) | High | Part 1 built 30 Nov 2026 (his scene is a tab in the control room), waiting for his check; part 2 (the open world's falls in this look) not started | 30 Nov 2026, owner |
+| ZW-082 | Enhancement | Bring the falls up to the owner's own "Blossom Falls" scene (blossom branch, lotus, leafy canopy on the wall, soft veils, drifting petals) | High | Part 1 built 30 Nov 2026 (his scene is a tab in the control room), waiting for his check; part 2: the veils redrawn his way 30 Nov, waiting for his check; the rest not started | 30 Nov 2026, owner |
 | ZW-083 | Bug | Blossom Falls has no sound in the control room | High | Fixed 30 Nov 2026; confirmed by the owner ("sound works") | 30 Nov 2026, owner |
 | ZW-084 | Enhancement | Take the learning from Blossom Falls (water, fish, birds), and a prompt for building Zeus World in the same tool | High | Learning written down and prompt written 30 Nov 2026; applying it to the open world not started | 30 Nov 2026, owner |
+| ZW-085 | Bug | Fish hang in mid air in front of the Falls of Zeus | High | Fixed 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
+| ZW-086 | Enhancement | One voice at a time: the tour asks the co-host app (Creator Studio) before every line, and obeys its cut and hush | High | Built 30 Nov 2026; failed the owner's test with the app (both voices at once); replaced by ZW-087 | 30 Nov 2026, owner (brief from the Creator Studio session) |
+| ZW-087 | Enhancement | One sound desk: the co-host app plays every voice, the tour's recordings too; the world talks to it over one bus | High | Built 30 Nov 2026; tested here without the app; waiting for the owner's test with the app | 30 Nov 2026, owner (brief from the Creator Studio session) |
 
 ## Closed
 
@@ -964,7 +967,8 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **What his scene has that ours (ZW-081) lacks:** a branch of red and pink blossom across the foreground; pink lotus on lily pads; a thick canopy of large leaves along the top of the wall and hanging over it; veils that are soft and blurred, not striped; petals drifting through the air; big foreground rocks with rippling light on them; stronger, more saturated colour; views by name (Original View, Main Falls, Lotus Shore, Aerial Vista, Lagoon Glide).
 - **His code arrived** 30 Nov 2026 as a zip: a three.js scene of about 5,000 lines that draws everything in code.
 - **Part 1, built 30 Nov 2026:** his scene is in the control room as its own tab, "Blossom Falls", exactly as he built it. Controls hidden in OBS; his views, moods, three sliders, sound and pause steer the picture in OBS. Checked here: the page loads with no errors and a still without controls was looked at. Not checked: motion, sound, and the remote through real OBS. Waiting for the owner.
-- **Part 2, not started:** rebuild the open world's Falls of Zeus (ZW-081) with this scene's parts: soft veils, the blossom branch and petals, the leafy canopy, lotus, the rocks, the stronger colour.
+- **Part 2, first piece, built 30 Nov 2026 (the owner: "lets first try with one and see how it turns out"): the veils.** The seven veils of the Falls of Zeus are redrawn the way his scene draws them: curved ribbons that roll over the lip, arc out and widen; streaks that speed up as they fall; feathered edges; clear blue-green where thin and white where thick; a second fainter ribbon on the big ones. The boulders are rounded (they showed flat faces). Checked in a still; motion waits for him.
+- **Part 2, the rest, not started (in this order if the veils pass):** rebuild the open world's Falls of Zeus (ZW-081) with this scene's parts: soft veils, the blossom branch and petals, the leafy canopy, lotus, the rocks, the stronger colour.
 
 ### ZW-083: Blossom Falls has no sound in the control room
 
@@ -980,3 +984,46 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
   - His scene's water, falls, fish, birds and river code read through; what it does that ours does not is written in `knowledge/world.md` ("What Blossom Falls does that ours does not").
   - The prompt is `docs/GEMINI-PROMPT.md`.
 - **Not started:** applying the learning to the open world (with ZW-082 part 2). Order proposed: the falls' veils and pool, then fish and birds, then the river.
+
+### ZW-085: Fish hang in mid air in front of the Falls of Zeus
+
+- **Reported:** 30 Nov 2026, by the owner: "fish floating mid air. fish should be in the water below not on the waterfalll".
+- **Cause:** the fish (ZW-079) are placed along the river's list of points, at a height taken by sloping between one point's water level and the next. Since ZW-081 the level drops 36 m in one step at the lip of the falls, so a fish between the lip's point and the next one was put part way down that drop, in the air in front of the veils. (On the old chute and on the cliff the same sloping put fish in the white water, where it did not show.)
+- **Fix:** between the lip and the next point the fish are at the pool's level; on any other steep stretch (the cliff below the pool, rapids) a fish is moved downstream to the next level water. In `worldlife.js`, the function `at`.
+- **Checked:** by reading only; no still (fish are small and come and go). Waiting for the owner.
+
+### ZW-086: One voice at a time: the tour asks the co-host app before every line
+
+- **Asked:** 30 Nov 2026, by the owner, as a brief written by the Creator Studio session. His words in it: "the whole voice engine needs to be centralized so there is no 2 voices happening at the same time"; "they can in fact hand over between each other"; "when a big gift lands, Zeya should definitely stop the narrator and take over."
+- **The brief, in short:** the app (default `http://127.0.0.1:4311`, to be a setting) decides who speaks. Before each line the tour asks it (`POST /output/story`, `cmd: 'line'`, with the line's id, length, place, whether it is the last at the place, and whether this page is the OBS copy or the control room) and waits for the answer however long it takes, the camera still circling. `go: true`: say it. `go: false`: stop the tour. App closed or request refused: say the line as before. When a line ends, tell the app (`cmd: 'ended'`); when the tour stops, `cmd: 'end'`. Two messages come back, as `zeusEvent` through OBS and on an event stream at `/output/world`: `cut` (stop the line at once, ask for the same line again, say it from the start when allowed) and `hush` (stop the tour). The recordings, `worldvoice.js` and "the picture waits for her" stay. Tests for: no line before go; cut; hush; app closed.
+- **Built 30 Nov 2026** (`worldvoice.js`; `world.js` for the setting and the role; `live.js` passes `zeusEvent` into the scene on screen):
+  - Before every line the tour asks and says nothing until answered; no time limit. The camera goes on circling, the world's sound stays ducked.
+  - `go: false` and `hush` stop the tour and send the picture back to its story, as "Stop Zeya" does.
+  - `cut` stops the line at once, does not count it as said, asks for the same line again and says it from the start when allowed.
+  - App closed, or refusing the page: the line is said as before.
+  - `ended` is sent when a line's sound ends, before the breath; `end` when the tour stops. Starting again at another place sends no `end`: the next question shows the host moved on.
+  - Orders are heard as `zeusEvent` and on the app's event stream (opened only while the tour runs); a repeat within three seconds is ignored.
+  - The setting: `?studio=http://127.0.0.1:4311` in the address (remembered), `?studio=off` for none.
+  - The control room shows "(waiting for her turn)" beside the line while it waits on a running LIVE.
+- **Answers sent back to the Creator Studio session:** the join passage is one file to a place and is asked for as its own line (`falls-join`, with `join: true`, `last: false`); the OBS copy knows itself (`role` is `obs` when the page has no controls, which is always so inside OBS, and with `?ui=0`); the only other scene that speaks is the Hero film (see `knowledge/live.md`).
+- **Checked here:** seven tests (`test/worldvoice.test.mjs`): nothing is said before go; cut by either road, obeyed once, same line again; hush and an answer of no; app closed and app refusing; stopping; moving on. On the real page with no app: the question and the event stream go out to 127.0.0.1:4311 and the first line plays. **Not checked: against the app itself** (it is not on this machine), and by ear.
+- **To know:** the hosted preview is an https page asking an http address on the same computer. Chrome allows that for 127.0.0.1, but the app must list the preview's address as allowed as well as `http://localhost:4180`, or it will refuse and the tour will simply talk as before.
+
+### ZW-087: One sound desk: the co-host app plays every voice; the world talks to it over one bus
+
+- **Asked:** 30 Nov 2026, by the owner, as a second brief from the Creator Studio session, after ZW-086 failed his test: both voices played at once, because asking leave before each line depends on messages that may not arrive. His words: "we should have a common audio interface which will have full control on whats going on. also a common event mechanism. we need to have a solid foundations."
+- **The new rule:** the co-host app plays EVERY voice, the tour's recordings included. The world plays no voice while the app's sound desk is in use. The world decides what is told and when the picture is ready; the app decides when it is said, plays it, and reports what happened. The picture waits for those reports as it waited for its own player.
+- **The brief, in short:** one bus at `<studio>/output/bus` (an event stream in, POSTs out; every message has `v: 1`, `type`, and a `cmd` that is reused when a send is retried); `hello` on opening, `ping` every 5 s; one `snapshot` on every attach, which is the truth; only the copy the snapshot names as driver sends story commands, with its epoch; `story.line` with an absolute address for the recording, then `accepted`, `started`, `ended` (finished, cut, stopped, replaced, failed) to act on only when line and play match; `story.end`; `duck`, `stop`, `voice`; a `scene` message; a debug panel under `?debug=1`. With a studio address set the world never plays a recording itself, not even when the app cannot be reached; only `?studio=off` plays locally. Eight tests.
+- **Built 30 Nov 2026:**
+  - `assets/review/studiobus.js` (new): the bus. Stream in, POSTs out, `hello`, `ping`, the snapshot as the truth, repeats and anything older than the snapshot dropped by `seq`, a failed send repeated with the same `cmd`, a record of the last 300 messages, and the debug panel.
+  - `assets/review/worldvoice.js` (rewritten): with a bus it plays nothing and makes no audio element at all; it asks for a line when the picture is ready and waits on `started` and `ended`. Without a bus it is the page's own player as before ZW-086. The ask/cut/hush code of ZW-086 is gone.
+  - The bus belongs to the outermost page (`live.js`, or `world.js` when the world is opened by itself) so it lasts while scenes change. `live.js` sends the `scene` message (`speaks: true` only for the hero film).
+  - `duck` from the app lowers the world's own sound; the tour still lowers it for the whole of a telling; the lower of the two counts.
+  - The control window shows why she is not speaking: "sound desk not reachable", "waiting for the co-host", "waiting: the host has pressed Stop", "waiting for the sound desk", "following the other copy".
+  - `?debug=1` shows the panel, in the control window and in OBS.
+- **A change in behaviour the owner should know:** the app's address is set by default, so **with the app closed the tour is now silent and the picture holds** (that is the brief's rule; it is what makes two voices impossible). To have the tour speak without the app, add `?studio=off` to the address. That choice is remembered by the browser until `?studio=http://127.0.0.1:4311` is given again.
+- **Checked here:** 12 tests in `test/worldvoice.test.mjs`, covering the brief's eight points by number (67 tests pass in all). On the real pages with no app: world alone, and the picture inside `live.html`: the stream to `/output/bus` is opened with the right role, no audio element is made, no recording is fetched, the control window says "sound desk not reachable", the panel shows; with `?studio=off` the first line plays here. **Not checked: against the app itself** (it is not on this machine).
+- **Answers sent back to the Creator Studio session:**
+  1. Recordings: `https://zeus-world-preview-bala-0416.vercel.app/zeya/tour/<clip>.mp3?v=<length in tenths of a second>`, for example `.../zeya/tour/falls-02.mp3?v=104`. Served as `audio/mpeg` with `access-control-allow-origin: *`, an `etag`, and `cache-control: public, max-age=0, must-revalidate`: no long cache; the browser asks each time and gets "not changed". The version changes when a line is recorded again (its length changes), not from one publishing to the next.
+  2. Safari: never, as far as is known. The page is used in Chrome and inside OBS.
+  3. What does not fit, or is guessed: see `knowledge/world.md`, "What the brief left open".

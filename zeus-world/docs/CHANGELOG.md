@@ -4,6 +4,10 @@ What changed, when and why. Newest first. One entry per piece of work, in plain 
 
 ## 30 Nov 2026
 
+- **One sound desk (ZW-087; replaces ZW-086).** The co-host app now plays every voice, Zeya's tour recordings included; the world plays none while the app's address is set, and waits for the app's reports. One channel between the two, with a debug panel (`?debug=1`). With the app closed the tour is now silent and the picture holds; `?studio=off` makes the tour speak by itself as before. Tested without the app; the test with it waits for the owner.
+- **One voice at a time (ZW-086).** Zeya's tour now asks the co-host app before every line and waits for its turn; the app can cut a line (it is said again afterwards) or stop the tour. With the app closed the tour runs as before. Tested without the app; the test with it waits for the owner.
+- **Fish no longer hang in the air at the falls (ZW-085).** They are in the pool below, and never on a drop.
+- **The veils of the Falls of Zeus, redrawn the way Blossom Falls draws them (ZW-082, part 2, first piece).** Soft curved ribbons with streaks that speed up as they fall, feathered edges, blue-green where the water is thin and white where it is thick. Boulders rounded. Checked in a still; motion waits for the owner.
 - **What Blossom Falls teaches, written down; and a prompt for building Zeus World in the same tool (ZW-084).** Why the owner's scene looks more real than ours (water, falls, fish, birds) is in `knowledge/world.md`. The prompt is `GEMINI-PROMPT.md`. Nothing in the picture changed.
 - **Blossom Falls: sound in the control room (ZW-083).** Its sound button was silent in the control room when OBS was not connected. It now plays on the page unless OBS is connected, when it plays in OBS.
 - **Blossom Falls, the owner's own scene, in the control room (ZW-082, part 1).** The waterfall scene he built himself is a new tab, shown as he made it. In OBS it shows only the picture; his views, lighting moods, sliders, sound and pause steer it from the browser. Checked by loading it and looking at a still; motion, sound and OBS wait for him.

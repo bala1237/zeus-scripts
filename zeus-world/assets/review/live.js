@@ -8,7 +8,8 @@
 //   zeusLive  { cmd: 'show', scene, opts }      zeusWorld, zeusHero: passed on to that scene (a hero film told to play is shown first)
 // From outside (TikFinity later): window.zeusShow('hero')
 import { connectObs } from './obsremote.js';
-import { pageQuery, onceOnly } from './source.js';
+import { pageQuery, onceOnly, studioAddress, BUILD } from './source.js';
+import { createBus, mountBusPanel } from './studiobus.js';
 
 // event: the orders a scene takes; hint: an example for the "Settings in OBS" box
 export const SCENES = {
@@ -26,14 +27,19 @@ const store = { get: (k) => { try { return localStorage.getItem('live-' + k); } 
 const chan = 'BroadcastChannel' in window ? new BroadcastChannel('zeus-live') : null;
 const address = (key, opts, plain) => { const p = new URLSearchParams(opts || ''); if (plain) p.set('ui', '0'); else p.delete('ui'); const s = p.toString(); return `./${SCENES[key].page}${s ? '?' + s : ''}`; };
 const first = SCENES[q.get('scene')] ? q.get('scene') : null;
+/* The bus to the co-host app, the sound desk (ZW-087). It belongs to this page, not to a scene, so it lasts while scenes come and go; the
+   scene inside finds it as parent.zeusBus. role: 'stream' for the picture in OBS, 'control' for the control room. ?debug=1 shows its panel. */
+const STUDIO = studioAddress(q), bus = STUDIO ? createBus({ studio: STUDIO, role: OUT ? 'stream' : 'control', build: BUILD }) : null; window.zeusBus = bus; if (bus && q.get('debug') === '1') mountBusPanel(bus);
 
 if (OUT) { // ---------- the picture
   document.body.classList.add('out'); const curtain = $('curtain'), fresh = onceOnly(true), kept = {}; let now = null, nowOpts = '', listening = false, swap = 0, lift = 0;
   const hand = (key, name, detail) => { try { view.contentWindow.dispatchEvent(new view.contentWindow.CustomEvent(name, { detail })); } catch { /* the frame is between pages */ } };
   function show(key, opts = '') { if (!SCENES[key] || (key === now && opts === nowOpts)) return; now = key; nowOpts = opts; listening = false; store.set('scene', key); store.set('opts', opts);
     // dark for a moment, so that a scene is never seen half loaded; the scene before is thrown away, and its memory with it
-    curtain.classList.add('on'); clearTimeout(swap); clearTimeout(lift); swap = setTimeout(() => { view.src = address(key, opts, true); }, 360); lift = setTimeout(open, 5000); }   // never dark for more than five seconds, whatever the scene does
+    curtain.classList.add('on'); clearTimeout(swap); clearTimeout(lift); bus?.off('voice'); /* the scene that is leaving listens no more */ tellScene(); swap = setTimeout(() => { view.src = address(key, opts, true); }, 360); lift = setTimeout(open, 5000); }   // never dark for more than five seconds, whatever the scene does
   const open = () => { clearTimeout(lift); curtain.classList.remove('on'); };
+  /* the app is told which scene is on the stream, and whether that scene speaks by itself (only the hero film does) */
+  let sceneTold = null; function tellScene() { if (!bus || !bus.snapshot || !now || sceneTold === now) return; sceneTold = now; bus.send({ type: 'scene', epoch: bus.epoch, name: now, speaks: now === 'hero' }); } bus?.on((m) => { if (m.type === 'snapshot') { sceneTold = null; tellScene(); } }, 'page');
   view.addEventListener('load', () => { if (view.src) setTimeout(open, 150); });
   // a scene says when it listens; what was kept for it is handed over then
   addEventListener('message', (e) => { if (e.origin !== location.origin || !e.data?.zeusReady || e.data.zeusReady !== now) return; listening = true; if ((kept[now] || []).length) open(); for (const [name, d] of kept[now] || []) hand(now, name, d); kept[now] = []; });   // an order was waiting (a film to play): show it at once
@@ -42,6 +48,8 @@ if (OUT) { // ---------- the picture
   for (const [key, s] of Object.entries(SCENES)) if (s.event) addEventListener(s.event, (e) => { const d = e.detail;
     if (key !== now) { if (key === 'hero' && d?.cmd === 'play') show('hero', store.get('opts-hero') || ''); else return; }   // an order for a scene that is not on screen is dropped; a film told to play comes on screen
     if (listening) hand(key, s.event, d); else (kept[key] ||= []).push([s.event, d]); });
+  // what the co-host app sends (zeusEvent) is for whichever scene is on screen: OBS gives it to this page only, so it is passed inside (ZW-086)
+  addEventListener('zeusEvent', (e) => { if (listening) hand(now, 'zeusEvent', e.detail); });
   // OBS tells its sources when they are shown and hidden; the hero film starts over on that
   for (const name of ['obsSourceVisibleChanged', 'obsSourceActiveChanged']) addEventListener(name, (e) => hand(now, name, e.detail));
   window.zeusShow = show; show(first || (SCENES[store.get('scene')] ? store.get('scene') : 'world'), first ? '' : store.get('opts') || '');
@@ -50,7 +58,7 @@ if (OUT) { // ---------- the picture
   const say = (t) => { $('obsStatus').textContent = t; $('obsStatus').title = t; }, wrap = $('wrap'), fit = () => { wrap.style.top = $('bar').offsetHeight + 'px'; }; addEventListener('resize', fit); fit(); setTimeout(fit, 600);   /* The scene's top is set when the window is sized, never when the bar's own height changes: following the bar resized the scene every time a message wrapped, and the picture jumped (ZW-077). If the bar does grow, it lies over the top of the scene. */
   const mark = () => { for (const b of $('tabs').children) { b.classList.toggle('on', b.dataset.k === tab); b.classList.toggle('live', b.dataset.k === sent); }
     $('onAir').textContent = sent ? `OBS was last told: ${SCENES[sent].name}` : 'OBS has not been told a scene yet'; $('show').textContent = sent === tab ? `Send ${SCENES[tab].name} to OBS again` : `Show ${SCENES[tab].name} in OBS`; };
-  function open(key) { tab = key; store.set('tab', key); $('opts').value = store.get('opts-' + key) || ''; $('opts').placeholder = SCENES[key].hint; view.src = address(key, '', false); mark(); }
+  function open(key) { bus?.off('voice'); tab = key; store.set('tab', key); $('opts').value = store.get('opts-' + key) || ''; $('opts').placeholder = SCENES[key].hint; view.src = address(key, '', false); mark(); }
   for (const [k, s] of Object.entries(SCENES)) { const b = document.createElement('button'); b.textContent = s.name; b.dataset.k = k; b.addEventListener('click', () => { if (k !== tab) open(k); }); $('tabs').append(b); }
   $('opts').addEventListener('change', () => store.set('opts-' + tab, $('opts').value.trim().replace(/^[?&]+/, '').replace(/\s+/g, '')));
   // the one connection to OBS. The scenes' own pages, shown here in the frame, send their orders through it (window.zeusLive).
