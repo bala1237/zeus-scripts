@@ -14,6 +14,7 @@ import { createAir, AIR } from './worldair.js';
 import { createAnimals } from './worldanimals.js';
 import { createLife } from './worldlife.js';
 import { createSound } from './worldsound.js';
+import { createVoice } from './worldvoice.js';
 import { createPeople } from './worldpeople.js';
 import { connectObs } from './obsremote.js';
 import { pageQuery, host, onceOnly, sceneReady } from './source.js';
@@ -47,7 +48,7 @@ const people = q.get('people') === '0' ? null : await createPeople({ scene, heig
 const dir = { mode: 'story', key: null, clock: 0, storyAt: 0, from: null, to: null, sec: 0, then: null, pose: null, title: null };
 const showTitle = (t) => { const k = t ? t.join('|') : ''; if (k === dir.title) return; dir.title = k; $('title').classList.toggle('on', !!t); if (t) { $('titleN').textContent = t[0]; $('titleS').textContent = t[1] || ''; } };
 function fly(to, then) { dir.from = dir.pose || to; dir.to = to; dir.sec = cine.flightSeconds(dir.from, to); dir.clock = 0; dir.mode = 'flight'; dir.then = then; showTitle(null); }
-function go(key) { if (!cine.places[key]) return; dir.key = key; fly(cine.place(key, 0), () => { dir.mode = 'place'; dir.clock = 0; }); mark(); }
+function go(key) { if (!cine.places[key]) return; voice?.stop(); dir.key = key; fly(cine.place(key, 0), () => { dir.mode = 'place'; dir.clock = 0; }); mark(); }
 function backToStory() { if (dir.mode === 'story') return; const b = cine.beats[cine.story(dir.storyAt).beat]; dir.storyAt = b.t0; dir.key = null; fly(cine.story(dir.storyAt), () => { dir.mode = 'story'; }); mark(); }
 function mark() { if (document.body.classList.contains('plain')) return; $('story').classList.toggle('on', !dir.key); for (const b of $('places').children) b.classList.toggle('on', b.dataset.k === dir.key); }
 for (const [k, p] of Object.entries(cine.places)) { const b = document.createElement('button'); b.textContent = p.name[0]; b.dataset.k = k; b.style.marginRight = '6px'; b.title = p.name[1] || p.name[0]; b.addEventListener('click', () => { go(k); tell({ cmd: 'go', key: k }); }); $('places').append(b); }
@@ -58,19 +59,35 @@ for (const [k, a] of Object.entries(AIR)) { const b = document.createElement('bu
 $('bolt').addEventListener('click', () => { air.strike(); tell({ cmd: 'bolt' }); });
 function setSound(want) { if (!sound) return; const p = want ? sound.start() : (sound.stop(), Promise.resolve(false)); Promise.resolve(p).then(() => { const b = $('sound'); if (b) { b.classList.toggle('on', sound.on); b.textContent = sound.on ? 'Sound on' : 'Sound off'; } }); }
 if ($('sound')) $('sound').addEventListener('click', () => { const w = !sound?.on; setSound(w); tell({ cmd: 'sound', on: w }); });
+let voice = null;   // Zeya's narration, made further down; named here because the volume slider reaches for it
 // volume (ZW-065): the slider sets this page's sound and, through the remote, the sound in OBS. It is remembered, here and in OBS.
-function setVolume(v) { if (!sound) return; sound.setVolume(v); try { localStorage.setItem('world-vol', String(sound.volume)); } catch { /* private window */ } const r = $('vol'); if (r) { r.value = String(Math.round(sound.volume * 100)); $('volN').textContent = r.value + '%'; } }
+function setVolume(v) { if (!sound) return; sound.setVolume(v); voice?.level(); try { localStorage.setItem('world-vol', String(sound.volume)); } catch { /* private window */ } const r = $('vol'); if (r) { r.value = String(Math.round(sound.volume * 100)); $('volN').textContent = r.value + '%'; } }
 if ($('vol')) { if (sound) setVolume(sound.volume); else $('vol').disabled = true; $('vol').addEventListener('input', () => { setVolume(Number($('vol').value) / 100); tell({ cmd: 'volume', v: sound.volume }); }); }
+// ---------- Zeya tells the story (ZW-066). One telling is one lap of the journey from its start, her nine lines falling at the places.
+// The page in OBS is where she is heard; a page with controls that is linked to OBS runs the story along in silence.
+const keepN = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : Number(v) || 0; } catch { return d; } };
+let every = q.has('tell') ? Number(q.get('tell')) || 0 : keepN('world-tell-every', 0), quiet = 0;   // minutes between tellings by itself; 0 = only when asked
+voice = SHOT ? null : createVoice({ beats: cine.beats, total: cine.storyLength, volume: () => (sound ? sound.volume : 0.8), duck: (k) => sound?.duck(k), onChange: () => markZeya() });
+function markZeya() { const b = $('zeya'); if (!b || !voice) return; b.classList.toggle('on', voice.telling); b.textContent = voice.telling ? 'Stop Zeya' : 'Tell the story'; if (voice.failed && $('obsStatus')) $('obsStatus').textContent = 'Zeya could not speak here: ' + voice.failed; }
+function tellStory(silent = false) { if (!voice) return; quiet = 0; voice.begin({ silent });
+  // back to the start of the road: straight there if the story is running (through the dark between two shots), by a flight if a place is showing
+  if (dir.mode === 'story') dir.storyAt = cine.storyLength - 0.3; else { dir.key = null; dir.storyAt = 0; fly(cine.story(0), () => { dir.mode = 'story'; }); mark(); } }
+function hushZeya() { voice?.stop(); quiet = 0; }
+function setEvery(min) { every = Math.max(0, Number(min) || 0); quiet = 0; try { localStorage.setItem('world-tell-every', String(every)); } catch { /* private window */ } if ($('every')) $('every').value = String(every); }
+const linked = () => !!(host?.connected?.() || obs);
+if ($('zeya')) $('zeya').addEventListener('click', () => { if (voice?.telling) { hushZeya(); tell({ cmd: 'hush' }); } else { tellStory(linked()); tell({ cmd: 'tell' }); } });
+if ($('every')) { $('every').value = String(every); $('every').addEventListener('change', () => { setEvery($('every').value); tell({ cmd: 'every', min: every }); }); }
+window.worldTell = tellStory; window.worldHush = hushZeya;
 // the control room has just put this scene on the stream: tell it the sound's state, so that OBS starts as this page is set
-addEventListener('zeusShown', () => { if (sound) { tell({ cmd: 'volume', v: sound.volume }); tell({ cmd: 'sound', on: sound.on }); } });
+addEventListener('zeusShown', () => { if (sound) { tell({ cmd: 'volume', v: sound.volume }); tell({ cmd: 'sound', on: sound.on }); } tell({ cmd: 'every', min: every }); });
 if (sound && (q.get('ui') === '0' || q.get('sound') === '1')) setSound(true);
 window.worldGo = go; window.worldStory = backToStory; window.worldLight = setAir; window.worldSound = setSound;
 // ---------- the remote (phase 4). A page without controls (a browser source in OBS) does what it is told: by OBS itself (an event OBS
 // hands to every browser source) or by another tab of the same browser. The page with controls is the remote: once connected to OBS on
 // this computer, Story and the place buttons steer the world in OBS as well as here.
-const chan = 'BroadcastChannel' in window ? new BroadcastChannel('zeus-world') : null, obey = (m) => { if (!m || typeof m !== 'object') return; if (m.cmd === 'go') go(m.key); else if (m.cmd === 'story') backToStory(); else if (m.cmd === 'air') setAir(m.key); else if (m.cmd === 'bolt') air.strike(); else if (m.cmd === 'sound') setSound(!!m.on); else if (m.cmd === 'volume') setVolume(m.v); };
+const chan = 'BroadcastChannel' in window ? new BroadcastChannel('zeus-world') : null, obey = (m) => { if (!m || typeof m !== 'object') return; if (m.cmd === 'go') go(m.key); else if (m.cmd === 'story') backToStory(); else if (m.cmd === 'air') setAir(m.key); else if (m.cmd === 'bolt') air.strike(); else if (m.cmd === 'sound') setSound(!!m.on); else if (m.cmd === 'volume') setVolume(m.v); else if (m.cmd === 'tell') tellStory(); else if (m.cmd === 'hush') hushZeya(); else if (m.cmd === 'every') setEvery(m.min); };
 const fresh = onceOnly(); addEventListener('zeusWorld', (e) => { if (fresh(e.detail)) obey(e.detail); }); if (chan && q.get('ui') === '0') chan.onmessage = (e) => obey(e.data); sceneReady('world');
-let obs = null; const tell = (m) => { if (q.get('ui') === '0' || SHOT) return; chan?.postMessage(m); const via = host || obs; if (via) via.emit('zeusWorld', m).then(() => { $('obsStatus').textContent = m.cmd === 'go' ? `OBS: flying to ${cine.places[m.key].name[0]}` : m.cmd === 'air' ? `OBS: ${AIR[m.key].name.toLowerCase()}` : m.cmd === 'bolt' ? 'OBS: lightning' : m.cmd === 'sound' ? `OBS: sound ${m.on ? 'on' : 'off'}` : m.cmd === 'volume' ? `OBS: volume ${Math.round(m.v * 100)}%` : 'OBS: back to the story'; }).catch((e) => { $('obsStatus').textContent = 'OBS: ' + e.message; }); };
+let obs = null; const tell = (m) => { if (q.get('ui') === '0' || SHOT) return; chan?.postMessage(m); const via = host || obs; if (via) via.emit('zeusWorld', m).then(() => { $('obsStatus').textContent = m.cmd === 'go' ? `OBS: flying to ${cine.places[m.key].name[0]}` : m.cmd === 'air' ? `OBS: ${AIR[m.key].name.toLowerCase()}` : m.cmd === 'bolt' ? 'OBS: lightning' : m.cmd === 'sound' ? `OBS: sound ${m.on ? 'on' : 'off'}` : m.cmd === 'volume' ? `OBS: volume ${Math.round(m.v * 100)}%` : m.cmd === 'tell' ? 'OBS: Zeya is telling the story' : m.cmd === 'hush' ? 'OBS: Zeya stopped' : m.cmd === 'every' ? (m.min ? `OBS: Zeya tells it every ${m.min} minutes` : 'OBS: Zeya speaks only when asked') : 'OBS: back to the story'; }).catch((e) => { $('obsStatus').textContent = 'OBS: ' + e.message; }); };
 if (host && !document.body.classList.contains('plain')) { $('obsPass').parentElement.style.display = $('obsConnect').style.display = 'none'; $('obsStatus').textContent = 'OBS is connected from the bar at the top'; }
 else if (!document.body.classList.contains('plain')) { const keep = { get: () => { try { return localStorage.getItem('world-obspass'); } catch { return null; } }, set: (v) => { try { localStorage.setItem('world-obspass', v); } catch { /* private window */ } } }; $('obsPass').value = keep.get() || '';
   // if OBS drops the connection (it does whenever its WebSocket settings are applied, or OBS restarts), the page says why and joins again by itself
@@ -92,6 +109,7 @@ function apply(pose, t) { const k = pose.shake || 0; camera.position.set(pose.p[
 let lastT = 0;
 function step(t) { const dt = Math.min(0.1, Math.max(0, t - lastT)); lastT = t; dir.clock += dt;
   if (dir.mode === 'story') { dir.storyAt += dt; dir.pose = cine.story(dir.storyAt); }
+  voice?.update(dir.storyAt, dir.mode === 'story'); if (voice && every > 0 && !voice.telling && !SHOT && (quiet += dt) > every * 60) tellStory();
   else if (dir.mode === 'place') dir.pose = cine.place(dir.key, dir.clock);
   else { const u = Math.min(1, dir.clock / dir.sec); dir.pose = cine.flight(dir.from, dir.to, u); if (u >= 1) { const f = dir.then; dir.then = null; f && f(); } }
   apply(dir.pose, t); people?.subject(dir.mode === 'story' ? dir.pose.subject || null : null); people?.update(t, dt, camera.position); sound?.update(camera.position, dt); }
@@ -99,7 +117,7 @@ let frameNo = 0;
 function frame(t) { for (const f of tickers) f(t); frameNo++; aimSun(); sun.shadow.needsUpdate = true; const nx = upcoming(); land.update(camera.position, false, nx ? { x: nx.p[0], y: nx.p[1], z: nx.p[2] } : null); trees.update(camera.position); animals?.update(camera.position); built.update(camera.position, focus); renderer.render(scene, camera);
   if (q.get('debug') === '1') { const s = land.stats(), i = renderer.info.render; $('dbg').style.display = 'block'; $('dbg').textContent = `${dir.mode}${dir.key ? ' ' + dir.key : ''}  shot ${dir.pose?.beat ?? '-'}  squares ${s.squares}/${s.wanted}  trees ${s.trees} (${s.inFull} full, ${s.inFar} close)  calls ${i.calls}  triangles ${(i.triangles / 1e6).toFixed(2)}M  fps ${fps.toFixed(0)}`; } }
 let fps = 0;
-window.__world = { air, sound, renderer, scene, camera, land, built, cine, dir, people, tickers, heightAt, places, city, go, backToStory };
+window.__world = { air, sound, voice, renderer, scene, camera, land, built, cine, dir, people, tickers, heightAt, places, city, go, backToStory };
 
 if (SHOT) { // one still: a story shot, a place, or a chosen camera
   let pose; if (q.get('cam')) { const c = q.get('cam').split(',').map(Number); pose = { p: c.slice(0, 3), t: c.slice(3, 6), fov: Number(q.get('fov')) || 40, roll: 0, shake: 0 }; }

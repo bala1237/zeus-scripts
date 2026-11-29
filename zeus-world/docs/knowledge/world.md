@@ -247,3 +247,14 @@ A story line whose anchor is not on the road uses `at(x, z)` in `cinecam.js` (a 
 ## Volume (ZW-065)
 
 `sound.setVolume(0..1)` in `worldsound.js` eases the master level (every layer and the thunder pass through it). The page's slider calls it, keeps the value in `localStorage` (`world-vol`) and sends `{ cmd: 'volume', v }` on the remote; the page in OBS keeps it too, so it survives a restart. `?vol=0.5` in the address wins over the remembered value. In OBS the source needs "Control audio via OBS" ticked for the sound to reach the mixer; OBS's own fader then works on top of this one.
+
+## Zeya tells the story (ZW-066)
+
+- **The words** are in `docs/NARRATION-DRAFT.md`; the recordings are `assets/review/public/zeya/journey/01-riverbend.mp3` to `09-sanctuary.mp3` (ElevenLabs, voice "Zeya - option a", id `s7ugItAmclb7mUrC0kmu`, model `eleven_v3`, stability 0.5; 612 credits for all nine; the cost of each clip comes back in the reply's `character-cost` header).
+- **The player** is `worldvoice.js`. Each line belongs to a titled shot of the story (matched by the title's first line, so the story can be reordered) and starts a set number of seconds into it (`LINES`). Change a number there to move a line against its picture. A telling is one lap: it begins when the story's clock passes its start and ends when it comes round again.
+- **Starting one** (`tellStory` in `world.js`): the story's clock is set just before its end, so the picture goes through the dark between two shots and opens on the road; from a place, the camera flies to the start instead. Choosing a place stops her.
+- **The world's sound dips** to 30% under her (`sound.duck`) and returns when a line ends. Her loudness follows the Volume slider.
+- **Heard once.** On a page with controls that is linked to OBS (the control room, or the page's own remote), the telling runs silently and she is heard in OBS. Not linked, she is heard on the page.
+- **By herself:** `every` minutes, kept in `localStorage` (`world-tell-every`), `?tell=20` in the address, and `{ cmd: 'every', min }` on the remote. The picture in OBS keeps its own count, so it works with the control room closed. Starts at 0 (only when asked).
+- **Remote:** `{ cmd: 'tell' }`, `{ cmd: 'hush' }`. From outside: `window.worldTell()`, `window.worldHush()`.
+- **Testing on a machine without a graphics card:** the story's clock advances at most 0.1 s a frame, so at one or two frames a second her first line is minutes away. Drive `__world.voice.update(t, true)` by hand, as `livetest.mjs` does.

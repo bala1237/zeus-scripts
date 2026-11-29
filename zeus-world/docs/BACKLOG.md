@@ -76,7 +76,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-063 | Bug | Liquid Sky has lost its colour: grey in the control room and in OBS | High (proposed) | Fix shipped 27 Nov 2026; colour confirmed in a still, waiting for the owner | 27 Nov 2026, owner |
 | ZW-064 | Bug | The battle shows no soldiers | High (proposed) | Works again for the owner 27 Nov 2026 after he checked again; no code changed, cause not found | 27 Nov 2026, owner |
 | ZW-065 | Enhancement | Open world: a volume control | Medium (proposed) | Shipped 28 Nov 2026; waiting for the owner's ear | 28 Nov 2026, owner |
-| ZW-066 | Enhancement | Zeya's lines for the open world's journey | Medium (proposed) | Draft 2 recorded 29 Nov 2026 (nine clips, 612 ElevenLabs credits); waiting for the owner's ear. Not yet played in the world | 29 Nov 2026, owner |
+| ZW-066 | Enhancement | Zeya's lines for the open world's journey | Medium (proposed) | Recorded and built into the world 29 Nov 2026 (nine clips, 612 ElevenLabs credits; a Tell the story button); waiting for the owner's eye and ear | 29 Nov 2026, owner |
 
 ## Closed
 
@@ -767,3 +767,5 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Lengths:** 10.6, 9.4, 14.4, 3.2, 12.9, 7.6, 15.8, 7.3 and 6.0 seconds. Each fits its place's time on screen (23, 17, 30, 9, 27, 9, 28, 10, 11 seconds).
 - **Not checked:** how it sounds. Sound cannot be heard on the build machine; the held silences written as "…" came out short. Waiting for his ear.
 - **Not built:** playing the clips in the world (the "Tell the story" button, the timing to the shots, the world's sound dipping under her).
+- **Owner, 29 Nov 2026:** "build it into the world and lemme check". **Built:** a **Tell the story** button on the world's controls (beside Sound and Volume). The journey goes back to the start of the road and Zeya's nine lines fall at their places over one lap; the world's sound drops under her and comes back. Press again ("Stop Zeya") to stop her. "by herself" sets her to tell it every 10, 20 or 30 minutes; it starts at "only when asked". From the control room she is heard in OBS and the control room's copy runs along in silence. The Volume slider sets her too.
+- **Checked:** the button reaches a stand-in for OBS; her first line starts as the story reaches Riverbend; all nine fire in one lap and the telling ends when the lap does; Stop stops her. **Not checked:** how she sounds, and whether each line meets its picture: the start of each line within its place was set by arithmetic from the clips' lengths (the Falls line and "Olympus" are meant to land on their cuts). Waiting for his eye and ear.

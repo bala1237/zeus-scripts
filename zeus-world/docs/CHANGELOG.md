@@ -2,6 +2,10 @@
 
 What changed, when and why. Newest first. One entry per piece of work, in plain language, with the backlog number where there is one. The commit history has the line-by-line detail.
 
+## 29 Nov 2026
+
+- **Zeya tells the story of the journey (ZW-066).** A Tell the story button on the open world: the journey starts again from the road and Zeya says, in nine lines over one lap, what Zeus World is and how to take a place in it. The world's sound drops under her. She can also tell it by herself every 10, 20 or 30 minutes. Works in OBS from the control room.
+
 ## 28 Nov 2026
 
 - **Open world: volume control (ZW-065).** A Volume slider beside the Sound button. It also sets the volume in OBS, and is remembered.
