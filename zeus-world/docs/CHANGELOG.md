@@ -4,6 +4,8 @@ What changed, when and why. Newest first. One entry per piece of work, in plain 
 
 ## 29 Nov 2026
 
+- **Water and waterfall remade (ZW-076).** The river now mirrors the sky, runs one way with lines of foam on the current, and is clear looking down. The sea has natural chop in place of stripes. The waterfall comes down in white strands and pulses with spray, wider at the lip, with a boil of mist at its foot.
+- **Zeya's tour: close shots (ZW-073).** At Riverbend, the mill and the ford the camera now moves in on the thing she is talking about. The other places follow as each is checked.
 - **Zeya's tour (ZW-072).** Tell the story is now a guided tour of fourteen places, about twenty minutes before it repeats, and it runs until stopped. She talks each place through, homes and stalls and all, and between places says how people earn a part in the world: speak, tap, stand behind it, earn a plot, build, grow. The camera waits for her at each place, so her words fit the picture.
 - **Heard in one place (ZW-070).** Connected to OBS, the control room is silent and OBS plays the world's sound and Zeya; a "Hear it here too" box brings the browser's sound back.
 - **Open world no longer black (ZW-067).** Adding Zeya's narration broke the camera's code and the world drew nothing, in the browser and in OBS. Fixed the same day; the tests now catch a page that throws errors.

@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-076.**
+- **Next number: ZW-077.**
 
 ## Open
 
@@ -86,6 +86,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-073 | Enhancement | Zeya's tour: a close shot on each thing as she speaks of it, with camera movement | High | In progress 29 Nov 2026 | 29 Nov 2026, owner |
 | ZW-074 | Enhancement | Show how a plot is built and grows: stages, luxury items, furniture, a tour inside the home | High | Planned, waiting for the owner's choices; nothing built | 29 Nov 2026, owner |
 | ZW-075 | Brainstorm | The game loop: Bolts, community buildings and the Top 20, statues, the catalogue, Super Fans and passports, Kings and Queens, and how the stream's details reach the world | High | Decided by the owner 29 Nov 2026 (`GAME-LOOP.md`, section 6). Building to follow in the order of section 8; nothing built yet | 29 Nov 2026, owner |
+| ZW-076 | Bug | The water does not look real or flowing; the waterfall the same | High | Fix shipped 29 Nov 2026, judged on stills; movement waits for the owner | 29 Nov 2026, owner |
 
 ## Closed
 
@@ -856,3 +857,21 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Flagged to him:** statues for top supporters and a royal quarter rank people by support, which the constitution forbids (principles 1 and 5). His to overrule; if so, change it in writing.
 - **Nothing built.**
 - **The owner's seven answers, 29 Nov 2026:** statues at 10k for everyone who passes it that day; the Top 20 over seven days; TikTok's Super Fan; Kings and Queens at one item of 30k or more, or 50k in a day; his app is the ledger; Bolts are spent; and on the constitution, "support is what makes the stream successful and business runs on making money but also provide value". Recorded in `DECISIONS.md`, `GAME-LOOP.md` and as a dated note at the head of `CONSTITUTION.md`.
+
+### ZW-076: The water and the waterfall do not look real
+
+- **Reported:** 29 Nov 2026, by the owner: "Water doesn't look real and flowing. I have seen great water that looks real. Same with waterfall."
+- **Seen in stills before changing anything:** the river was a dark navy sheet with rings and cells on it, like jelly; the sea had regular stripes; the waterfall was a thin, even, pale blue strip like a ribbon of paper.
+- **Causes found:**
+  1. The ripple picture was six plain cosine waves. Six waves interfere into rings and cells; real water is hundreds of waves.
+  2. The river's three layers of ripples moved three different ways, so nothing went downstream.
+  3. The water was shaded half as a metal, which tints what it mirrors with its own colour: a sky seen in it came out navy.
+  4. The fall was one even field of streaks at one speed.
+- **Changed:**
+  1. The ripple picture is built from fifty-two waves of many lengths and directions, with sharpened crests.
+  2. All of the river's layers travel downstream, at three speeds, drawn out along the current; thin lines of foam ride the middle of the stream.
+  3. Water is no longer shaded as a metal: it has its own deep colour looking down and mirrors the sky towards the horizon. Looking straight down into the river it is clear; across it, a mirror.
+  4. The fall comes down in thick white strands with thinner blue-grey water between, in pulses, with spray on it and ragged edges; it is nearly twice as wide where it goes over; there is more mist and a quick white boil at the foot.
+- **Checked:** stills of the falls, the ford, the mill and the coast, before and after.
+- **Not checked:** the movement, which is half of what was asked for. Stills cannot show whether it flows. The owner's eye on the preview.
+- **Known to remain:** the river runs in a steep-sided trench that reads as a canal; that is the ground's shape, not the water.

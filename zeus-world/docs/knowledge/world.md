@@ -218,6 +218,20 @@ The owner measured 35 frames a second at the low end of the story and 32 to 35 a
 - **The river ribbon** is resampled to a point every 9 m on a curve through the river's points, three points across, with normals straight up and given tangents. Its material takes `banks = true`: an attribute `across` (0 at a bank, 1 in midstream) makes the shallows pale and half clear and puts drifting flecks of foam there.
 - **The sea shore** is done in the ground's shader, since the sea is one flat sheet that knows nothing of the shore: ground within about 0.6 m above sea level is darkened as wet sand, and a band of white follows a height that rises and falls with time and place (`lap`). Bright sand hides foam drawn on it; the wet band under it is what makes it show. A steep shore makes the band very thin.
 
+## Water, second making (ZW-076)
+
+The owner: "Water doesn't look real and flowing." What was learned, in `worldland.js`:
+
+- **The ripple picture needs many waves.** Six cosines make rings and cells (jelly). Fifty-two waves with whole numbers of crests across the picture (so it still tiles), amplitudes falling with their fineness, crests sharpened (`c + 0.35 c |c|`), read as water. Built once at load, 256 square.
+- **Water is not a metal.** With `metalness` above zero the mirror image is tinted by the water's own colour. At 0, with low roughness (river 0.08, sea 0.09), the material's own physics gives a dark body colour looking down and the sky towards the horizon.
+- **A river goes one way.** The three ripple layers all move downstream (`flow`), at 0.55, 1 and 1.7 times the speed, and each is squeezed along the stream (its uv scaled about 2.4 times less along than across) so that features are long in the direction of flow. Three layers going three ways is a pond.
+- **Strength.** The river's `normalScale` is 0.3. At 0.55 it was a choppy lake.
+- **Clear looking down.** In the river's shader the opacity falls to 62% where the view is straight down and rises to full along the surface.
+- **Current lines:** long thin streaks of pale foam in midstream, from the same picture sampled very stretched (2.9 across, 0.16 along).
+- **The fall** (`fallMat`): density is thick strands (`ropes`, slow across) plus threads pushed about by them (`veil`) plus spray (`fine`), all times a slow `pulse`; colour goes blue-grey, pale, white with density; the edges are ragged by a noise down each side. The sheet is 1.9 times the river's width where it is steepest.
+- **Mist:** forty puffs; every third is "low", a quick thick boil that stays within nine metres of the foot.
+- **A slip to avoid:** a `//` comment added after a statement that shared its line with the closing `});` commented the closing out. The page then would not load at all (a 500 from the review server, "invalid JS syntax" from the build). `node --check` on a copy named `.mjs` finds such things in a second.
+
 ## Trees close up (ZW-054 item 3)
 
 Two causes made near crowns look like broken glass, and both are fixed in `worldtrees.js`:
