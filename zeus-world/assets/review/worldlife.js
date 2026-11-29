@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { river } from './worldgen.js';
+import { river, falls } from './worldgen.js';
 
 export async function createLife({ scene, built, places, heightAt, tickers, camera = null }) {
   const time = { value: 0 }, spots = built.spots, UP = new THREE.Vector3(0, 1, 0);
@@ -35,7 +35,7 @@ export async function createLife({ scene, built, places, heightAt, tickers, came
   // forty metres or so, wet and dark at the waterline; behind each a wake of foam is drawn out downstream, and round each a collar of
   // white where the water piles against it. Kept clear of the ford, the mill, the jetty and the boats.
   { const RV = river(), down = RV[0][3] >= RV[RV.length - 1][3] ? 1 : -1; let sd = 61; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-    const keep = [[places.ford.x, places.ford.z, 46]]; for (const k of ['mill', 'jetty', 'harbour']) if (spots[k]) keep.push([spots[k].x, spots[k].z, k === 'harbour' ? 160 : 34]); for (const g of boats) for (const b of g.list) keep.push([b[0], b[2], 16]);
+    const keep = [[places.ford.x, places.ford.z, 46]]; for (const k of ['mill', 'jetty', 'harbour']) if (spots[k]) keep.push([spots[k].x, spots[k].z, k === 'harbour' ? 160 : 34]); for (const g of boats) for (const b of g.list) keep.push([b[0], b[2], 16]); { const F = falls(); keep.push([F.x + F.fx * F.len / 2, F.z + F.fz * F.len / 2, F.len * 0.75 + 20]); } /* nor in the pool of the falls, which is still water with its own boulders */
     const list = []; for (let i = 0; i < RV.length - 1; i++) { const a = RV[i], b = RV[i + 1], dx = b[0] - a[0], dz = b[1] - a[1], l = Math.hypot(dx, dz) || 1; if (Math.abs(a[3] - b[3]) / l > 0.03 || a[3] < 0.6) continue;   /* not on the falls and rapids, which have their own white water, nor in the tidal mouth */
       const n = Math.floor(l / 40); for (let k = 0; k < n; k++) { const u = (k + 0.2 + r() * 0.6) / n, cluster = 1 + Math.floor(r() * 2.4), ac0 = (r() * 2 - 1) * 0.7; for (let c = 0; c < cluster; c++) { const ac = Math.max(-0.85, Math.min(0.85, ac0 + (r() - 0.5) * 0.35)), w = (a[2] + (b[2] - a[2]) * u) * 0.8, uu = u + (r() - 0.5) * 4 / l, x = a[0] + dx * uu - dz / l * w * ac, z = a[1] + dz * uu + dx / l * w * ac;
           if (keep.some(([kx, kz, kr]) => Math.hypot(x - kx, z - kz) < kr)) continue; list.push({ x, z, y: a[3] + (b[3] - a[3]) * uu, fx: dx / l * down, fz: dz / l * down, size: (c ? 0.5 : 0.8) + r() * (c ? 0.6 : 1.3), turn: r() * 6.28 }); } } }

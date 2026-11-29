@@ -2,7 +2,7 @@
 // In: { id, x, z, size, cells, trees }  (x, z is the tile's corner; trees is how thickly to plant: 1 full, 0 none)
 // Out: { id, pos, nor, col, idx, treeA, treeB, grass, rocks, minY, maxY }  ground mesh with a skirt round its edge; two lists of trees [x, y, z, size, turn, shade];
 //      grass tufts [x, y, z, size, turn, shade] on the finest tiles only; rocks [x, y, z, size, turn, shade]
-import { heightAt, forestAt, groundAt, surfaceAt, riverNear, places } from './worldgen.js';
+import { heightAt, forestAt, groundAt, surfaceAt, riverNear, wetAt, places } from './worldgen.js';
 const hash = (x, z, k) => { let h = Math.imul(x | 0, 374761393) ^ Math.imul(z | 0, 668265263) ^ Math.imul(k | 0, 2147483647); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 self.onmessage = (e) => { const { id, x, z, size, cells, trees } = e.data, n = cells + 1, step = size / cells, H = new Float32Array((n + 2) * (n + 2));
   // heights one row beyond the tile on every side, so that the lighting matches the neighbouring tiles exactly
@@ -22,7 +22,7 @@ self.onmessage = (e) => { const { id, x, z, size, cells, trees } = e.data, n = c
   const A = [], B = []; if (trees > 0) { const plot = trees >= 1 ? 7.4 : trees >= 0.5 ? 8.4 : 13, i0 = Math.ceil(x / plot), j0 = Math.ceil(z / plot);
     for (let j = j0; j * plot < z + size; j++) for (let i = i0; i * plot < x + size; i++) { const px = (i + hash(i, j, 1) * 0.9) * plot, pz = (j + hash(i, j, 2) * 0.9) * plot, h = heightAt(px, pz); if (h < 1.6) continue; const f = forestAt(px, pz, h);
       // a few lone trees stand in open country too, away from the water
-      const lone = f < 0.05 && h > 5 && hash(i, j, 7) < 0.012 && riverNear(px, pz).d > 30; if (hash(i, j, 3) > f * 1.05 && !lone) continue;
+      const lone = f < 0.05 && h > 5 && hash(i, j, 7) < 0.012 && riverNear(px, pz).d > 30 && !wetAt(px, pz); if (hash(i, j, 3) > f * 1.05 && !lone) continue;
       const pine = hash(i, j, 4) < 0.16 + 0.55 * Math.min(1, Math.max(0, (h - 110) / 180)) + (lone ? 0.25 : 0), s = (0.72 + 0.5 * hash(i, j, 5)) * (lone ? 1.1 : 1); (pine ? B : A).push(px, h - 0.15, pz, s, hash(i, j, 6) * 6.283, 0.78 + 0.44 * hash(i, j, 8)); } }
   // grass and flowers: only on the finest tiles, which are the ones under the camera. Thick in meadows, thin under trees, none on rock, sand or road.
   const G = [], K = []; if (e.data.grass) { const plot = 1.15, i0 = Math.ceil(x / plot), j0 = Math.ceil(z / plot);

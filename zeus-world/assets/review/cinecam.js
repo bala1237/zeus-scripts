@@ -9,6 +9,8 @@
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t, ease = (k) => k * k * (3 - 2 * k), easeOut = (k) => 1 - (1 - k) ** 3;
 const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], lerp = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
 
+import { falls } from './worldgen.js';
+
 export function createCine({ heightAt, road, riverPath, places }) {
   // a line through the land, measured, so that a point any distance along it can be asked for
   // The road and the river arrive as rows of points joined by straight pieces. A camera flying along straight pieces changes heading at
@@ -64,6 +66,7 @@ export function createCine({ heightAt, road, riverPath, places }) {
 
   // ---------- the story: a newcomer's road from the village to the city, told in chapters. Each line is one shot.
   // s is how far along the road the shot stands (in metres from the village); the road is about 1.7 km.
+  const FW = falls(), fw = (u, v) => [FW.x + FW.fx * u + FW.nx * v, 0, FW.z + FW.fz * u + FW.nz * v], down = Math.atan2(FW.fz, FW.fx);
   const P = places, T = R.total, F = P.falls, fallsA = { p: [F.x + 150, 0, F.z + 150], d: [-0.7, 0, -0.7], s: 0 }, vill = anchor(P.village.x, P.village.z), cityA = { p: [P.city.x, 0, P.city.z], d: [1, 0, 0], s: T };
   const at = (x, z) => ({ p: [x, 0, z], d: [1, 0, 0], s: 0 }); // a place off the road, for a shot that goes round it
   const STORY = [
@@ -99,8 +102,11 @@ export function createCine({ heightAt, road, riverPath, places }) {
     village: { name: ['Riverbend', 'the village on the river'], shots: [{ shot: 'orbit', a: vill, sec: 12, o: { r: 110, h: 34, sweep: 1.0, th: 3 } }, { shot: 'hand', a: onRoad(20), sec: 8, o: { at: [P.village.x, 0, P.village.z], th: 3 } }, { shot: 'rise', a: vill, sec: 10, o: { r0: 40, r1: 160, h1: 130 } }] },
     ford: { name: ['The Old Ford', ''], shots: [{ shot: 'skim', a: anc(P.ford), sec: 9, o: { from: -300, dist: 320 } }, { shot: 'orbit', a: anc(P.ford), sec: 11, o: { r: 90, h: 26, sweep: 0.9, th: 2 } }, { shot: 'top', a: anc(P.ford), sec: 9, o: {} }] },
     crest: { name: ['First Sight Hill', 'the first sight of the city'], shots: [{ shot: 'crane', a: onRoad(R.nearest(P.crest.x, P.crest.z) - 6), sec: 11, o: { h1: 34, far: 560, th: 16 } }, { shot: 'long', a: cityA, sec: 8, o: { from: [P.crest.x, 0, P.crest.z], h: 8, th: 14, fov0: 13, fov1: 10 } }] },
-    falls: { name: ['The Falls of Zeus', 'where the river leaves the high country'], shots: [{ shot: 'orbit', a: { p: [F.x, 0, F.z], d: [1, 0, 0], s: 0 }, sec: 13, o: { r0: 330, r1: 230, h0: 20, h1: 70, from: 0.25, sweep: 0.75, th: -30, fov: 38 }, min: 6 },
-      { shot: 'skim', a: { p: [F.x, 0, F.z], d: [1, 0, 0], s: 0 }, sec: 9, o: { from: 560, dist: -420, h0: 5, h1: 14, tilt: 52, fov: 58 } }, { shot: 'rise', a: { p: [F.x + 90, 0, F.z + 20], d: [1, 0, 0], s: 0 }, sec: 11, o: { r0: 60, r1: 260, h0: 8, h1: 260, from: 0.2, sweep: 0.6, th: 30 } }] },
+    /* The falls as rebuilt (ZW-081): seen low across the pool, as in the owner's picture. FW is the falls' own frame from worldgen: the middle of the
+       lip, and which way the water goes; `down` is that direction as an angle, so 'from: down' puts the camera straight out in front of the wall. */
+    falls: { name: ['The Falls of Zeus', 'where the river leaves the high country'], shots: [{ shot: 'orbit', a: { p: fw(8, 0), d: [1, 0, 0], s: 0 }, sec: 14, o: { r0: 84, r1: 64, h0: 11, h1: 7.5, from: down - 0.42, sweep: 0.75, th: 21, fov: 52 }, min: 2 },
+      { shot: 'orbit', a: { p: fw(5, 8), d: [1, 0, 0], s: 0 }, sec: 11, o: { r0: 50, r1: 42, h0: 8, h1: 12, from: down + 1.0, sweep: -0.55, th: 17, fov: 48 }, min: 2 },
+      { shot: 'rise', a: { p: fw(40, 0), d: [1, 0, 0], s: 0 }, sec: 12, o: { r0: 50, r1: 290, h0: 9, h1: 130, from: down - 0.15, sweep: 0.5, th: 12 }, min: 2 }] },
     city: { name: ['Olympus', 'the city by the sea'], shots: [{ shot: 'orbit', a: cityA, sec: 14, o: { r: 250, h0: 55, h1: 100, from: 2.4, sweep: 1.2, th: 12 } }, { shot: 'track', a: onRoad(T - 60), sec: 8, o: { dist: 18, side: -2.8, ahead: 60, th: 6 } }, { shot: 'rise', a: cityA, sec: 11, o: { r0: 180, r1: 420, h0: 80, h1: 360, from: 3.6, sweep: 0.8, th: 0 } }] },
     coast: { name: ['The Coast', 'the sea road north'], shots: [{ shot: 'orbit', a: { p: [150, 0, -900], d: [0, 0, 1], s: 0 }, sec: 13, o: { r: 300, h0: 30, h1: 80, from: 3.4, sweep: 0.8, th: 0 } }, { shot: 'long', a: cityA, sec: 9, o: { from: [120, 0, -1400], h: 40, th: 20, fov0: 12, fov1: 10 } }] },
     harbour: { name: ['Thalassa', 'the harbour town'], shots: [{ shot: 'orbit', a: anc(P.harbour), sec: 13, o: { r: 150, h0: 30, h1: 60, from: 5.2, sweep: 1.1, th: 3 } }, { shot: 'rise', a: anc(P.harbour), sec: 10, o: { r0: 70, r1: 220, h0: 12, h1: 150, from: 0.4, sweep: 0.7, th: 2 } }, { shot: 'top', a: anc(P.harbour), sec: 8, o: {} }] },

@@ -256,6 +256,31 @@ The owner called the river "frozen" twice after changes that did move it. What w
 - **Rocks** (`worldlife.js`): boulders made in code every forty metres or so, kept clear of the ford, mill, jetty, harbour and boats, each with a wake (a sliding foam picture shown through a V-shaped mask) and a collar.
 - **The fall** is three sheets in one mesh (the attribute `lay`), each further out, with its own pattern and pace; a slow cloud of twenty-six large puffs; and a pool of four flat foam discs, one turning and three opening as rings.
 
+## The Falls of Zeus, rebuilt (ZW-081)
+
+A wide fall of 36 m in seven veils into a calm turquoise pool, after the owner's picture. Stills: `?shot&place=falls&at=3`.
+
+**Where things are.** The falls have their own frame, made in `worldgen.js` (`FALLS`, given to the world by `falls()`): `u` is metres downstream of the lip, `v` metres across; `fx, fz` is the way the water goes and `nx, nz` the way across, so a point is `x + fx*u + nx*v`. Everything at the falls (land, water, plants, boulders, camera) is placed in that frame. `bowlAt(x, z)` gives `u`, `v` and `t`: below 0 in the pool, 0 at the shore, about 1 some 20 m outside it.
+
+**The land (`worldgen.js`).**
+- `levels()` finds the old steepest drop (the cliff's edge, `iOut`), takes the lip four river points upstream (`iLip`, about 100 m), and sets the points between to the pool's level (lip's level less 36). So the river's levels read: high, pool, then down the cliff as before.
+- `waterLevelAlong(along, carve)`: the level steps at the lip (it does not slope across the 22 m between two river points). With `carve` the pool counts as high ground. **This matters:** the river cuts a valley 260 m wide towards its level; with the pool's true level the whole plateau round it was dished out and there was no wall.
+- `height()` then shapes, in order: the shelf above the lip (the river spreads from its own width to 62 m either side over 55 m, under 0.8 m of water, with the lip left standing proud between the veils); the pool's floor; the wall (36 m in about 3 m at the lip, in about 17 m at the sides); and a rim of rock where the land outside is lower than the pool (the cliff's edge), with a gap for the river.
+- The pool is on a shelf at the cliff top and not at the cliff's foot because the cliff is 150 m high: a 36 m fall at the bottom would have meant cutting a ravine 110 m deep back through the plateau, through the High Sanctuary. The Sanctuary is 80 m upstream of the lip and 48 m to the side, untouched.
+- `wet()` (pool and shelf): no forest, no lone trees (`worldworker.js` asks `wetAt`). The pool's bed is coloured pale stone, which also keeps grass off it (grass grows only on green ground). The wall is tinted moss green in patches and given less of the rock surface.
+
+**The water (`worldland.js`, after the river).**
+- The river's ribbon is left out from 50 m above the lip to the pool's outlet; the old white sheet is switched off there.
+- The shelf and the pool are flat sheets using `water()` in its calm (sea) form. The pool's colour is given point by point (`vertexColors`, four numbers a point so that the shore is clearer than the middle): no picture needed.
+- The veils: one strip each, two sheets deep, following the curve of falling water (level at the lip, then down as the square of the distance). They use a copy of the white-water material with `VEIL` defined, which makes them lace. **A copy of a `ShaderMaterial` copies its numbers:** the clock (`uT`) and the day's brightness (`uDim`) have to be pointed back at the shared ones, or the copy stands still.
+- **The white water's pattern travels towards larger values of its second texture number.** So that number must grow downstream and downhill. On the cliff and the rapids it grew upstream from ZW-076 until this was found: the water ran uphill, and nobody could see it in stills.
+- `THREE.MathUtils.smoothstep(x, min, max)` gives nonsense if `min` is larger than `max` (unlike this project's own `smooth(a, b, v)`, which may be given either way round). The pool first came out white for that reason.
+- Boulders are made here (lumpy balls, grey, darker at the waterline) because the catalogue's rock models are brown.
+
+**The planting (`worldplaces.js`).** A catalogue bush is a small tree on a disc of earth, about a metre across. On the wall they are used three to five times that size and set into the ground by a third to a half of their size, so only the green shows. From across the pool, oleander (red flowers on green) and broom (yellow) blur to brown, so the wall is nearly all myrtle and fern; oleander is kept for the shore.
+
+**Not there:** the blossom tree and water lilies of the owner's picture (no models).
+
 ## A river seen to flow, and its fish (ZW-079)
 
 - **Ripples do not show flow.** They only change how light glances off the water, and far water has them flattened (ZW-077). Flow is shown by what the water carries: in the river's shader (`worldland.js`), bands of lighter and darker water (the ripple picture sampled 0.55 across by 0.045 along, sliding at 0.55 of the current), flecks of foam (two samples, sliding at 1.5 and 1.15), and the current's lines. All are in the water's colour, so they are seen from the air too. Too many flecks and the river is rapids: the threshold is 0.69 to 0.725.

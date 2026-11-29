@@ -91,7 +91,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-078 | Enhancement | The mill wheel turns but the water takes no part in it | Medium (proposed) | Shipped 30 Nov 2026, judged on stills; movement waits for the owner | 30 Nov 2026, owner |
 | ZW-079 | Enhancement | The river should be seen to flow; fish in it, and fish jumping | Medium (proposed) | Shipped 30 Nov 2026, judged on stills; movement waits for the owner | 30 Nov 2026, owner |
 | ZW-080 | Enhancement | River as heavy, fast water; the waterfall after the owner's picture | High | Shipped 30 Nov 2026, judged on stills; movement waits for the owner | 30 Nov 2026, owner |
-| ZW-081 | Enhancement | The waterfall redone completely, after the owner's picture of a wide fall into a turquoise pool | High | In discussion 30 Nov 2026; nothing built | 30 Nov 2026, owner |
+| ZW-081 | Enhancement | The waterfall redone completely, after the owner's picture of a wide fall into a turquoise pool | High | Built 30 Nov 2026; on the preview, waiting for the owner's check | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -942,4 +942,16 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Asked:** 30 Nov 2026, by the owner, after seeing ZW-080's fall, with the first of his four pictures again: "waterfalls needs to be re done comepletely. check this one and lemme know what you think".
 - **The picture:** a wide, low cliff covered in green, with five to seven separate veils of white water of different widths falling into a broad, calm, turquoise pool; grey boulders in the foreground; a branch of pink blossom; pink water lilies.
 - **How it differs from what is built:** ours is one stream down a bare cliff 84 m high, with no pool to speak of. In the picture most of what the eye takes in is the setting (the green cliff, the pool's colour, the rocks and flowers), not the water itself.
-- **In discussion.** Nothing built.
+- **Decided 30 Nov 2026:** the owner said "go ahead, replace the falls" to three proposals: replace the Falls of Zeus (not add a second fall); make it wide and about 36 m high; a calm turquoise pool that becomes fast river again below.
+- **Built 30 Nov 2026:**
+  - **The land.** The river now comes to a lip 100 m back from the edge of the great cliff, falls 36 m into a pool about 100 m long and 136 m wide that lies on a shelf cut into the cliff top, crosses it, and leaves at the cliff's edge, where it goes on down the cliff as white water. So the falls are in two leaps: the wide one into the pool, then the long one down the cliff.
+  - **The water.** Seven veils of different widths over a green wall, each two sheets deep and lacy; a shallow shelf of water above the lip where the river spreads out; the pool pale turquoise at its shore and deeper blue-green in the middle; white where each veil lands; thin low mist.
+  - **The setting.** The wall is mossy green with rock showing in patches. About 500 bushes (myrtle, fern, a little oleander) on the lip, down the face between the veils and up the side walls; oleander in flower by the shore; trees along the top; some 60 grey boulders at the foot of the wall, round the shore and in the pool.
+  - **The camera.** The falls' three shots are new: low across the pool, along the foot of the wall, and a rise that shows both leaps.
+  - **A fault found on the way:** the white water on the cliff and the rapids had been running uphill since ZW-076 (its pattern was laid the wrong way round). Put right.
+- **Checked here:** stills only (the page loads with no errors; pool, veils, wall, planting and boulders seen from the place shot, from above and close up). **Not checked: motion** (the veils falling, the foam and mist), which cannot be seen on this machine. Waiting for the owner on the preview.
+- **Not done, for the owner to decide:**
+  - The pink blossom branch and the water lilies in his picture: there are no such models. They can be made free in Blender (stylised) or by paid generation (to be priced first).
+  - Zeya's first line at the falls still says "Eighty metres, straight down". The fall is now 36 m into the pool and about 110 m more down the cliff. One line to record again (about 80 credits) if he wants it changed.
+  - The close shots for Zeya's lines at the falls are not set (the place shots are used).
+
