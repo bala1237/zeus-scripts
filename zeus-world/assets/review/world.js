@@ -64,11 +64,10 @@ let voice = null;   // Zeya's narration, made further down; named here because t
 function setVolume(v) { if (!sound) return; sound.setVolume(v); voice?.level(); try { localStorage.setItem('world-vol', String(sound.volume)); } catch { /* private window */ } const r = $('vol'); if (r) { r.value = String(Math.round(sound.volume * 100)); $('volN').textContent = r.value + '%'; } }
 if ($('vol')) { if (sound) setVolume(sound.volume); else $('vol').disabled = true; $('vol').addEventListener('input', () => { setVolume(Number($('vol').value) / 100); tell({ cmd: 'volume', v: sound.volume }); }); }
 // ---------- Zeya tells the story (ZW-066). One telling is one lap of the journey from its start, her nine lines falling at the places.
-// The page in OBS is where she is heard. A page with controls that is linked to OBS lets her be heard too when its own Sound is on
-// (the world's sound plays in both places then, and a voice missing from one of them reads as broken); with Sound off it runs along in silence.
+// The page in OBS is where she is heard. A page with controls that is linked to OBS is silent unless "Hear it here too" is ticked (see audible()).
 const keepN = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : Number(v) || 0; } catch { return d; } };
 let every = q.has('tell') ? Number(q.get('tell')) || 0 : keepN('world-tell-every', 0), quiet = 0;   // minutes between tellings by itself; 0 = only when asked
-voice = SHOT ? null : createVoice({ beats: cine.beats, total: cine.storyLength, volume: () => (sound ? sound.volume : 0.8), duck: (k) => sound?.duck(k), onChange: () => markZeya() });
+voice = SHOT ? null : createVoice({ beats: cine.beats, total: cine.storyLength, volume: () => (audible() ? (sound ? sound.volume : 0.8) : 0), duck: (k) => sound?.duck(k), onChange: () => markZeya() });
 function markZeya() { const b = $('zeya'); if (!b || !voice) return; b.classList.toggle('on', voice.telling); b.textContent = voice.telling ? 'Stop Zeya' : 'Tell the story'; if (voice.failed && $('obsStatus')) $('obsStatus').textContent = 'Zeya could not speak here: ' + voice.failed; }
 function tellStory(silent = false) { if (!voice) return; quiet = 0; voice.begin({ silent });
   // back to the start of the road: straight there if the story is running (through the dark between two shots), by a flight if a place is showing
@@ -76,7 +75,13 @@ function tellStory(silent = false) { if (!voice) return; quiet = 0; voice.begin(
 function hushZeya() { voice?.stop(); quiet = 0; }
 function setEvery(min) { every = Math.max(0, Number(min) || 0); quiet = 0; try { localStorage.setItem('world-tell-every', String(every)); } catch { /* private window */ } if ($('every')) $('every').value = String(every); }
 const linked = () => !!(host?.connected?.() || obs);
-if ($('zeya')) $('zeya').addEventListener('click', () => { if (voice?.telling) { hushZeya(); tell({ cmd: 'hush' }); } else { tellStory(linked() && !sound?.on); tell({ cmd: 'tell' }); } });   // linked to OBS she is heard there; here too if this page's Sound is on, as the world's own sound is (ZW-068)
+// Heard in one place (ZW-070). A page with controls that is linked to OBS is silent, world and Zeya both, because OBS is playing the same
+// thing and the two together echo. "Hear it here too" brings this page's sound back. Not linked, the page is always heard.
+let hereToo = (() => { try { return localStorage.getItem('world-here') === '1'; } catch { return false; } })(), wasAudible = null;
+function audible() { return hereToo || !linked(); }
+tickers.push(() => { const a = audible(); if (a === wasAudible) return; wasAudible = a; sound?.mute(!a); voice?.level(); const n = $('hereNote'); if (n) n.textContent = linked() ? (a ? 'heard here and in OBS' : 'heard in OBS only') : ''; });
+if ($('here')) { $('here').checked = hereToo; $('here').addEventListener('change', () => { hereToo = $('here').checked; try { localStorage.setItem('world-here', hereToo ? '1' : '0'); } catch { /* private window */ } }); }
+if ($('zeya')) $('zeya').addEventListener('click', () => { if (voice?.telling) { hushZeya(); tell({ cmd: 'hush' }); } else { tellStory(); tell({ cmd: 'tell' }); } });
 if ($('every')) { $('every').value = String(every); $('every').addEventListener('change', () => { setEvery($('every').value); tell({ cmd: 'every', min: every }); }); }
 window.worldTell = tellStory; window.worldHush = hushZeya;
 // the control room has just put this scene on the stream: tell it the sound's state, so that OBS starts as this page is set
@@ -113,7 +118,7 @@ function step(t) { const dt = Math.min(0.1, Math.max(0, t - lastT)); lastT = t; 
   else if (dir.mode === 'place') dir.pose = cine.place(dir.key, dir.clock);
   else { const u = Math.min(1, dir.clock / dir.sec); dir.pose = cine.flight(dir.from, dir.to, u); if (u >= 1) { const f = dir.then; dir.then = null; f && f(); } }
   // Zeya's lines, and her telling the story by herself. This must come after the three-way choice above, never inside it (ZW-067).
-  voice?.update(dir.storyAt, dir.mode === 'story'); if (voice && every > 0 && !voice.telling && !SHOT) { quiet += dt; if (quiet > every * 60 + (q.get('ui') === '0' ? 20 : 0)) { tellStory(linked() && !sound?.on); tell({ cmd: 'tell' }); } }   // a page with controls starts OBS with it, so the two stay together; the picture alone waits 20 s longer, so that it leads only when no such page is open
+  voice?.update(dir.storyAt, dir.mode === 'story'); if (voice && every > 0 && !voice.telling && !SHOT) { quiet += dt; if (quiet > every * 60 + (q.get('ui') === '0' ? 20 : 0)) { tellStory(); tell({ cmd: 'tell' }); } }   // a page with controls starts OBS with it, so the two stay together; the picture alone waits 20 s longer, so that it leads only when no such page is open
   apply(dir.pose, t); people?.subject(dir.mode === 'story' ? dir.pose.subject || null : null); people?.update(t, dt, camera.position); sound?.update(camera.position, dt); }
 let frameNo = 0;
 function frame(t) { for (const f of tickers) f(t); frameNo++; aimSun(); sun.shadow.needsUpdate = true; const nx = upcoming(); land.update(camera.position, false, nx ? { x: nx.p[0], y: nx.p[1], z: nx.p[2] } : null); trees.update(camera.position); animals?.update(camera.position); built.update(camera.position, focus); renderer.render(scene, camera);

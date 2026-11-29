@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-070.**
+- **Next number: ZW-071.**
 
 ## Open
 
@@ -80,6 +80,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-067 | Bug | Open world goes black after Zeya's narration was added | High | Fix shipped 29 Nov 2026; reproduced and confirmed fixed here, waiting for the owner | 29 Nov 2026, owner |
 | ZW-068 | Bug | Tell the story: no voice in the control room, though the world's sound is heard | High (proposed) | Fix shipped 29 Nov 2026; waiting for the owner's ear | 29 Nov 2026, owner |
 | ZW-069 | Enhancement | Zeya's narration: keep talking, match the pictures, walk through the homes and how to join | High | Draft 3 written 29 Nov 2026 (19 lines, one a shot); waiting for the owner's word to record (about 800 ElevenLabs credits) | 29 Nov 2026, owner |
+| ZW-070 | Bug | Open world: Zeya and the world's sound echo, heard from the control room and OBS at once | High | Fix shipped 29 Nov 2026; waiting for the owner's ear | 29 Nov 2026, owner |
 
 ## Closed
 
@@ -797,3 +798,10 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Why the words missed the pictures:** nine long clips, one a place, each started at a second worked out by arithmetic. Never heard against the picture before he did.
 - **Draft 3** (`NARRATION-DRAFT.md`): nineteen lines, one for every shot, each written to fit its shot's seconds and started with the shot, so words and picture cannot drift. She speaks for about three quarters of the lap. Each line names what is on screen, and how to join comes back after each place.
 - **Not recorded.** Paid: about 800 ElevenLabs credits. Waiting for his word.
+
+### ZW-070: Echo between the control room and OBS
+
+- **Reported:** 29 Nov 2026, by the owner, minutes after ZW-068 was published: "echoing now".
+- **Cause (mine, ZW-068):** to answer "no voice" the control room was made to speak whenever its Sound was on. He hears OBS as well, so she was heard twice, a moment apart. The world's own sound has always played in both places; a voice makes the doubling obvious.
+- **Changed:** one rule for all of the world's sound, Zeya included. A page with controls that is linked to OBS is silent; OBS is the one heard. A tick box, **Hear it here too**, brings the page's sound back, and a note beside it says which it is ("heard in OBS only" / "heard here and in OBS"). A page not linked to OBS is always heard. The choice is remembered.
+- **Checked:** against a stand-in for OBS, that the linked page's sound is muted and the tick box brings it back. **Not checked:** by ear.
