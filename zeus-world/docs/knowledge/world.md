@@ -362,18 +362,31 @@ A story line whose anchor is not on the road uses `at(x, z)` in `cinecam.js` (a 
 - **What it promises** viewers is in the `join` passages: the five who speak most and the five who tap most are known; those who stand behind the world earn a plot, build and grow; what is earned stays. The world does not do these by itself yet (ZW-071).
 - **History.** ZW-066: nine lines over the 19-shot journey, started by the story's clock; the owner found words and pictures apart and too much silence. A statement put inside `step()`'s three-way choice blacked the world out (ZW-067): never add anything between the arms of that `if / else if / else`.
 
-### One voice at a time: the tour asks the co-host app (ZW-086)
+### One sound desk: the co-host app plays every voice (ZW-087)
 
-The co-host app (Creator Studio, another repository) decides who speaks. The whole of it is in `worldvoice.js`, described at the top of that file; the brief it was built to is in `BACKLOG.md` under ZW-086.
+ZW-086 had the tour ask the co-host app for leave before each line and then play the line itself. In the owner's test both voices played at once: a late or lost answer and the page played anyway. So the rule changed: **the app plays every voice. With its address set, this page plays no recording, ever**, not when the app is slow and not when it cannot be reached. The world decides what is told and when the picture is ready; the app decides when it is said, plays it, and reports. The brief is in `BACKLOG.md` under ZW-087.
 
-- **A line in hand has three states:** asking, playing, breath. `cut` acts only on a playing line; a line that is being asked for is already waiting, and one in its breath has already ended and been reported.
-- **Every answer is checked against the question it belongs to** (a count kept with the line), and against the telling (`run`). An old answer that arrives after a stop, a cut or a move to another place does nothing. Without that, a late "go" would start a second voice.
-- **Any failure is a yes.** A network error, a refusal, an answer that is not JSON: the line is said. The app being closed must never silence the tour.
-- **No time limit on the question.** The fallback timers (for a recording that will not play, or never reports its end) start when the line starts playing, not when it is asked for.
-- **The event stream is opened when the tour begins and closed when it stops**, so a page that is not telling makes no requests to the app and prints no errors while it is closed.
-- **OBS gives `zeusEvent` to `live.html` only**; `live.js` hands it to the scene on screen.
-- **The setting:** `?studio=http://127.0.0.1:4311` in the address (remembered in the browser), `?studio=off` for none.
-- **The tests stand in for the browser** through `env` (`Audio`, `fetch`, `EventSource`, `window`) and a short `breath`. Run: `npm test` in `assets`.
-- Moments of kind `highlight` and `award` need no ignoring yet: the world does not act on any `zeusEvent` moment. When it does (the Bolts work), it must skip those two; an overlay page of the app draws them.
-- The hosted preview is an https page asking an http address on the same computer. Chrome allows that for 127.0.0.1, but the app must list the preview's address as allowed, or it refuses and the tour talks as before.
+**The parts.**
+- `studiobus.js`: the bus, and the debug panel. It knows nothing about the tour.
+- `worldvoice.js`: the tour. Made with a bus, the app says the lines; made without one, the page's own player does (the same code as before ZW-086). Decided once, when it is made.
+- The bus belongs to the outermost page: `live.js` makes it (role `stream` for the picture, `control` for the control room) and the scene inside finds it as `parent.zeusBus` (`sharedBus()` in `source.js`); `world.js` makes its own only when opened by itself. So it lasts while scenes come and go. `live.js` drops the leaving scene's listeners (`bus.off('voice')`) before it changes the frame: a listener left behind belongs to a page that no longer exists.
+- The setting: `studioAddress()` in `source.js`. `?studio=<address>` or `?studio=off`, remembered by the browser for every page of the site. `localhost` is turned into `127.0.0.1`.
 
+**What keeps it from going wrong.**
+- **A line in hand has a state:** unsent, waiting, playing, breath. It is sent only by `pump()`, and only when the bus is connected and this copy drives; `pump()` is called when a line is wanted and on every snapshot.
+- **A report is acted on only if its line is the one in hand and its play fits.** After a cut, plays up to the one that was cut are refused (`minPlay`), so a late "finished" for the cut play is not an end. After an end is taken, the line is in its breath and takes no more reports.
+- **The snapshot is the truth.** The driver compares it with the line in hand: the same line, take its state; the line gone and the request known to have arrived (`sent`, set when the POST succeeded), it ended while the bus was away, move on; the line gone and the host has pressed Stop, end the telling. A copy just made the driver takes over the line the other copy asked for and does not ask again.
+- **A copy that follows sends nothing.** It runs the same tour and takes each new line's number from the report that mentions it. If a report names the recording (`clip`) and it is not the one this copy is at, the copy goes to it. Opened in mid telling, it joins at the place the snapshot names.
+- **No time limits anywhere on the bus side.** The only timers are the breath between lines and the bus's own retries.
+- **`seq` drops repeats and anything older than the snapshot**; the same event may arrive twice (the stream's plain messages and its named events are both listened to).
+- **The tests clean up after themselves** (`afterEach` closes every bus): a bus retries for ever, so one left open keeps the run from ending.
+
+**What the brief left open, and what was done.** These went back to the Creator Studio session.
+- **How a following copy knows which line a report is about.** `accepted`, `started` and `ended` carry a line number the follower has never seen. It works because both copies run the same tour; it would be exact if those reports also carried `clip` and `place` (the follower already uses them when present).
+- **Starting the tour from the control window.** "Tell the story" there reaches the picture in OBS through OBS's own remote control (the world's `zeusWorld` message), not the bus. If the control window does not drive and OBS's remote is not connected, the tour cannot be started from it. A bus message for "start" and "stop" would close that gap.
+- **`stop { on: true }` and `accepted { waiting: 'host-stop' }` pull two ways.** Here `stop on` ends a telling that is under way; a telling begun while Stop is still on sits waiting and says so.
+- **The join passage** is sent as a line with `last: false` and an extra `join: true`. It plays while the camera flies to the next place; the next place's first line is not asked for until both the flight and the passage are over.
+- **Named or plain stream events:** both are listened for.
+- **`duck { what: 'music' }`** does nothing: the world has no music. The tour also keeps the world's sound low for the whole of a telling by itself, so nothing depends on the app sending `duck` for the tour's own lines.
+- **`scene`** is sent by the picture (`live.js`) when the scene on the stream changes, and after every snapshot. The control room does not send it: its tab is not the stream.
+- **The recordings' address** is the page's own origin, so the picture in OBS must be the hosted preview (or whatever the app can reach).

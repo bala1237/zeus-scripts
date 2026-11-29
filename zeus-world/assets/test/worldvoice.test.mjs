@@ -1,49 +1,83 @@
-// One voice at a time (ZW-086): Zeya's tour asks the co-host app before every line. Checked here with stand-ins for the browser's
-// sound, its requests and the app's event stream, so no browser, no app and no recordings are needed.
-import test from 'node:test';
+// One sound desk (ZW-087): the co-host app plays every voice, and the world talks to it over one bus. Checked here with stand-ins for
+// the browser's sound, its requests and the app's event stream: no browser, no app and no recordings are needed.
+// The eight things the brief asks to be proved are numbered as it numbers them.
+import test, { afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { createVoice } from '../review/worldvoice.js';
+import { createBus, mountBusPanel } from '../review/studiobus.js';
 
-const tick = (ms = 0) => new Promise((r) => setTimeout(r, ms));
-// A stand-in for the page: sound that "plays" until the test ends it, an app that answers when the test says so, and both roads for its orders.
-function rig({ app = 'open' } = {}) { const sent = [], waiting = [], audios = [], streams = [], listeners = {}, log = [];
-  class FakeAudio { constructor() { this.paused = true; this.played = []; this.currentTime = 0; audios.push(this); } play() { this.paused = false; this.played.push(this.src.split('/').pop().replace('.mp3', '')); log.push(`play ${this.played.at(-1)}`); return Promise.resolve(); } pause() { if (!this.paused) log.push('pause'); this.paused = true; } end() { this.paused = true; this.onended?.(); } }
-  class FakeStream { constructor(url) { this.url = url; this.closed = false; streams.push(this); } close() { this.closed = true; } }
-  const fetch = (url, o) => { const body = JSON.parse(o.body); sent.push({ url, type: o.headers['content-type'], ...body }); if (app === 'closed') return Promise.reject(new TypeError('Failed to fetch')); if (app === 'refuses') return Promise.resolve({ ok: false, status: 403, json: async () => ({}) });
-    if (body.cmd !== 'line') return Promise.resolve({ ok: true, json: async () => ({}) }); return new Promise((res) => waiting.push({ id: body.id, answer: (a) => res({ ok: true, json: async () => a }) })); };
-  const window = { addEventListener: (n, f) => { (listeners[n] ||= []).push(f); } }, flown = [], hushes = [];
-  const voice = createVoice({ go: (key, arrived) => { flown.push(key); arrived(); }, onHush: () => hushes.push(1), breath: 0.01, role: 'obs', env: { Audio: FakeAudio, fetch, EventSource: FakeStream, window } });
-  return { voice, sent, waiting, audio: audios[0], streams, flown, hushes, log, viaObs: (d) => listeners.zeusEvent.forEach((f) => f({ detail: d })), viaStream: (d) => streams.at(-1).onmessage({ data: JSON.stringify(d) }), lines: () => sent.filter((m) => m.cmd === 'line') }; }
+const tick = (ms = 0) => new Promise((r) => setTimeout(r, ms)), STUDIO = 'http://127.0.0.1:4311', BASE = 'https://world.example/world.html?ui=0';
+// every bus keeps trying to reach the app, so each is closed when its test is over, passed or failed, or the run would never end
+const made = []; afterEach(() => { for (const r of made.splice(0)) { try { r.voice.stop(); } catch { /* already stopped */ } r.bus?.close(); } });
+function rig({ studio = true, app = 'open', role = 'stream' } = {}) { const posts = [], audios = [], streams = [], flown = [], hushes = [], ducks = []; let fail = 0, seq = 100;
+  class FakeAudio { constructor() { this.paused = true; this.played = []; audios.push(this); } play() { this.paused = false; this.played.push(this.src.split('/').pop().replace('.mp3', '')); return Promise.resolve(); } pause() { this.paused = true; } end() { this.paused = true; this.onended?.(); } }
+  class FakeStream { constructor(url) { this.url = url; this.readyState = 0; streams.push(this); } close() { this.readyState = 2; } addEventListener() {} }
+  const fetch = (url, o) => { const m = JSON.parse(o.body); posts.push({ url, type0: o.headers['content-type'], ...m }); if (app === 'closed' || fail-- > 0) return Promise.reject(new TypeError('Failed to fetch')); return Promise.resolve({ ok: true }); };
+  const env = { Audio: FakeAudio, fetch, EventSource: FakeStream, setTimeout: (f, ms) => setTimeout(f, Math.min(ms, 8)), setInterval: () => 0, clearInterval: () => {} };
+  const bus = studio ? createBus({ studio: STUDIO, role, build: 'test123', env }) : null;
+  const voice = createVoice({ go: (key, arrived) => { flown.push(key); arrived(); }, onHush: () => hushes.push(1), duck: (k, who) => ducks.push([k, who]), breath: 0.01, bus, base: BASE, env: { Audio: FakeAudio } });   /* the voice keeps real time: its long waits (a recording that never reports its end) must not be cut short here */
+  const r = { bus, voice, posts, audios, streams, flown, hushes, ducks, failNext: (n) => { fail = n; },
+    open: () => { const s = streams.at(-1); s.readyState = 1; s.onopen(); }, drop: () => { const s = streams.at(-1); s.onerror(); },
+    app: (m) => streams.at(-1).onmessage({ data: JSON.stringify({ seq: ++seq, ...m }) }),
+    snapshot: (o = {}) => r.app({ type: 'snapshot', live: true, stopped: false, desk: 'ready', driver: { you: true, epoch: 7 }, voice: null, duck: null, story: null, ...o }),
+    of: (type) => posts.filter((m) => m.type === type), lines: () => posts.filter((m) => m.type === 'story.line'), story: () => posts.filter((m) => m.type.startsWith('story.') && m.type !== 'story.preload') };
+  made.push(r); return r; }
+const live = async (o) => { const r = rig(o); r.open(); r.snapshot(); r.voice.begin(0); await tick(); return r; };
 
-test('with the app running, no line is said until the app says go', async () => { const r = rig(); r.voice.begin(0); await tick();
-  assert.equal(r.lines().length, 1); const q = r.lines()[0];
-  assert.deepEqual({ id: q.id, place: q.place, last: q.last, canCut: q.canCut, role: q.role, type: q.type }, { id: 'village-01', place: 'Riverbend', last: false, canCut: true, role: 'obs', type: 'text/plain' }); assert.ok(q.seconds > 5); assert.ok(q.url.endsWith('/output/story'));
-  await tick(150); assert.deepEqual(r.audio.played, [], 'nothing plays while the app has not answered'); assert.equal(r.voice.waiting, true); assert.equal(r.voice.telling, true);
-  r.waiting[0].answer({ go: true, conducted: true }); await tick(); assert.deepEqual(r.audio.played, ['village-01']); assert.equal(r.voice.waiting, false); assert.equal(r.voice.conducted, true);
-  r.audio.end(); await tick(); assert.ok(r.sent.some((m) => m.cmd === 'ended' && m.id === 'village-01'), 'the app is told the line ended');
-  await tick(40); assert.equal(r.lines().at(-1).id, 'village-02', 'after the breath the next line is asked for'); assert.deepEqual(r.audio.played, ['village-01'], 'and is not said before its own go'); r.voice.stop(); });
+test('the bus: hello after opening, the address carries client and role, a ping carries the last seq', async () => { const r = rig({ role: 'control' }); assert.match(r.streams[0].url, /^http:\/\/127\.0\.0\.1:4311\/output\/bus\?client=zw-[a-z0-9-]+&role=control$/); r.open(); await tick();
+  const h = r.of('hello')[0]; assert.deepEqual({ v: h.v, role: h.role, build: h.build, type0: h.type0 }, { v: 1, role: 'control', build: 'test123', type0: 'text/plain' }); assert.ok(h.cmd); assert.ok(h.url.endsWith('/output/bus'));
+  r.snapshot(); const before = r.bus.seq; r.app({ type: 'voice', speaker: 'persona', seq: 3 }); assert.equal(r.bus.seq, before, 'anything older than the snapshot is dropped'); r.app({ type: 'something.new', x: 1 }); assert.ok(r.bus.text().includes('something.new'), 'a type it does not know is logged, and nothing breaks'); r.bus.close(); });
 
-test('the last line at a place says so, and the passage on the way is a line of its own', async () => { const r = rig(); r.voice.begin(0); await tick();
-  for (let k = 0; k < 8; k++) { r.waiting.at(-1).answer({ go: true }); await tick(); r.audio.end(); await tick(40); }
-  const ids = r.lines().map((m) => m.id); assert.deepEqual(ids.slice(0, 9), ['village-01', 'village-02', 'village-03', 'village-04', 'village-05', 'village-06', 'village-07', 'village-join', 'mill-01']);
-  assert.equal(r.lines()[6].last, true); assert.equal(r.lines()[5].last, false); assert.equal(r.lines()[7].last, false); assert.equal(r.lines()[7].join, true); assert.deepEqual(r.flown, ['village', 'mill']); r.voice.stop(); });
+test('1. with a studio address set, no audio element ever plays a tour recording, the app open or closed', async () => { const r = await live(); r.app({ type: 'story.line.started', line: r.lines()[0].line, play: 1 }); await tick(30); assert.equal(r.audios.length, 0, 'not even an audio element is made');
+  const c = rig({ app: 'closed' }); c.voice.begin(0); await tick(60); assert.equal(c.audios.length, 0); assert.equal(c.voice.telling, true, 'the picture holds'); assert.equal(c.voice.why, 'sound desk not reachable'); assert.equal(c.lines().length, 0, 'and nothing is asked for until the desk is there');
+  c.open(); c.drop(); await tick(60); assert.equal(c.audios.length, 0, 'nor after the stream is lost'); r.bus.close(); c.bus.close(); });
 
-test('a cut stops the line at once; the same line is asked for again and said from its start after go', async () => { for (const road of ['viaObs', 'viaStream']) { const r = rig(); r.voice.begin(0); await tick(); r.waiting[0].answer({ go: true }); await tick(); assert.equal(r.audio.paused, false);
-    r.audio.currentTime = 4.2; r[road]({ type: 'story', cmd: 'cut', id: 'village-01' }); r.viaObs({ type: 'story', cmd: 'cut', id: 'village-01' }); r.viaStream({ type: 'story', cmd: 'cut', id: 'village-01' });   /* and the same order again by both roads: obeyed once */
-    assert.equal(r.audio.paused, true, 'stopped at once'); assert.equal(r.audio.currentTime, 0); await tick(60);
-    assert.deepEqual(r.lines().map((m) => m.id), ['village-01', 'village-01'], 'asked again, once, for the same line; not moved on'); assert.ok(!r.sent.some((m) => m.cmd === 'ended'), 'a cut line is not reported as ended'); assert.deepEqual(r.audio.played, ['village-01']);
-    r.waiting[1].answer({ go: true }); await tick(); assert.deepEqual(r.audio.played, ['village-01', 'village-01'], 'said again from the start'); assert.equal(r.voice.telling, true);
-    r.viaObs({ type: 'story', cmd: 'cut', id: 'mill-03' }); assert.equal(r.audio.paused, false, 'a cut for some other line is not ours'); r.voice.stop(); } });
+test('the line that is asked for: an absolute address with a version, the epoch, the telling, the place', async () => { const r = await live(); const q = r.lines()[0];
+  assert.deepEqual({ v: q.v, epoch: q.epoch, clip: q.clip, url: q.url, seconds: q.seconds, place: q.place, last: q.last }, { v: 1, epoch: 7, clip: 'village-01', url: 'https://world.example/zeya/tour/village-01.mp3?v=115', seconds: 11.5, place: 'Riverbend', last: false }); assert.ok(q.telling && q.line && q.cmd); assert.equal(r.of('story.preload')[0].urls.length, 3);
+  r.app({ type: 'story.line.accepted', line: q.line, waiting: 'co-host' }); assert.equal(r.voice.why, 'waiting for the co-host'); r.bus.close(); });
 
-test('hush stops the tour, and so does an answer of no', async () => { const r = rig(); r.voice.begin(0); await tick(); r.waiting[0].answer({ go: true }); await tick();
-  r.viaStream({ type: 'story', cmd: 'hush' }); assert.equal(r.voice.telling, false); assert.equal(r.audio.paused, true); assert.equal(r.hushes.length, 1, 'the page is told, so the picture goes back to its story'); assert.ok(r.sent.some((m) => m.cmd === 'end')); assert.equal(r.streams[0].closed, true);
-  await tick(60); assert.equal(r.lines().length, 1, 'nothing more is asked for');
-  const s = rig(); s.voice.begin(0); await tick(); s.waiting[0].answer({ go: false }); await tick(); assert.equal(s.voice.telling, false); assert.deepEqual(s.audio.played, []); assert.equal(s.hushes.length, 1); });
+test('2. it advances only on an ended that is finished or failed and whose line and play match; a stale or repeated one does nothing', async () => { const r = await live(); const L = r.lines()[0].line;
+  r.app({ type: 'story.line.ended', line: 'someone-elses', play: 1, why: 'finished' }); r.app({ type: 'story.line.started', line: L, play: 1 }); r.app({ type: 'story.line.ended', line: L, play: 2, why: 'finished' }); await tick(40); assert.equal(r.lines().length, 1, 'wrong line, then wrong play: nothing');
+  const e = { type: 'story.line.ended', line: L, play: 1, why: 'finished', seq: 500 }; r.app(e); r.app(e); r.app({ ...e, seq: 501 }); await tick(40); assert.equal(r.lines().length, 2, 'one advance, however often it is reported'); assert.equal(r.lines()[1].clip, 'village-02'); assert.notEqual(r.lines()[1].line, L);
+  r.app({ type: 'story.line.ended', line: L, play: 1, why: 'finished', seq: 600 }); await tick(40); assert.equal(r.lines().length, 2, 'the old line reported again while the new one waits: nothing');
+  r.app({ type: 'story.line.ended', line: r.lines()[1].line, play: 1, why: 'failed', reason: 'load', seq: 601 }); await tick(40); assert.equal(r.lines().at(-1).clip, 'village-03', 'a line that never started and failed is moved past'); assert.ok(r.bus.text().includes('ignored ended: line/play do not match')); r.bus.close(); });
 
-test('stopping the tour tells the app; a line that was waiting is never said afterwards', async () => { const r = rig(); r.voice.begin(0); await tick(); r.voice.stop(); assert.equal(r.sent.at(-1).cmd, 'end'); r.waiting[0].answer({ go: true }); await tick(30); assert.deepEqual(r.audio.played, []); });
+test('3. cut: the picture holds, nothing is asked for again, and the telling goes on after started with play 2', async () => { const r = await live(); const L = r.lines()[0].line; r.app({ type: 'story.line.started', line: L, play: 1 });
+  r.app({ type: 'story.line.ended', line: L, play: 1, why: 'cut' }); await tick(60); assert.equal(r.story().length, 1, 'no second story command'); assert.equal(r.voice.telling, true); assert.equal(r.voice.at.line, 1, 'still at the same line'); assert.equal(r.voice.why, 'waiting for the co-host');
+  r.app({ type: 'story.line.ended', line: L, play: 1, why: 'finished' }); await tick(40); assert.equal(r.lines().length, 1, 'a late ended of the play that was cut is not an end');
+  r.app({ type: 'story.line.started', line: L, play: 2, again: true }); r.app({ type: 'story.line.ended', line: L, play: 2, why: 'finished' }); await tick(40); assert.equal(r.lines().at(-1).clip, 'village-02'); r.bus.close(); });
 
-test('moving to another place while a line waits: the old answer is ignored', async () => { const r = rig(); r.voice.begin(0); await tick(); r.voice.begin(2); await tick(); assert.equal(r.lines().at(-1).id, 'ford-01'); assert.ok(!r.sent.some((m) => m.cmd === 'end'), 'the host moved on: the next question says so, not an end');
-  r.waiting[0].answer({ go: true }); await tick(); assert.deepEqual(r.audio.played, []); r.waiting[1].answer({ go: true }); await tick(); assert.deepEqual(r.audio.played, ['ford-01']); r.voice.stop(); });
+test('4. stopped ends the telling; so does stop; a copy that does not drive never sends a story command', async () => { const r = await live(); const L = r.lines()[0].line; r.app({ type: 'story.line.started', line: L, play: 1 }); r.app({ type: 'story.line.ended', line: L, play: 1, why: 'stopped' }); assert.equal(r.voice.telling, false); assert.equal(r.hushes.length, 1);
+  const s = await live(); s.app({ type: 'stop', on: true, generation: 3 }); assert.equal(s.voice.telling, false); assert.equal(s.hushes.length, 1);
+  const f = rig({ role: 'control' }); f.open(); f.snapshot({ driver: { you: false, epoch: 7 } }); f.voice.begin(0); await tick(30); assert.equal(f.voice.why, 'following the other copy');
+  f.app({ type: 'story.line.accepted', line: 'x1', waiting: 'nothing' }); f.app({ type: 'story.line.started', line: 'x1', play: 1 }); f.app({ type: 'story.line.ended', line: 'x1', play: 1, why: 'finished' }); await tick(40); assert.equal(f.voice.at.line, 2, 'it follows the same reports, in step');
+  f.app({ type: 'story.line.started', line: 'x2', play: 1 }); f.app({ type: 'story.line.ended', line: 'x2', play: 1, why: 'cut' }); await tick(30); assert.equal(f.voice.at.line, 2); f.voice.stop(); await tick(30);
+  assert.equal(f.story().length + f.of('story.preload').length, 0, 'and sends nothing about the story, not even when it stops'); r.bus.close(); s.bus.close(); f.bus.close(); });
 
-test('with the app closed, or refusing this page, the tour runs exactly as before', async () => { for (const app of ['closed', 'refuses']) { const r = rig({ app }); r.voice.begin(0); await tick(); assert.deepEqual(r.audio.played, ['village-01'], `${app}: the first line is said at once`); assert.equal(r.voice.conducted, false);
-    r.audio.end(); await tick(40); assert.deepEqual(r.audio.played, ['village-01', 'village-02'], `${app}: and the next after the breath`); assert.equal(r.voice.telling, true); r.voice.stop(); } });
+test('5. a command whose POST failed is sent again with the same cmd', async () => { const r = rig(); r.open(); r.snapshot(); await tick(); r.failNext(3); r.voice.begin(0); await tick(80);   /* the line, the list of what comes next, then the line again: all refused; then the line gets through */
+  const sent = r.lines(); assert.equal(sent.length, 3, 'twice refused, then through'); assert.equal(new Set(sent.map((m) => m.cmd)).size, 1, 'the same cmd each time'); assert.equal(new Set(sent.map((m) => m.line)).size, 1); assert.ok(r.bus.text().includes('POST failed: Failed to fetch')); r.bus.close(); });
+
+test('6. the bus drops in mid telling and comes back: right again from the snapshot alone', async () => { const r = await live(); const L = r.lines()[0].line; r.app({ type: 'story.line.started', line: L, play: 1 }); r.drop(); assert.equal(r.voice.why, 'sound desk not reachable'); r.open();
+  r.snapshot({ story: { telling: r.lines()[0].telling, line: L, play: 1, state: 'playing', place: 'Riverbend' } }); await tick(30); assert.equal(r.lines().length, 1, 'still playing over there: nothing is asked for again'); assert.equal(r.voice.why, '');
+  r.app({ type: 'story.line.ended', line: L, play: 1, why: 'finished' }); await tick(40); assert.equal(r.lines().at(-1).clip, 'village-02');
+  r.drop(); r.open(); r.snapshot({ story: null }); await tick(40); assert.equal(r.lines().at(-1).clip, 'village-03', 'the line ended while the bus was away: on to the next');
+  r.drop(); r.open(); r.snapshot({ stopped: true, story: null }); assert.equal(r.voice.telling, false, 'the host pressed Stop while the bus was away');
+  const t = rig({ role: 'control' }); t.open(); t.snapshot({ driver: { you: false, epoch: 7 }, story: { telling: 'tl-9', line: 'q5', play: 1, state: 'playing', place: 'The Old Ford' } }); await tick(20); assert.equal(t.voice.telling, true, 'a copy opened in mid telling joins it'); assert.equal(t.voice.at.key, 'ford'); assert.deepEqual(t.flown, ['ford']);
+  t.snapshot({ driver: { you: true, epoch: 8 }, story: { telling: 'tl-9', line: 'q5', play: 1, state: 'playing', place: 'The Old Ford' } }); await tick(20); assert.equal(t.lines().length, 0, 'made the driver: it takes the line over, it does not ask for it again');
+  t.app({ type: 'story.line.ended', line: 'q5', play: 1, why: 'finished' }); await tick(40); assert.deepEqual({ clip: t.lines()[0].clip, epoch: t.lines()[0].epoch, telling: t.lines()[0].telling }, { clip: 'ford-02', epoch: 8, telling: 'tl-9' }); r.bus.close(); t.bus.close(); });
+
+test('stopping tells the app the telling ended; starting somewhere else just asks for the new line', async () => { const r = await live(); r.voice.begin(2); await tick(20); assert.equal(r.lines().at(-1).clip, 'ford-01'); assert.equal(r.of('story.end').length, 0); r.voice.stop(); await tick(20); const e = r.of('story.end')[0]; assert.deepEqual({ epoch: e.epoch, telling: e.telling }, { epoch: 7, telling: r.lines().at(-1).telling }); r.bus.close(); });
+
+test('the app lowers and restores the world\'s own sound', async () => { const r = await live(); r.app({ type: 'duck', what: 'ambience', on: true }); r.app({ type: 'duck', what: 'music', on: true }); r.app({ type: 'duck', what: 'all', on: false }); assert.deepEqual(r.ducks.filter((d) => d[1] === 'app'), [[0.35, 'app'], [1, 'app']]); r.bus.close(); });
+
+test('7. with ?studio=off the tour plays here, exactly as before ZW-086', async () => { const r = rig({ studio: false }); r.voice.begin(0); await tick(); assert.deepEqual(r.audios[0].played, ['village-01']); assert.equal(r.posts.length, 0, 'nothing is sent anywhere'); assert.equal(r.voice.why, '');
+  for (let k = 0; k < 7; k++) { r.audios[0].end(); await tick(40); } assert.deepEqual(r.audios[0].played, ['village-01', 'village-02', 'village-03', 'village-04', 'village-05', 'village-06', 'village-07', 'village-join']); assert.deepEqual(r.flown, ['village', 'mill']);
+  r.audios[0].end(); await tick(40); assert.equal(r.audios[0].played.at(-1), 'mill-01'); r.voice.stop(); assert.equal(r.audios[0].paused, true); });
+
+test('8. the debug panel shows every message and copies them all', async () => { const r = await live(); const L = r.lines()[0].line; r.app({ type: 'story.line.accepted', line: L, waiting: 'co-host' }); r.app({ type: 'story.line.started', line: L, play: 1 }); r.app({ type: 'story.line.ended', line: L, play: 9, why: 'finished' });
+  const els = [], el = () => { const e = { style: {}, children: [], listeners: {}, append(...c) { e.children.push(...c); }, appendChild(c) { e.children.push(c); }, addEventListener(n, f) { e.listeners[n] = f; }, remove() {}, select() {}, textContent: '', value: '' }; els.push(e); return e; };
+  let copied = null; const doc = { createElement: el, body: el(), execCommand: () => { copied = els.at(-1).value; return true; } }; const box = mountBusPanel(r.bus, doc), [top, list, btn] = box.children; await tick(200);
+  for (const w of ['studio http://127.0.0.1:4311', 'role stream', 'client zw-', 'build test123', 'bus connected', 'driver yes', 'epoch 7', 'desk ready', 'village-01']) assert.ok(top.textContent.includes(w), `the top shows: ${w}`);
+  for (const w of ['-> app', 'hello', 'story.line', '<- app', 'snapshot', 'story.line.accepted', 'waiting=co-host', 'story.line.started', 'play=1', 'ignored ended: line/play do not match']) assert.ok(list.textContent.includes(w), `the list shows: ${w}`);
+  await btn.listeners.click(); assert.equal(copied, r.bus.text(), 'Copy log copies the whole of it'); assert.ok(copied.split('\n').length >= 8);
+  for (let k = 0; k < 400; k++) r.bus.say(`filler ${k}`); assert.equal(r.bus.log.length, 300, 'the last 300 are kept'); r.bus.close(); });

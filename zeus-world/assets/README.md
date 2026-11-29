@@ -63,3 +63,5 @@ Scripted models are built at real size, facing the front, so the normaliser only
 - `node citytest.mjs`: one city obeying the control room's orders.
 - `node zeyarecord.mjs [place]`: records Zeya's tour from `review/zeyatour.js`. **Paid** (ElevenLabs); skips lines already recorded.
 - `node looksheet.mjs <folder> [place]`: a still of every close shot of the tour, to check what each line shows before a place is added to `LOOKS_CHECKED`.
+
+`npm test` also proves the tour's dealings with the co-host app (`test/worldvoice.test.mjs`, ZW-087) with stand-ins for the browser and the app. `review/studiobus.js` is the bus; `?debug=1` on `live.html` or `world.html` shows its panel.

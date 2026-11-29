@@ -32,8 +32,8 @@ The scenes are still the pages they were. `live.html` holds one of them at a tim
 
 ### Which scenes speak (asked by the Creator Studio session, ZW-086)
 
-- **Open world:** Zeya's tour. It asks the co-host app before every line (ZW-086, `knowledge/world.md`).
-- **Hero film:** a narrated film with its own sound, and a spoken name line. **Not covered:** it would talk over Zeya.
+- **Open world:** Zeya's tour. With the co-host app's address set, the app plays its recordings and the page plays none (ZW-087, `knowledge/world.md`).
+- **Hero film:** a narrated film with its own sound, and a spoken name line. **Not covered:** it would talk over Zeya. The app is told when it is on the stream (`scene` with `speaks: true`).
 - **Open world, Blossom Falls:** otherwise the sound of the place only (water, birds, wind), no speech.
 - **City, Lasers, Music stage, Andie's Place, Liquid sky:** no sound of their own. The first three listen to the music; they do not play any.
 

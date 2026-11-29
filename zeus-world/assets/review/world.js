@@ -15,11 +15,12 @@ import { createAnimals } from './worldanimals.js';
 import { createLife } from './worldlife.js';
 import { createSound } from './worldsound.js';
 import { createVoice } from './worldvoice.js';
+import { createBus, mountBusPanel } from './studiobus.js';
 import { TOUR, LOOKS_CHECKED } from './zeyatour.js';
 import { TIMES } from './zeyatimes.js';
 import { createPeople } from './worldpeople.js';
 import { connectObs } from './obsremote.js';
-import { pageQuery, host, onceOnly, sceneReady } from './source.js';
+import { pageQuery, host, onceOnly, sceneReady, studioAddress, sharedBus, BUILD } from './source.js';
 import { heightAt, forestAt, riverNear, places, city, river, pathThrough, ROAD_PTS } from './worldgen.js';
 
 const q = pageQuery(), $ = (id) => document.getElementById(id), SHOT = q.has('shot'); if (q.get('ui') === '0' || SHOT) document.body.classList.add('plain');
@@ -71,9 +72,13 @@ if ($('vol')) { if (sound) setVolume(sound.volume); else $('vol').disabled = tru
 // The page in OBS is where she is heard. A page with controls that is linked to OBS is silent unless "Hear it here too" is ticked (see audible()).
 const keepN = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : Number(v) || 0; } catch { return d; } };
 let every = q.has('tell') ? Number(q.get('tell')) || 0 : 0, quiet = 0;   // ?tell=1: she starts by herself after that many minutes (for a source nobody is steering); otherwise only when asked
-/* The co-host app that decides who speaks (ZW-086). Its address is a setting: ?studio=http://127.0.0.1:4311 (remembered), ?studio=off for none. */
-const STUDIO = (() => { let v = q.get('studio'); try { if (v != null) localStorage.setItem('zeus-studio', v); else v = localStorage.getItem('zeus-studio'); } catch { /* private window */ } v = (v ?? 'http://127.0.0.1:4311').trim().replace(/\/+$/, ''); return v === 'off' || v === '0' ? '' : v; })();
-voice = SHOT ? null : createVoice({ go: tourGo, volume: () => (audible() ? (sound ? sound.volume : 0.8) : 0), duck: (k) => sound?.duck(k), onChange: () => markZeya(), studio: STUDIO, role: q.get('ui') === '0' ? 'obs' : 'control',
+/* The co-host app is the sound desk (ZW-087): with its address set, it plays Zeya's recordings and this page plays none. The bus to it
+   is the control room's or the picture's own (live.html) when this page is inside one; opened here when the page stands alone. */
+const STUDIO = studioAddress(q), ownBus = !sharedBus() && STUDIO && !SHOT ? createBus({ studio: STUDIO, role: q.get('ui') === '0' ? 'stream' : 'control', build: BUILD }) : null, bus = SHOT ? null : sharedBus() || ownBus;
+if (ownBus) { let told = false; ownBus.on((m) => { if (m.type === 'snapshot' && !told) { told = true; ownBus.send({ type: 'scene', epoch: ownBus.epoch, name: 'world', speaks: false }); } }, 'page'); if (q.get('debug') === '1') mountBusPanel(ownBus); }
+/* the world's sound is lowered by two hands: the tour, for the whole of a telling, and the app, when it says so. The lower one counts. */
+const dips = { tour: 1, app: 1 }, dip = (k, who = 'tour') => { dips[who] = k; sound?.duck(Math.min(dips.tour, dips.app)); };
+voice = SHOT ? null : createVoice({ go: tourGo, volume: () => (audible() ? (sound ? sound.volume : 0.8) : 0), duck: dip, onChange: () => markZeya(), bus,
   onHush: () => { quiet = 0; backToStory(); markZeya(); } /* the app stopped her: the picture goes back to the journey, as with "Stop Zeya" */ });
 // ---------- the close shots of the tour (ZW-073): as each of her lines begins, the camera cuts to the thing the line is about.
 // Where that is comes from `looks` in zeyatour.js, in metres from the place's centre; here it becomes a point in the world.
@@ -88,7 +93,7 @@ let lookKey = '';
 function tourLook() { const at = voice?.telling && voice.at; if (!at || !at.line) { lookKey = ''; return; } const id = at.key + at.line; if (id === lookKey) return; lookKey = id;
   const p = TOUR.find((x) => x.key === at.key), L = LOOKS_CHECKED.includes(at.key) ? lookFor(at.key, p?.looks?.[at.line - 1]) : null, sec = (TIMES[`${at.key}-${String(at.line).padStart(2, '0')}`] || 10) + 1.0;
   dir.key = at.key; dir.clock = 0; if (L) { dir.look = L; dir.lookSec = sec; dir.mode = 'look'; } else if (dir.mode !== 'place') dir.mode = 'place'; }
-function markZeya() { tourLook(); const b = $('zeya'); if (!b || !voice) return; b.classList.toggle('on', voice.telling); b.textContent = voice.telling ? 'Stop Zeya' : 'Tell the story'; const n = $('zeyaAt'); if (n) n.textContent = voice.telling && voice.at ? (voice.at.line ? `Zeya: ${voice.at.name}, ${voice.at.line}` : `Zeya: on the way to ${voice.at.name}`) + (voice.waiting && voice.conducted ? ' (waiting for her turn)' : '') : ''; }
+function markZeya() { tourLook(); const b = $('zeya'); if (!b || !voice) return; b.classList.toggle('on', voice.telling); b.textContent = voice.telling ? 'Stop Zeya' : 'Tell the story'; const n = $('zeyaAt'); if (n) n.textContent = voice.telling && voice.at ? (voice.at.line ? `Zeya: ${voice.at.name}, ${voice.at.line}` : `Zeya: on the way to ${voice.at.name}`) + (voice.why ? ` (${voice.why})` : '') : ''; }
 function tellStory() { if (!voice) return; quiet = 0; voice.begin(0); }
 function hushZeya() { if (!voice?.telling) return; voice.stop(); quiet = 0; backToStory(); }   // the picture goes back to the journey
 function setEvery(min) { every = Math.max(0, Number(min) || 0); quiet = 0; try { localStorage.setItem('world-tell-every', String(every)); } catch { /* private window */ } if ($('every')) $('every').value = String(every); }
