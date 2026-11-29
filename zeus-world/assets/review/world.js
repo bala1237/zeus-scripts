@@ -66,8 +66,18 @@ $('story').addEventListener('click', () => { voice?.stop(); backToStory(); tell(
 function setAir(k) { if (!AIR[k]) return; air.set(k).then(() => { if (document.body.classList.contains('plain')) return; for (const b of $('airs').children) b.classList.toggle('on', b.dataset.k === k); }); }
 for (const [k, a] of Object.entries(AIR)) { const b = document.createElement('button'); b.textContent = a.name; b.dataset.k = k; b.style.marginRight = '6px'; b.classList.toggle('on', k === light); b.addEventListener('click', () => { setAir(k); tell({ cmd: 'air', key: k }); }); $('airs').append(b); }
 $('bolt').addEventListener('click', () => { air.strike(); tell({ cmd: 'bolt' }); });
-function setSound(want) { if (!sound) return; const p = want ? sound.start() : (sound.stop(), Promise.resolve(false)); Promise.resolve(p).then(() => { const b = $('sound'); if (b) { b.classList.toggle('on', sound.on); b.textContent = sound.on ? 'Sound on' : 'Sound off'; } }); }
-if ($('sound')) $('sound').addEventListener('click', () => { const w = !sound?.on; setSound(w); tell({ cmd: 'sound', on: w }); });
+/* The Sound button says what is WANTED, here and on the stream, and it is remembered (ZW-090). Before, the picture in OBS switched its
+   sound on by itself when it loaded, while the button in the control room began at "Sound off": the two agreed only after a click, so
+   the owner heard the world with the button saying off. Now: the control room begins at off unless it was left on; whenever it becomes
+   linked to OBS, and whenever the scene is put on the stream, it tells the picture; the picture remembers what it was last told, and
+   sounds by itself only if it has never been told anything. */
+const soundKept = () => { try { return localStorage.getItem('world-sound'); } catch { return null; } };
+let wantSound = q.get('sound') === '1' ? true : soundKept() != null ? soundKept() === '1' : q.get('ui') === '0';
+function setSound(want) { if (!sound) return; wantSound = !!want; try { localStorage.setItem('world-sound', wantSound ? '1' : '0'); } catch { /* private window */ } const b = $('sound'); if (b) { b.classList.toggle('on', wantSound); b.textContent = wantSound ? 'Sound on' : 'Sound off'; }
+  if (wantSound) Promise.resolve(sound.start()).catch(() => {}); else sound.stop(); }
+if ($('sound')) $('sound').addEventListener('click', () => { setSound(!wantSound); tell({ cmd: 'sound', on: wantSound }); });
+/* a browser will not let a page make sound before it has been clicked: if sound is wanted and could not start, the first click anywhere starts it */
+addEventListener('pointerdown', () => { if (sound && wantSound && !sound.running) Promise.resolve(sound.start()).catch(() => {}); });
 let voice = null;   // Zeya's narration, made further down; named here because the volume slider reaches for it
 // volume (ZW-065): the slider sets this page's sound and, through the remote, the sound in OBS. It is remembered, here and in OBS.
 function setVolume(v) { if (!sound) return; sound.setVolume(v); voice?.level(); try { localStorage.setItem('world-vol', String(sound.volume)); } catch { /* private window */ } const r = $('vol'); if (r) { r.value = String(Math.round(sound.volume * 100)); $('volN').textContent = r.value + '%'; } }
@@ -112,8 +122,10 @@ if ($('zeya')) $('zeya').addEventListener('click', () => { if (voice?.telling) {
 if ($('every')) { $('every').value = String(every); $('every').addEventListener('change', () => { setEvery($('every').value); tell({ cmd: 'every', min: every }); }); }
 window.worldTell = tellStory; window.worldHush = hushZeya;
 // the control room has just put this scene on the stream: tell it the sound's state, so that OBS starts as this page is set
-addEventListener('zeusShown', () => { tell({ cmd: 'royals', list: royals.list() }); if (sound) { tell({ cmd: 'volume', v: sound.volume }); tell({ cmd: 'sound', on: sound.on }); } tell({ cmd: 'every', min: every }); });
-if (sound && (q.get('ui') === '0' || q.get('sound') === '1')) setSound(true);
+addEventListener('zeusShown', () => { tell({ cmd: 'royals', list: royals.list() }); if (sound) { tell({ cmd: 'volume', v: sound.volume }); tell({ cmd: 'sound', on: wantSound }); } tell({ cmd: 'every', min: every }); });
+if (sound) setSound(wantSound);
+/* the moment this page becomes linked to OBS, the picture there is told how the sound is set here: it may have been sounding since it loaded */
+if (sound && q.get('ui') !== '0' && !SHOT) { let was = false; setInterval(() => { const l = linked(); if (l && !was) { tell({ cmd: 'sound', on: wantSound }); tell({ cmd: 'volume', v: sound.volume }); } was = l; }, 1500); }
 window.worldGo = go; window.worldStory = backToStory; window.worldLight = setAir; window.worldSound = setSound;
 // ---------- the remote (phase 4). A page without controls (a browser source in OBS) does what it is told: by OBS itself (an event OBS
 // hands to every browser source) or by another tab of the same browser. The page with controls is the remote: once connected to OBS on

@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-090.**
+- **Next number: ZW-091.**
 
 ## Open
 
@@ -100,6 +100,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-087 | Enhancement | One sound desk: the co-host app plays every voice, the tour's recordings too; the world talks to it over one bus | High | Built 30 Nov 2026; tested here without the app; waiting for the owner's test with the app | 30 Nov 2026, owner (brief from the Creator Studio session) |
 | ZW-088 | Enhancement | The bus: every message sent carries the client id the stream was opened with | Medium | Done 30 Nov 2026 | 30 Nov 2026, owner (from the Creator Studio session) |
 | ZW-089 | Enhancement | Ten statues for the level 50s of the owner's room, each with her name shown | High | The Royal Isle is in the world with its court and five statues (30 Nov 2026), waiting for the owner; palaces, a crossing, close shots and the tour not done | 30 Nov 2026, owner |
+| ZW-090 | Bug | The Sound button says off but the world is still heard | High | Fixed 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -1078,3 +1079,14 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Not done yet:** the palaces themselves; a way across (bridge, causeway or boats) and a landing; gardens, fountains and lamps; close shots of each statue; the island in the story and in Zeya's tour (her lines to be written and priced first); statues six to ten.
 - **The line under each name, settled 30 Nov 2026.** The owner: "Royal supporters is fine." The plate keeps "ROYAL SUPPORTER · ZEUS WORLD". (Taken as agreement to the line as built; if he meant other words, it is one line in `royalstatue.js`, `SUBLINE`.)
 - **State:** the island, its court and five statues are in the world and on the preview, waiting for the owner.
+
+### ZW-090: The Sound button says off but the world is still heard
+
+- **Reported:** 30 Nov 2026, by the owner: "sound is off , but i still hear the Zeus world sound".
+- **Cause:** the picture in OBS switched the world's sound on by itself every time it loaded, while the Sound button in the control room always began at "Sound off". The two agreed only after the button was pressed or the scene was put on the stream again. So with the button saying off, OBS was sounding.
+- **Fix** (`world.js`): the button now says what is wanted, and that is remembered.
+  - The control room begins at off unless it was left on.
+  - The moment the control room becomes linked to OBS, and whenever the scene is put on the stream, it tells the picture how the sound is set (and the volume).
+  - The picture remembers what it was last told, and keeps to it when OBS reloads it. It sounds by itself only if it has never been told anything.
+  - If sound is wanted and the browser would not start it (a page may not make sound before it is clicked), the first click anywhere starts it.
+- **If it is still heard with the button at off:** an older source in OBS that opens `world.html` by its own address does not obey the control room (ZW-061); only the `live.html` source does. Remove the old source. Blossom Falls has its own sound button.

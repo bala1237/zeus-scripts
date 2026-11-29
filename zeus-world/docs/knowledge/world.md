@@ -344,6 +344,10 @@ A story line whose anchor is not on the road uses `at(x, z)` in `cinecam.js` (a 
 - **Thunder:** `worldair.js` tells `onStrike` how far off each stroke is; the clap is later and softer with distance.
 - **Check:** `node renders/soundtest.mjs` prints which sounds are up at nine places and hours. It cannot tell whether they sound good.
 
+## The Sound button: what is wanted, remembered (ZW-090)
+
+`wantSound` in `world.js` is the one truth: the button shows it, `localStorage` (`world-sound`) keeps it, and `{ cmd: 'sound', on }` carries it to the picture, which keeps its own copy (OBS has its own browser storage). The picture sounds unasked only if it has never been told. A page with controls begins at off. The control room tells the picture on three occasions: when the button is pressed, when the scene is put on the stream (`zeusShown`), and when the page becomes linked to OBS (looked for every 1.5 s). The fault before was that the button showed `sound.on`, the state of THIS page's sound, while the picture's sound had been started by its own loading.
+
 ## Volume (ZW-065)
 
 `sound.setVolume(0..1)` in `worldsound.js` eases the master level (every layer and the thunder pass through it). The page's slider calls it, keeps the value in `localStorage` (`world-vol`) and sends `{ cmd: 'volume', v }` on the remote; the page in OBS keeps it too, so it survives a restart. `?vol=0.5` in the address wins over the remembered value. In OBS the source needs "Control audio via OBS" ticked for the sound to reach the mixer; OBS's own fader then works on top of this one.
