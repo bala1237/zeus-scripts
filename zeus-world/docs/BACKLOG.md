@@ -1089,4 +1089,5 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
   - The moment the control room becomes linked to OBS, and whenever the scene is put on the stream, it tells the picture how the sound is set (and the volume).
   - The picture remembers what it was last told, and keeps to it when OBS reloads it. It sounds by itself only if it has never been told anything.
   - If sound is wanted and the browser would not start it (a page may not make sound before it is clicked), the first click anywhere starts it.
+- **Checked 30 Nov 2026** on the real pages (not by ear): the control room begins at "Sound off" and silent; a picture that has never been told sounds; told off, it stops and remembers; loaded again, it stays off; told on, it sounds; pressing the button in the control room turns it on. No errors. 71 tests pass. **Not checked: through real OBS.**
 - **If it is still heard with the button at off:** an older source in OBS that opens `world.html` by its own address does not obey the control room (ZW-061); only the `live.html` source does. Remove the old source. Blossom Falls has its own sound button.
