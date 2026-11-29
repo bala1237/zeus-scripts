@@ -1,4 +1,61 @@
-# Zeya's narration for the journey: draft 2
+# Zeya's narration for the journey: draft 3
+
+**29 Nov 2026. Waiting for the owner's word before it is recorded.** Backlog: ZW-069. Draft 2 (below) is what plays in the world today.
+
+## Why draft 2 is being replaced
+
+The owner, after hearing draft 2 in the world, 29 Nov 2026: "the voice and places are not matching and she should be keep talking. explain what it is and how people can become part of the zeus world. repeated after explaining a place. focus on homes, and individual items, talk thru it and explain. make it more interesting. pause inbetween but silence will bore people".
+
+Three faults, then:
+
+1. **Her words did not meet the pictures.** Draft 2 was nine long clips, one a place, each started by a guess at the right second.
+2. **Too much silence.** She spoke for half the journey.
+3. **Not enough about the place and how to join.** It told a story about the world; it did not walk the viewer through the homes and the things in them, or keep saying how to become part of it.
+
+## What changes
+
+- **One line for every shot, nineteen in all.** Each clip starts when its shot starts and is written to fit that shot's seconds, so the words cannot drift from the picture.
+- **She talks through all of it.** The longest silence is the breath between two lines, a second or two.
+- **Each line says what is on screen**: the houses, the well, the wheel, the hut, the barn, the boats.
+- **How to join comes back after each place**, in different words: comment, tap, share; a job, a home, your name on it; earn Bolts and build it bigger (the teaser's own words).
+
+## The script
+
+| # | Shot | Time | Zeya |
+| --- | --- | --- | --- |
+| 1 | Riverbend from the air | 10 s | Welcome to Zeus World. This is Riverbend, where everybody starts. A square, a well, a few good houses. |
+| 2 | The newcomer, standing by the road | 6 s | See that one by the road? A newcomer. That could be you. |
+| 3 | Walking beside the newcomer | 7 s | Here's the deal. Comment, tap, share, and you're a citizen. That simple. |
+| 4 | The Mill | 9 s | The mill. That wheel turns all day and grinds the valley's flour. Somebody's job. Could be yours. |
+| 5 | Flying along the road | 8 s | Every citizen gets a job, a home, and a name people know. Keep going. |
+| 6 | The Old Ford from above | 8 s | The Old Ford. The road crosses the river here. Shoes off, no exceptions. |
+| 7 | Skimming the water | 8 s | This water comes all the way down from the mountains. Cold, clear, and very loud. |
+| 8 | The falls, far off | 7 s | From there. The Falls of Zeus. Yes, that Zeus. Your host. |
+| 9 | Walking beside the newcomer | 7 s | He started this place. You build it. Every comment lays a stone. |
+| 10 | The Shepherds' Hill | 9 s | A stone hut, a thatched roof, smoke from the hearth. One shepherd, one dog. The dog runs things. |
+| 11 | First Sight Hill, rising | 11 s | First Sight Hill. Everybody stops here, and here's why. Look past the trees. Wait for it. |
+| 12 | The city, far off | 7 s | Olympus. The city by the sea. Built by the people in this stream. |
+| 13 | Flying down the road to the city | 9 s | Every house down there has somebody's name on it. Yours can be next. Just say hello. |
+| 14 | The Fields | 9 s | The farms. A barn, haystacks, oxen, beehives by the wall. This is where the city's bread begins. |
+| 15 | The gate of Olympus | 7 s | Through the gate. Nobody asks where you're from. Only your name. |
+| 16 | Round the city | 11 s | Homes, shops, a temple, a harbour. You start with a small place. Earn Bolts, and you build it bigger. |
+| 17 | Rising over the city | 10 s | Come back tomorrow and it's grown. Come back next week and you won't recognise your own street. |
+| 18 | Thalassa | 10 s | Thalassa, the harbour town. Fishing boats, a stone quay, a market hall. More places like this are coming. |
+| 19 | The High Sanctuary | 11 s | The High Sanctuary, the house of Zeus. He's watching now. So say your name in the chat, and take your place. |
+
+About 290 words in 164 seconds: she is speaking for roughly three quarters of it.
+
+## What it promises
+
+More than draft 2 did, at the owner's direction ("explain... how people can become part"): that commenting, tapping and sharing make you a citizen; that a citizen gets a job, a home and a name on it; that Bolts build a home bigger; that the city was built by the stream. The world does not do these by itself yet. They are the teaser's promises, word for word where possible.
+
+## Cost
+
+About 1,650 characters. At what draft 2 cost (612 credits for 1,260 characters), **about 800 ElevenLabs credits** for one take of all nineteen. A retake of one line is 30 to 50 credits.
+
+---
+
+# Draft 2 (recorded; plays today)
 
 **29 Nov 2026.** Backlog: ZW-066. **Recorded the same day at the owner's word** ("go ahead and record it"): nine clips in `assets/review/public/zeya/journey/`, voice "Zeya - option a", ElevenLabs `eleven_v3`, 612 credits. Not yet played in the world; waiting for his ear.
 

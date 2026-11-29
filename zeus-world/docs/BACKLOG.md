@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-068.**
+- **Next number: ZW-070.**
 
 ## Open
 
@@ -78,6 +78,8 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-065 | Enhancement | Open world: a volume control | Medium (proposed) | Shipped 28 Nov 2026; waiting for the owner's ear | 28 Nov 2026, owner |
 | ZW-066 | Enhancement | Zeya's lines for the open world's journey | Medium (proposed) | Recorded and built into the world 29 Nov 2026 (nine clips, 612 ElevenLabs credits; a Tell the story button); waiting for the owner's eye and ear | 29 Nov 2026, owner |
 | ZW-067 | Bug | Open world goes black after Zeya's narration was added | High | Fix shipped 29 Nov 2026; reproduced and confirmed fixed here, waiting for the owner | 29 Nov 2026, owner |
+| ZW-068 | Bug | Tell the story: no voice in the control room, though the world's sound is heard | High (proposed) | Fix shipped 29 Nov 2026; waiting for the owner's ear | 29 Nov 2026, owner |
+| ZW-069 | Enhancement | Zeya's narration: keep talking, match the pictures, walk through the homes and how to join | High | Draft 3 written 29 Nov 2026 (19 lines, one a shot); waiting for the owner's word to record (about 800 ElevenLabs credits) | 29 Nov 2026, owner |
 
 ## Closed
 
@@ -778,3 +780,20 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Why the tests passed:** they checked that her lines fired and that orders arrived, not that the picture was still being drawn or that the page was free of errors.
 - **Fixed:** the line is after the three-way choice, with a note saying it must stay there.
 - **Checked:** reproduced here (711 errors in twelve seconds, curtain stuck), then after the fix no errors, the curtain opening, the story's clock running, from the story and from a place. `livetest.mjs` now fails if any page throws an error at any time, and checks that the curtain opens during a telling.
+
+### ZW-068: No voice when the story is told
+
+- **Reported:** 29 Nov 2026, by the owner, with a picture of the control room (connected to OBS, Sound on, the button reading "Stop Zeya", the world drawing again): "no voice yet. i can hear music".
+- **Cause, as far as the picture shows:** by design. A control room linked to OBS ran the telling in silence, so that she would be heard once, in OBS. But the world's own sound plays in the control room and in OBS alike, so sound without her voice reads as broken.
+- **Changed:** linked to OBS, she is also heard in the control room whenever its Sound is on. With Sound off there, it stays silent and she is heard in OBS only.
+- **Not known:** whether she was heard in OBS itself during his test. That needs "Control audio via OBS" ticked on the source, or OBS playing the source to the speakers. Asked him.
+- **If both are heard at once and it echoes:** mute the Zeus Live tab in Chrome (right-click the tab, Mute site); OBS is unaffected.
+- **Owner, same day, with a second picture:** "i see speaker in browser", and "its wroks when i change it to 10 mins". So he listens to the browser, and heard her there once "by herself" was set: a telling started by the timer was never silenced, while one started by the button was. That confirms the cause above.
+- **Also changed:** when "by herself" fires on a page with controls, that page now starts the telling in OBS at the same moment, so the two do not drift apart; the picture in OBS waits twenty seconds longer than the page, so it only starts by itself when no control room is open.
+
+### ZW-069: The narration should keep talking and match the places
+
+- **Reported:** 29 Nov 2026, by the owner, after hearing draft 2 in the world: "the voice and places are not matching and she should be keep talking. explain what it is and how people can become part of the zeus world. repeated after explaining a place. focus on homes, and individual items, talk thru it and explain. make it more interesting. pause inbetween but silence will bore people".
+- **Why the words missed the pictures:** nine long clips, one a place, each started at a second worked out by arithmetic. Never heard against the picture before he did.
+- **Draft 3** (`NARRATION-DRAFT.md`): nineteen lines, one for every shot, each written to fit its shot's seconds and started with the shot, so words and picture cannot drift. She speaks for about three quarters of the lap. Each line names what is on screen, and how to join comes back after each place.
+- **Not recorded.** Paid: about 800 ElevenLabs credits. Waiting for his word.
