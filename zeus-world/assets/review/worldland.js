@@ -97,8 +97,8 @@ export function createLand({ scene, tickers, trees, workers = Math.max(2, Math.m
     m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, u);
       /* Far away, a ripple is smaller than a dot of the screen: its bright side is caught in one frame and missed in the next, and the
          water flickers (ZW-077; it showed from the story's first shot, high over Riverbend). So the ripples are flattened with distance:
-         full strength within 40 m, a fifth of it beyond 500 m. Far water should be a calm sheet with the sky in it anyway. */
-      sh.fragmentShader = sh.fragmentShader.replace('mapN.xy *= normalScale;', 'mapN.xy *= normalScale * mix( 1.0, 0.2, smoothstep( 40.0, 500.0, length( vViewPosition ) ) );');
+         full strength within 25 m, a tenth of it beyond 220 m (at 40 to 500 m the story's opening shot still showed speckle on the river). Far water should be a calm sheet with the sky in it anyway. */
+      sh.fragmentShader = sh.fragmentShader.replace('mapN.xy *= normalScale;', 'mapN.xy *= normalScale * mix( 1.0, 0.1, smoothstep( 25.0, 220.0, length( vViewPosition ) ) );');
       sh.fragmentShader = 'uniform vec2 uA; uniform vec2 uB; uniform vec2 uC;\n' + sh.fragmentShader.replace('texture2D( normalMap, vNormalMapUv )', banks
       // the river: broad swells, the main ripples, and a fine glitter, all going the same way, each drawn out along the stream
       ? '( texture2D( normalMap, vNormalMapUv * vec2( 0.31, 0.12 ) + uA + vec2( 0.37, 0.11 ) ) * 0.5 + texture2D( normalMap, vNormalMapUv * vec2( 0.83, 0.36 ) + uC ) * 0.42 + texture2D( normalMap, vNormalMapUv * vec2( 1.5, 0.62 ) + uB + vec2( 0.13, 0.61 ) ) * 0.08 )'

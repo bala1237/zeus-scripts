@@ -889,3 +889,4 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Owner, same day:** "its from the start in the story. from the begining". The story's first shot is from high above Riverbend, looking along the river: distant water. That agrees with the guess.
 - **Further change:** the ripples are flattened with distance (full strength within 40 m, a fifth beyond 500 m), since a ripple smaller than a dot of the screen is what flickers. Whether three.js still has the line this hooks into (`mapN.xy *= normalScale;`) is checked at build time only by eye; if a later version renames it, the fade silently stops.
 - **Not checked:** flicker cannot be seen in a still. Waiting for his eye.
+- **Tightened after a still of the story's opening shot:** with the fade set at 40 to 500 m the river still showed fine speckle from that height. Now 25 to 220 m, down to a tenth.
