@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-073.**
+- **Next number: ZW-076.**
 
 ## Open
 
@@ -83,6 +83,9 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-070 | Bug | Open world: Zeya and the world's sound echo, heard from the control room and OBS at once | High | Fix shipped 29 Nov 2026; waiting for the owner's ear | 29 Nov 2026, owner |
 | ZW-071 | Enhancement | How viewers take part: earned places (top commenters, top tappers, a plot for big support) | High | In discussion with the owner 29 Nov 2026; nothing built | 29 Nov 2026, owner |
 | ZW-072 | Enhancement | Zeya's narration: continuous, every place, about thirty minutes before it repeats | High | Shipped 29 Nov 2026 as Zeya's tour: 14 places, 102 lines, about 20 minutes a round (8,222 ElevenLabs credits); waiting for the owner's eye and ear | 29 Nov 2026, owner |
+| ZW-073 | Enhancement | Zeya's tour: a close shot on each thing as she speaks of it, with camera movement | High | In progress 29 Nov 2026 | 29 Nov 2026, owner |
+| ZW-074 | Enhancement | Show how a plot is built and grows: stages, luxury items, furniture, a tour inside the home | High | Planned, waiting for the owner's choices; nothing built | 29 Nov 2026, owner |
+| ZW-075 | Brainstorm | The game loop: Bolts, community buildings and the Top 20, statues, the catalogue, Super Fans and passports, Kings and Queens, and how the stream's details reach the world | High | Draft written 29 Nov 2026 (`GAME-LOOP.md`); waiting for the owner's seven decisions. Nothing built | 29 Nov 2026, owner |
 
 ## Closed
 
@@ -831,3 +834,24 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Not checked:** by eye or ear. The owner said no tests; this went out built and loaded, not run against the stand-in.
 - **Recorded 29 Nov 2026:** 102 lines, 16,949 characters, **8,222 ElevenLabs credits** (quoted: about 12,000). 18.4 minutes of speech; with the breaths between lines a round of the tour is about twenty minutes, short of the thirty asked for. More places or more lines a place would lengthen it, at about 450 credits a minute.
 - **Checked here:** the tour starts, heads for Riverbend, shows where she is beside the button, throws no errors, and stops. Not seen here: a whole place played through, because the camera's flight takes minutes at this machine's frame rate.
+
+### ZW-073: Close shots in Zeya's tour
+
+- **Reported:** 29 Nov 2026, by the owner, after hearing the tour: "The talking is fine. Now the focus of those individual items needs a close up when said. For now it's not happening. Tour up close with cinemas movement".
+- **Before:** at a place the camera went round the place's two or three general shots while she spoke, so a line about the well could play over a view of the whole village.
+- **Built:** every line can have its own camera move on the thing it is about (`looks` in `assets/review/zeyatour.js`): 72 of the 102 lines have one; the coast, the falls and the High Country, which have no single things to show, keep their own shots. A close shot is an arc round the thing, a push in or a rise. The picture cuts to it as the line begins and holds it for the length of the line.
+
+### ZW-074: Show a plot being built and growing, and the inside of a home
+
+- **Asked:** 29 Nov 2026, by the owner: "Also I guess we need to show how a plot is build and grows, getting upgraded with luxury items and furniture and inside home tour".
+- **What exists to do it with:** the homes are already made of parts in four grades (stone, ochre and gold-marble walls; plaster and marble upper floors; terracotta, slate, azure, garden and gold roofs; Doric and Ionic porches), there is a building kit (scaffolding, crane, stone blocks, timber, crates), and about twenty garden pieces (wall, gate, planters, pots, bench, lantern, pergola, dining set, bust, sundial, statue, lion head, plaque). The city page already has a way of raising a building from the ground behind scaffolding (`life.js`).
+- **What does not exist:** anything inside a home. The project has been exteriors only by a standing decision (`ROADMAP.md`, open question 3; `ASSET-BIBLE.md`, part 3). A tour inside needs a room and furniture to be modelled.
+- **Proposed in two steps (not started):** (1) a show plot by the road outside the city, which goes from bare ground to a grand villa in stages as Zeya talks it through, the garden pieces arriving one at a time, each with its close shot; all from existing models. (2) the inside: one furnished room for each grade of home, built by Blender script, with the camera going in through the door.
+- **Waiting for:** his word on step 1; for step 2, how the inside is shown (through the door, or the roof lifting off) and how many rooms.
+
+### ZW-075: The game loop
+
+- **Asked:** 29 Nov 2026, by the owner, in one long message ending "Let's expand on it". His words are kept whole in `GAME-LOOP.md`, part 1.
+- **Written:** `docs/GAME-LOOP.md`: the loop in one table, each piece worked out, eight further ideas, how his gifting details could reach the world (his app as the ledger, the world as the display, through OBS's remote control, with a by-hand panel first), seven decisions for him, a starting table for Bolts, and an order of building.
+- **Flagged to him:** statues for top supporters and a royal quarter rank people by support, which the constitution forbids (principles 1 and 5). His to overrule; if so, change it in writing.
+- **Nothing built.**

@@ -15,6 +15,8 @@ import { createAnimals } from './worldanimals.js';
 import { createLife } from './worldlife.js';
 import { createSound } from './worldsound.js';
 import { createVoice } from './worldvoice.js';
+import { TOUR } from './zeyatour.js';
+import { TIMES } from './zeyatimes.js';
 import { createPeople } from './worldpeople.js';
 import { connectObs } from './obsremote.js';
 import { pageQuery, host, onceOnly, sceneReady } from './source.js';
@@ -70,7 +72,20 @@ if ($('vol')) { if (sound) setVolume(sound.volume); else $('vol').disabled = tru
 const keepN = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? d : Number(v) || 0; } catch { return d; } };
 let every = q.has('tell') ? Number(q.get('tell')) || 0 : 0, quiet = 0;   // ?tell=1: she starts by herself after that many minutes (for a source nobody is steering); otherwise only when asked
 voice = SHOT ? null : createVoice({ go: tourGo, volume: () => (audible() ? (sound ? sound.volume : 0.8) : 0), duck: (k) => sound?.duck(k), onChange: () => markZeya() });
-function markZeya() { const b = $('zeya'); if (!b || !voice) return; b.classList.toggle('on', voice.telling); b.textContent = voice.telling ? 'Stop Zeya' : 'Tell the story'; const n = $('zeyaAt'); if (n) n.textContent = voice.telling && voice.at ? (voice.at.line ? `Zeya: ${voice.at.name}, ${voice.at.line}` : `Zeya: on the way to ${voice.at.name}`) : ''; }
+// ---------- the close shots of the tour (ZW-073): as each of her lines begins, the camera cuts to the thing the line is about.
+// Where that is comes from `looks` in zeyatour.js, in metres from the place's centre; here it becomes a point in the world.
+const farm0 = built.spots.farms.reduce((b, f) => (Math.hypot(f.x + 334, f.z + 78) < Math.hypot(b.x + 334, b.z + 78) ? f : b)), CENTRE = { village: places.village, mill: built.spots.mill, jetty: built.spots.jetty, ford: places.ford, hills: places.hut1, farm: farm0, grove: places.grove, ruins: places.ruins, crest: places.crest, city: { x: 0, z: 0 }, harbour: built.spots.harbour, sanctuary: places.sanctuary };
+function lookFor(key, L) { if (!L) return null; if (L.shot != null) return L; const c = CENTRE[L.o || key]; if (!c) return null;
+  // the farm's metres are to its front and to its right, as it is built; everywhere else they are the world's x and z
+  const pt = (a) => (key === 'farm' && !L.o ? [c.x + Math.sin(c.ry) * a[0] + Math.cos(c.ry) * a[1], c.z + Math.cos(c.ry) * a[0] - Math.sin(c.ry) * a[1]] : [c.x + a[0], c.z + a[1]]);
+  const [x, z] = pt(L.at), pair = (v, d) => (Array.isArray(v) ? v : [v ?? d, v ?? d]), [r0, r1] = pair(L.r, 14), [h0, h1] = pair(L.h, 3), sweep = L.sweep ?? 0.5; let from = L.from;
+  if (from == null) { let t = L.toward === 'from-city' ? [2 * x, 2 * z] : Array.isArray(L.toward) ? pt(L.toward) : [c.x, c.z]; if (Math.hypot(t[0] - x, t[1] - z) < 0.5) t = [x + 1, z + 0.6]; from = Math.atan2(t[1] - z, t[0] - x) - sweep / 2; }
+  return { x, z, min: L.min, o: { r0, r1, h0, h1, th: L.th ?? 1.5, from, sweep, fov: L.fov ?? 40 } }; }
+let lookKey = '';
+function tourLook() { const at = voice?.telling && voice.at; if (!at || !at.line) { lookKey = ''; return; } const id = at.key + at.line; if (id === lookKey) return; lookKey = id;
+  const p = TOUR.find((x) => x.key === at.key), L = lookFor(at.key, p?.looks?.[at.line - 1]), sec = (TIMES[`${at.key}-${String(at.line).padStart(2, '0')}`] || 10) + 1.0;
+  dir.key = at.key; dir.clock = 0; if (L) { dir.look = L; dir.lookSec = sec; dir.mode = 'look'; } else if (dir.mode !== 'place') dir.mode = 'place'; }
+function markZeya() { tourLook(); const b = $('zeya'); if (!b || !voice) return; b.classList.toggle('on', voice.telling); b.textContent = voice.telling ? 'Stop Zeya' : 'Tell the story'; const n = $('zeyaAt'); if (n) n.textContent = voice.telling && voice.at ? (voice.at.line ? `Zeya: ${voice.at.name}, ${voice.at.line}` : `Zeya: on the way to ${voice.at.name}`) : ''; }
 function tellStory() { if (!voice) return; quiet = 0; voice.begin(0); }
 function hushZeya() { if (!voice?.telling) return; voice.stop(); quiet = 0; backToStory(); }   // the picture goes back to the journey
 function setEvery(min) { every = Math.max(0, Number(min) || 0); quiet = 0; try { localStorage.setItem('world-tell-every', String(every)); } catch { /* private window */ } if ($('every')) $('every').value = String(every); }
@@ -116,6 +131,7 @@ let lastT = 0;
 function step(t) { const dt = Math.min(0.1, Math.max(0, t - lastT)); lastT = t; dir.clock += dt;
   if (dir.mode === 'story') { dir.storyAt += dt; dir.pose = cine.story(dir.storyAt); }
   else if (dir.mode === 'place') dir.pose = cine.place(dir.key, dir.clock);
+  else if (dir.mode === 'look') dir.pose = (dir.look.shot != null ? cine.placeShot(dir.key, dir.look.shot, dir.clock / dir.lookSec) : cine.look(dir.look, dir.clock / dir.lookSec)) || cine.place(dir.key, dir.clock);
   else { const u = Math.min(1, dir.clock / dir.sec); dir.pose = cine.flight(dir.from, dir.to, u); if (u >= 1) { const f = dir.then; dir.then = null; f && f(); } }
   // Zeya's lines, and her telling the story by herself. This must come after the three-way choice above, never inside it (ZW-067).
   if (voice && every > 0 && !voice.telling && !SHOT) { quiet += dt; if (quiet > every * 60 + (q.get('ui') === '0' ? 20 : 0)) { tellStory(); tell({ cmd: 'tell' }); } }   // a page with controls starts OBS with it, so the two stay together; the picture alone waits 20 s longer, so that it leads only when no such page is open
@@ -124,7 +140,7 @@ let frameNo = 0;
 function frame(t) { for (const f of tickers) f(t); frameNo++; aimSun(); sun.shadow.needsUpdate = true; const nx = upcoming(); land.update(camera.position, false, nx ? { x: nx.p[0], y: nx.p[1], z: nx.p[2] } : null); trees.update(camera.position); animals?.update(camera.position); built.update(camera.position, focus); renderer.render(scene, camera);
   if (q.get('debug') === '1') { const s = land.stats(), i = renderer.info.render; $('dbg').style.display = 'block'; $('dbg').textContent = `${dir.mode}${dir.key ? ' ' + dir.key : ''}  shot ${dir.pose?.beat ?? '-'}  squares ${s.squares}/${s.wanted}  trees ${s.trees} (${s.inFull} full, ${s.inFar} close)  calls ${i.calls}  triangles ${(i.triangles / 1e6).toFixed(2)}M  fps ${fps.toFixed(0)}`; } }
 let fps = 0;
-window.__world = { air, sound, voice, renderer, scene, camera, land, built, cine, dir, people, tickers, heightAt, places, city, go, backToStory };
+window.__world = { air, sound, voice, lookFor, renderer, scene, camera, land, built, cine, dir, people, tickers, heightAt, places, city, go, backToStory };
 
 if (SHOT) { // one still: a story shot, a place, or a chosen camera
   let pose; if (q.get('cam')) { const c = q.get('cam').split(',').map(Number); pose = { p: c.slice(0, 3), t: c.slice(3, 6), fov: Number(q.get('fov')) || 40, roll: 0, shake: 0 }; }
