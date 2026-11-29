@@ -875,3 +875,4 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Checked:** stills of the falls, the ford, the mill and the coast, before and after.
 - **Not checked:** the movement, which is half of what was asked for. Stills cannot show whether it flows. The owner's eye on the preview.
 - **Known to remain:** the river runs in a steep-sided trench that reads as a canal; that is the ground's shape, not the water.
+- **Owner, 29 Nov 2026:** "People supporting battle gets extra bolts. Think about the approach". Proposal written as section 6a of `GAME-LOOP.md`: Bolts doubled for everything during a battle, tripled in the last minute, a flat victory share for everyone who took part, nothing lost in defeat, the three greatest supporters named Defenders (with the existing hero film), all worked out in his app and only shown by the world. Waiting for his word on the numbers.

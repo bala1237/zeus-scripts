@@ -119,6 +119,27 @@ If his app cannot reach OBS, the fallback is a small page-to-page link on the sa
 
 **Still open:** the rates for Bolts (section 7 is only a start); what things cost in Bolts; whether a statue lasts only the day or stays until the next stream; whether a King or Queen keeps the title for good.
 
+## 6a. Battles: extra Bolts for those who support them (proposal, 29 Nov 2026)
+
+The owner: "People supporting battle gets extra bolts. Think about the approach."
+
+**The idea in one line:** while a battle is on, everything counts for more, the last minute most of all, and winning pays everyone who took part.
+
+| Part | Proposal | Why |
+| --- | --- | --- |
+| A multiplier while the battle runs | Every Bolt earned during a battle is doubled: support, and comments and taps too | Simple to say ("everything counts double"), and it keeps people who cannot spend in the fight |
+| The last stand | Tripled in the final minute | Battles are won at the end; this pulls the room together exactly then |
+| The victory share | If the battle is won, everyone who did anything during it gets the same flat bonus | The win belongs to the room, not only to the biggest supporter |
+| Nothing lost | A lost battle takes nothing away. Those who took part still keep their doubled Bolts | The rule that what is earned is never taken away |
+| Defenders | The battle's three greatest supporters are named Defenders: their names on the gate until the next battle, and the hero film that already exists is theirs | Uses what is built (the hero films were made for a battle's top supporters) |
+| Shown in the world | A banner while it runs ("Bolts doubled", then "The last stand"), the wall's defence filling with what the room earns, and the battle scene driven by the real score | People must see that it is worth more now, or it changes nothing |
+
+**Where it is worked out:** in the owner's app, the ledger, like everything else. It knows when a battle starts and ends and the score. It applies the multiplier and tells the world: battle started, the score as it moves, the last minute, the result, the Defenders. The world only shows it.
+
+**What Zeya says:** "A rival is at the gate. From now until it's over, everything you do counts double." and, in the last minute, "This is the last stand. Triple. Go."
+
+**To decide:** the two multipliers (2 and 3 are a start); the size of the victory share; whether a lost battle gives a small "you stood with us" bonus as well; whether Defenders are three or more.
+
 ## 7. A starting table for Bolts (to be changed)
 
 | Action | Bolts |
