@@ -43,7 +43,12 @@ if (OUT) { // ---------- the picture
   view.addEventListener('load', () => { if (view.src) setTimeout(open, 150); });
   // a scene says when it listens; what was kept for it is handed over then
   addEventListener('message', (e) => { if (e.origin !== location.origin || !e.data?.zeusReady || e.data.zeusReady !== now) return; listening = true; if ((kept[now] || []).length) open(); for (const [name, d] of kept[now] || []) hand(now, name, d); kept[now] = []; });   // an order was waiting (a film to play): show it at once
-  const order = (m) => { if (!m || typeof m !== 'object') return; if (m.cmd === 'show') show(m.scene, m.opts || ''); };
+  /* The picture keeps itself up to date (ZW-092). OBS loads this page once and goes on showing that copy for days: after something new
+     is published the control room in the browser is new and the picture in OBS is old, and the old picture does not know the new places,
+     settings or orders (the owner's statue names showed in the browser and not in OBS for this reason). So the control room says which
+     build it is, and a picture of another build loads itself afresh, once for each build it is told of. */
+  const renew = (id) => { if (!id || id === 'dev' || BUILD === 'dev' || id === BUILD) return; let done = null; try { done = sessionStorage.getItem('zeus-renewed-for'); } catch { /* no storage */ } if (done === id) return; try { sessionStorage.setItem('zeus-renewed-for', id); } catch { /* no storage */ } location.reload(); };
+  const order = (m) => { if (!m || typeof m !== 'object') return; if (m.cmd === 'show') show(m.scene, m.opts || ''); else if (m.cmd === 'build') renew(m.id); };
   addEventListener('zeusLive', (e) => { if (fresh(e.detail)) order(e.detail); }); if (chan) chan.onmessage = (e) => order(e.data);
   for (const [key, s] of Object.entries(SCENES)) if (s.event) addEventListener(s.event, (e) => { const d = e.detail;
     if (key !== now) { if (key === 'hero' && d?.cmd === 'play') show('hero', store.get('opts-hero') || ''); else return; }   // an order for a scene that is not on screen is dropped; a film told to play comes on screen
@@ -64,12 +69,15 @@ if (OUT) { // ---------- the picture
   // the one connection to OBS. The scenes' own pages, shown here in the frame, send their orders through it (window.zeusLive).
   const emit = async (name, data) => { if (!obs) throw new Error('not connected to OBS (the bar at the top)'); await obs.emit(name, { ...data, _n: ++n }); if (name === 'zeusHero' && data?.cmd === 'play' && sent !== 'hero') { sent = 'hero'; store.set('sent', sent); mark(); } };
   window.zeusLive = { emit, connected: () => !!obs };
+  /* which build this control room is, told to the picture on connecting and every half minute after (see renew, above) */
+  setInterval(() => { if (obs) obs.emit('zeusLive', { cmd: 'build', id: BUILD, _n: ++n }).catch(() => {}); }, 30000);
   $('show').addEventListener('click', async () => { const m = { cmd: 'show', scene: tab, opts: store.get('opts-' + tab) || '' }; chan?.postMessage(m);
     try { await emit('zeusLive', m); sent = tab; store.set('sent', sent); mark(); view.contentWindow.dispatchEvent(new CustomEvent('zeusShown')); } catch (e) { say(e.message); } });
   // if OBS drops the connection, say why and join again (as the world's remote does, ZW-055)
   const connect = async () => { clearTimeout(again); if (obs) return; say('connecting');
     try { obs = await connectObs({ password: $('obsPass').value, port: Number(q.get('obsport')) || 4455, onClose: (e) => { obs = null; const why = { 4009: 'OBS refused the password', 4011: 'OBS restarted its WebSocket server', 1001: 'OBS was closed', 1006: 'OBS went away' }[e?.code] || `code ${e?.code ?? '?'}`; say(`connection to OBS closed (${why}); trying again…`); again = setTimeout(connect, 3000); } });
       store.set('obspass', $('obsPass').value); tries = 0; const src = await obs.findBrowserSource('live.html').catch(() => null);
+      obs.emit('zeusLive', { cmd: 'build', id: BUILD, _n: ++n }).catch(() => {});
       say(src ? `connected · source "${src.name}"` : 'connected, but OBS has no browser source with live.html in its address: add one with "Copy the address for OBS"'); }
     catch (e) { obs = null; const retry = tries++ < 20 && !/password/.test(e.message); say(e.message + (retry ? '; trying again…' : '')); if (retry) again = setTimeout(connect, 3000); } };
   const old = () => { try { return localStorage.getItem('world-obspass') ?? localStorage.getItem('hero-obspass'); } catch { return null; } };   // the password typed on the older pages

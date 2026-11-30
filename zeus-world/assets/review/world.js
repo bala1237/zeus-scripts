@@ -15,6 +15,9 @@ import { createAnimals } from './worldanimals.js';
 import { createLife } from './worldlife.js';
 import { createSound } from './worldsound.js';
 import { createVoice } from './worldvoice.js';
+import { royals } from './royals.js';
+import { STATUES } from './royalstatue.js';
+import { createIsle } from './royalisle.js';
 import { createBus, mountBusPanel } from './studiobus.js';
 import { TOUR, LOOKS_CHECKED } from './zeyatour.js';
 import { TIMES } from './zeyatimes.js';
@@ -39,6 +42,7 @@ const built = await createPlaces({ scene, heightAt, places, camps, roadside, riv
 const cine = createCine({ heightAt, road: roadPath, riverPath: river().map((p) => [p[0], p[3], p[1]]), places });
 const rv = river(), air = await createAir({ scene, renderer, tickers, lamps: built.lamps, mistAt: rv.filter((p, i) => i % Math.max(1, Math.floor(rv.length / 70)) === 0).map((p) => [p[0], p[3], p[1]]), start: light }), sun = air.sun, dome = air.dome, aimSun = () => air.follow(camera.position, focus);
 const animals = q.get('animals') === '0' ? null : await createAnimals({ scene, heightAt, spots: built.spots, tickers });
+const isle = await createIsle({ scene, place: places.island, heightAt }).catch((e) => { console.warn('the Royal Isle could not be built', e); return null; });   /* the Kings and Queens' island: the court of statues (ZW-089) */
 const life = q.get('life') === '0' ? null : await createLife({ scene, built, places, heightAt, tickers, camera });
 await air.set(light); // again, so that what was made after the light (smoke) takes its colours
 // sound: on a page with controls it waits for the Sound button (a browser will not let a page make sound before a click); with ?ui=0, as a
@@ -62,8 +66,18 @@ $('story').addEventListener('click', () => { voice?.stop(); backToStory(); tell(
 function setAir(k) { if (!AIR[k]) return; air.set(k).then(() => { if (document.body.classList.contains('plain')) return; for (const b of $('airs').children) b.classList.toggle('on', b.dataset.k === k); }); }
 for (const [k, a] of Object.entries(AIR)) { const b = document.createElement('button'); b.textContent = a.name; b.dataset.k = k; b.style.marginRight = '6px'; b.classList.toggle('on', k === light); b.addEventListener('click', () => { setAir(k); tell({ cmd: 'air', key: k }); }); $('airs').append(b); }
 $('bolt').addEventListener('click', () => { air.strike(); tell({ cmd: 'bolt' }); });
-function setSound(want) { if (!sound) return; const p = want ? sound.start() : (sound.stop(), Promise.resolve(false)); Promise.resolve(p).then(() => { const b = $('sound'); if (b) { b.classList.toggle('on', sound.on); b.textContent = sound.on ? 'Sound on' : 'Sound off'; } }); }
-if ($('sound')) $('sound').addEventListener('click', () => { const w = !sound?.on; setSound(w); tell({ cmd: 'sound', on: w }); });
+/* The Sound button says what is WANTED, here and on the stream, and it is remembered (ZW-090). Before, the picture in OBS switched its
+   sound on by itself when it loaded, while the button in the control room began at "Sound off": the two agreed only after a click, so
+   the owner heard the world with the button saying off. Now: the control room begins at off unless it was left on; whenever it becomes
+   linked to OBS, and whenever the scene is put on the stream, it tells the picture; the picture remembers what it was last told, and
+   sounds by itself only if it has never been told anything. */
+const soundKept = () => { try { return localStorage.getItem('world-sound'); } catch { return null; } };
+let wantSound = q.get('sound') === '1' ? true : soundKept() != null ? soundKept() === '1' : q.get('ui') === '0';
+function setSound(want) { if (!sound) return; wantSound = !!want; try { localStorage.setItem('world-sound', wantSound ? '1' : '0'); } catch { /* private window */ } const b = $('sound'); if (b) { b.classList.toggle('on', wantSound); b.textContent = wantSound ? 'Sound on' : 'Sound off'; }
+  if (wantSound) Promise.resolve(sound.start()).catch(() => {}); else sound.stop(); }
+if ($('sound')) $('sound').addEventListener('click', () => { setSound(!wantSound); tell({ cmd: 'sound', on: wantSound }); });
+/* a browser will not let a page make sound before it has been clicked: if sound is wanted and could not start, the first click anywhere starts it */
+addEventListener('pointerdown', () => { if (sound && wantSound && !sound.running) Promise.resolve(sound.start()).catch(() => {}); });
 let voice = null;   // Zeya's narration, made further down; named here because the volume slider reaches for it
 // volume (ZW-065): the slider sets this page's sound and, through the remote, the sound in OBS. It is remembered, here and in OBS.
 function setVolume(v) { if (!sound) return; sound.setVolume(v); voice?.level(); try { localStorage.setItem('world-vol', String(sound.volume)); } catch { /* private window */ } const r = $('vol'); if (r) { r.value = String(Math.round(sound.volume * 100)); $('volN').textContent = r.value + '%'; } }
@@ -108,15 +122,36 @@ if ($('zeya')) $('zeya').addEventListener('click', () => { if (voice?.telling) {
 if ($('every')) { $('every').value = String(every); $('every').addEventListener('change', () => { setEvery($('every').value); tell({ cmd: 'every', min: every }); }); }
 window.worldTell = tellStory; window.worldHush = hushZeya;
 // the control room has just put this scene on the stream: tell it the sound's state, so that OBS starts as this page is set
-addEventListener('zeusShown', () => { if (sound) { tell({ cmd: 'volume', v: sound.volume }); tell({ cmd: 'sound', on: sound.on }); } tell({ cmd: 'every', min: every }); });
-if (sound && (q.get('ui') === '0' || q.get('sound') === '1')) setSound(true);
+addEventListener('zeusShown', () => { tell(royalsOrder()); if (sound) { tell({ cmd: 'volume', v: sound.volume }); tell({ cmd: 'sound', on: wantSound }); } tell({ cmd: 'every', min: every }); });
+if (sound) setSound(wantSound);
+/* the moment this page becomes linked to OBS, the picture there is told how the sound is set here: it may have been sounding since it loaded */
+/* And the standing settings are sent AGAIN every twenty seconds while linked (ZW-092): the statues' names, the sound, the volume. The picture
+   in OBS keeps its own copy of them (OBS has its own browser storage) and cannot ask for them: nothing comes back from OBS. So a picture
+   that was not there when a name was typed, or that OBS has just loaded afresh, or that was showing another scene at the time, would
+   never have learned it. The owner saw his names in the browser and not in OBS for this reason. Sending the same thing again changes nothing. */
+if (q.get('ui') !== '0' && !SHOT) { let was = false, since = 0; const settings = () => { tell(royalsOrder(), true); if (sound) { tell({ cmd: 'sound', on: wantSound }, true); tell({ cmd: 'volume', v: sound.volume }, true); } };
+  setInterval(() => { const l = linked(); since += 1.5; if (l && (!was || since >= 20)) { since = 0; settings(); } was = l; }, 1500); }
 window.worldGo = go; window.worldStory = backToStory; window.worldLight = setAir; window.worldSound = setSound;
 // ---------- the remote (phase 4). A page without controls (a browser source in OBS) does what it is told: by OBS itself (an event OBS
 // hands to every browser source) or by another tab of the same browser. The page with controls is the remote: once connected to OBS on
 // this computer, Story and the place buttons steer the world in OBS as well as here.
-const chan = 'BroadcastChannel' in window ? new BroadcastChannel('zeus-world') : null, obey = (m) => { if (!m || typeof m !== 'object') return; if (m.cmd === 'go') go(m.key); else if (m.cmd === 'story') { voice?.stop(); backToStory(); } else if (m.cmd === 'air') setAir(m.key); else if (m.cmd === 'bolt') air.strike(); else if (m.cmd === 'sound') setSound(!!m.on); else if (m.cmd === 'volume') setVolume(m.v); else if (m.cmd === 'tell') tellStory(); else if (m.cmd === 'hush') hushZeya(); else if (m.cmd === 'every') setEvery(m.min); };
-const fresh = onceOnly(); addEventListener('zeusWorld', (e) => { if (fresh(e.detail)) obey(e.detail); }); if (chan && q.get('ui') === '0') chan.onmessage = (e) => obey(e.data); sceneReady('world');
-let obs = null; const tell = (m) => { if (q.get('ui') === '0' || SHOT) return; chan?.postMessage(m); const via = host || obs; if (via) via.emit('zeusWorld', m).then(() => { $('obsStatus').textContent = m.cmd === 'go' ? `OBS: flying to ${cine.places[m.key].name[0]}` : m.cmd === 'air' ? `OBS: ${AIR[m.key].name.toLowerCase()}` : m.cmd === 'bolt' ? 'OBS: lightning' : m.cmd === 'sound' ? `OBS: sound ${m.on ? 'on' : 'off'}` : m.cmd === 'volume' ? `OBS: volume ${Math.round(m.v * 100)}%` : m.cmd === 'tell' ? 'OBS: Zeya is telling the story' : m.cmd === 'hush' ? 'OBS: Zeya stopped' : m.cmd === 'every' ? (m.min ? `OBS: Zeya tells it every ${m.min} minutes` : 'OBS: Zeya speaks only when asked') : 'OBS: back to the story'; }).catch((e) => { $('obsStatus').textContent = 'OBS: ' + e.message; }); };
+/* The names on the island's statues (ZW-089): ten places, typed here, kept by the browser, sent to the picture in OBS. The statues are not
+   in the world yet; the names are ready for them (window.__world.royals), and assets/review/statues.html shows them on its plaques. */
+/* The names go to OBS as ONE PIECE OF TEXT, not as a list (ZW-092). OBS's remote control carries an order as its own kind of data, in which a
+   list may hold only objects: a list of plain texts arrives EMPTY. So `list: ['Soraya', 'Aria']` reached the picture as `list: []`, the
+   picture had no names, and nothing said why; a stand-in for OBS that passes the order through untouched did not show it. Anything sent
+   through OBS must be text, numbers, yes/no, or objects of those: never a list of texts or numbers. */
+const royalsOrder = () => ({ cmd: 'royals', names: JSON.stringify(royals.list()) });
+function drawRoyals() { const box = $('royalRows'); if (!box) return; const list = royals.list(); if (!box.children.length) list.forEach((_, i) => { const l = document.createElement('label'), inp = document.createElement('input'); l.style.cssText = 'display:flex;align-items:center;gap:6px;font-weight:500'; const t = STATUES[i] ? STATUES[i].title.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase()) : `Statue ${i + 1}`, cap = document.createElement('span'); cap.textContent = t; cap.style.cssText = 'flex:0 0 118px;opacity:.9'; l.append(cap, inp); inp.maxLength = royals.LEN; inp.placeholder = STATUES[i] ? 'her name' : 'not made yet'; inp.autocomplete = 'off'; inp.style.cssText = 'flex:1;min-width:0;font:inherit;padding:6px 8px;border-radius:6px;border:1px solid #3a4660;background:#141a26;color:#fff';
+    const keep = () => { const all = [...box.querySelectorAll('input')].map((e) => e.value); if (royals.set(all)) tell(royalsOrder()); drawRoyals(); }; inp.addEventListener('change', keep); inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') inp.blur(); e.stopPropagation(); /* typing a name must not steer the world (the number keys go to places) */ }); box.append(l); });
+  [...box.querySelectorAll('input')].forEach((e, i) => { if (document.activeElement !== e) e.value = list[i]; }); const n = royals.named().length; if ($('royalCount')) $('royalCount').textContent = n ? `(${n} of ${royals.MAX})` : '(none yet)'; }
+drawRoyals();
+const chan = 'BroadcastChannel' in window ? new BroadcastChannel('zeus-world') : null, obey = (m) => { if (!m || typeof m !== 'object') return; if (m.cmd === 'go') go(m.key); else if (m.cmd === 'story') { voice?.stop(); backToStory(); } else if (m.cmd === 'air') setAir(m.key); else if (m.cmd === 'bolt') air.strike(); else if (m.cmd === 'sound') setSound(!!m.on); else if (m.cmd === 'volume') setVolume(m.v); else if (m.cmd === 'tell') tellStory(); else if (m.cmd === 'hush') hushZeya(); else if (m.cmd === 'every') setEvery(m.min); else if (m.cmd === 'royals') { let l = m.list; if (typeof m.names === 'string') { try { l = JSON.parse(m.names); } catch { l = null; } } if (Array.isArray(l) && (typeof m.names === 'string' || l.length)) { royals.set(l); drawRoyals(); } } };   /* an order with a bare empty list and no `names` is the damaged form described at royalsOrder: it is not obeyed, or it would wipe the names */
+/* A standing setting (the statues' names, sound on or off, the volume) is obeyed by EVERY copy of the world, including one that OBS shows by
+   its own address and not inside live.html (ZW-092). Such a copy ignores the control room's orders, so that a film or a flight is not
+   played twice (ZW-061); but that left it deaf to the names and to "Sound off" as well, and setting those twice does no harm. */
+const fresh = onceOnly(), STANDING = ['royals', 'sound', 'volume']; addEventListener('zeusWorld', (e) => { const m = e.detail; if (fresh(m) || (m && STANDING.includes(m.cmd))) obey(m); }); if (chan && q.get('ui') === '0') chan.onmessage = (e) => obey(e.data); sceneReady('world');
+let obs = null; const tell = (m, quiet = false) => { if (q.get('ui') === '0' || SHOT) return; chan?.postMessage(m); const via = host || obs; if (via) via.emit('zeusWorld', m).then(() => { if (quiet) return; /* a setting sent again by itself: no need to say so */ $('obsStatus').textContent = m.cmd === 'go' ? `OBS: flying to ${cine.places[m.key].name[0]}` : m.cmd === 'air' ? `OBS: ${AIR[m.key].name.toLowerCase()}` : m.cmd === 'bolt' ? 'OBS: lightning' : m.cmd === 'sound' ? `OBS: sound ${m.on ? 'on' : 'off'}` : m.cmd === 'volume' ? `OBS: volume ${Math.round(m.v * 100)}%` : m.cmd === 'tell' ? 'OBS: Zeya is telling the story' : m.cmd === 'hush' ? 'OBS: Zeya stopped' : m.cmd === 'every' ? (m.min ? `OBS: Zeya tells it every ${m.min} minutes` : 'OBS: Zeya speaks only when asked') : m.cmd === 'royals' ? 'OBS: statue names sent' : 'OBS: back to the story'; }).catch((e) => { $('obsStatus').textContent = 'OBS: ' + e.message; }); };
 if (host && !document.body.classList.contains('plain')) { $('obsPass').parentElement.style.display = $('obsConnect').style.display = 'none'; $('obsStatus').textContent = 'OBS is connected from the bar at the top'; }
 else if (!document.body.classList.contains('plain')) { const keep = { get: () => { try { return localStorage.getItem('world-obspass'); } catch { return null; } }, set: (v) => { try { localStorage.setItem('world-obspass', v); } catch { /* private window */ } } }; $('obsPass').value = keep.get() || '';
   // if OBS drops the connection (it does whenever its WebSocket settings are applied, or OBS restarts), the page says why and joins again by itself
@@ -132,6 +167,8 @@ function apply(pose, t) { const k = pose.shake || 0; camera.position.set(pose.p[
   if (camera.fov !== pose.fov) { camera.fov = pose.fov; camera.updateProjectionMatrix(); } camera.up.set(0, 1, 0); camera.lookAt(T);
   // the breath and tremor of a held camera: tiny turns, slow and quicker together, less through a long lens
   const a = k * 0.0045 * (pose.fov / 40); camera.rotateX(a * (Math.sin(t * 1.3) + 0.5 * Math.sin(t * 3.1 + 1))); camera.rotateY(a * (Math.sin(t * 1.1 + 2) + 0.5 * Math.sin(t * 2.7))); camera.rotateZ((pose.roll || 0) + a * 0.5 * Math.sin(t * 0.9));
+  /* a shot of one of the island's statues is captioned with her name and her title for as long as it lasts (ZW-092): the name is on her plate too, but a plate is small on a phone */
+  if (pose.statue != null && !pose.title && STATUES[pose.statue]) { const nm = royals.list()[pose.statue]; pose.title = nm ? [nm, STATUES[pose.statue].title] : [STATUES[pose.statue].title.replace(/\B\w+/g, (w) => w.toLowerCase()), 'Royal Supporter']; }
   $('curtain').style.opacity = String(pose.fade || 0); showTitle(pose.title || null);
   // the shadows follow the ground in front of the camera
   camera.getWorldDirection(ahead); const reach = Math.min(130, Math.max(20, V.copy(T).sub(camera.position).length())); focus.copy(camera.position).addScaledVector(ahead, reach); focus.y = heightAt(focus.x, focus.z); }
@@ -148,7 +185,7 @@ let frameNo = 0;
 function frame(t) { for (const f of tickers) f(t); frameNo++; aimSun(); sun.shadow.needsUpdate = true; const nx = upcoming(); land.update(camera.position, false, nx ? { x: nx.p[0], y: nx.p[1], z: nx.p[2] } : null); trees.update(camera.position); animals?.update(camera.position); built.update(camera.position, focus); renderer.render(scene, camera);
   if (q.get('debug') === '1') { const s = land.stats(), i = renderer.info.render; $('dbg').style.display = 'block'; $('dbg').textContent = `${dir.mode}${dir.key ? ' ' + dir.key : ''}  shot ${dir.pose?.beat ?? '-'}  squares ${s.squares}/${s.wanted}  trees ${s.trees} (${s.inFull} full, ${s.inFar} close)  calls ${i.calls}  triangles ${(i.triangles / 1e6).toFixed(2)}M  fps ${fps.toFixed(0)}`; } }
 let fps = 0;
-window.__world = { air, sound, voice, lookFor, renderer, scene, camera, land, built, cine, dir, people, tickers, heightAt, places, city, go, backToStory };
+window.__world = { royals, isle, air, sound, voice, lookFor, renderer, scene, camera, land, built, cine, dir, people, tickers, heightAt, places, city, go, backToStory };
 
 if (SHOT) { // one still: a story shot, a place, or a chosen camera
   let pose; if (q.get('cam')) { const c = q.get('cam').split(',').map(Number); pose = { p: c.slice(0, 3), t: c.slice(3, 6), fov: Number(q.get('fov')) || 40, roll: 0, shake: 0 }; }

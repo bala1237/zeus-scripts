@@ -10,6 +10,7 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) 
 const add = (a, b, k = 1) => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k], lerp = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
 
 import { falls } from './worldgen.js';
+import { COURT, statueInWorld } from './royalcourt.js';
 
 export function createCine({ heightAt, road, riverPath, places }) {
   // a line through the land, measured, so that a point any distance along it can be asked for
@@ -116,10 +117,20 @@ export function createCine({ heightAt, road, riverPath, places }) {
     mill: { name: ['The Mill', 'on the river behind the village'], shots: [{ shot: 'orbit', a: at(P.millshelf.x, P.millshelf.z - 8), sec: 12, o: { r: 30, h0: 5, h1: 11, from: -2.5, sweep: 1.3, th: 3, fov: 44 }, min: 2.5 }, { shot: 'rise', a: at(P.millshelf.x, P.millshelf.z - 8), sec: 10, o: { r0: 34, r1: 140, h0: 8, h1: 90, from: -2.2, sweep: 0.7, th: 2 } }] },
     hills: { name: ['The Shepherds’ Hill', 'a hut, a flock and a dog'], shots: [{ shot: 'orbit', a: { p: [P.hut1.x + 10, 0, P.hut1.z + 8], d: [1, 0, 0], s: 0 }, sec: 13, o: { r: 46, h0: 9, h1: 16, sweep: 1.2, th: 1.5, fov: 44 } }, { shot: 'rise', a: { p: [P.hut1.x + 10, 0, P.hut1.z + 8], d: [1, 0, 0], s: 0 }, sec: 10, o: { r0: 30, r1: 130, h0: 8, h1: 90, sweep: 0.7, th: 2 } }] },
     farm: { name: ['A Farm in the Fields', 'barn, threshing floor and oxen'], shots: [{ shot: 'orbit', a: { p: [-334, 0, -78], d: [1, 0, 0], s: 0 }, sec: 13, o: { r: 62, h0: 12, h1: 22, sweep: 1.2, th: 2, fov: 44 } }, { shot: 'top', a: { p: [-334, 0, -78], d: [1, 0, 0], s: 0 }, sec: 8, o: {} }] },
+    /* The Royal Isle (ZW-089): the court of statues faces the city, which is to the west of it (towards smaller x). So 'from: Math.PI' puts the
+       camera on the city's side, looking at the court's front. The first shot comes in low over the sea; the second goes round the court. */
+    island: { name: ['The Royal Isle', 'the court of the Kings and Queens'], shots: [{ shot: 'orbit', a: { p: [P.island.x, 0, P.island.z], d: [1, 0, 0], s: 0 }, sec: 13, o: { r0: 330, r1: 120, h0: 5, h1: 13, from: Math.PI - 0.5, sweep: 0.5, th: 7, fov: 40 }, min: 2.5 },
+      { shot: 'orbit', a: { p: [P.island.x + 6, 0, P.island.z], d: [1, 0, 0], s: 0 }, sec: 16, o: { r0: 50, r1: 36, h0: 8, h1: 5.5, from: Math.PI - 0.7, sweep: 1.4, th: 5.5, fov: 46 }, min: 2 },
+      /* then each statue in turn (ZW-091): the camera goes slowly round her front, a third of a circle, and then rests on her nameplate long
+         enough to read it twice. Eighteen seconds a statue. The turn keeps to her front so that the camera never passes through a neighbour. */
+      ...COURT.spots.flatMap((_, i) => { const s = statueInWorld(P.island, i), a = { p: [s.x, 0, s.z], d: [1, 0, 0], s: 0 }; return [
+        { shot: 'orbit', a, sec: 11, o: { r0: s.tall * 1.8, r1: s.tall * 1.5, h0: s.tall * 0.42, h1: s.tall * 0.58, from: s.front - 0.7, sweep: 1.4, th: s.tall * 0.47, fov: 38 }, min: 1.5, statue: i },   /* far enough back, and aimed low enough, that her whole base with its nameplate is in the picture all through the turn: at 1.5 to 1.2 times her height the plate was cut off at the bottom (ZW-092) */
+        { shot: 'orbit', a, sec: 7, o: { r0: s.wide * 1.75, r1: s.wide * 1.45, h0: COURT.plate + 0.5, h1: COURT.plate + 0.2, from: s.front - 0.1, sweep: 0.2, th: COURT.plate, fov: 30 }, min: 1, statue: i, name: true }]; }),
+      { shot: 'rise', a: { p: [P.island.x, 0, P.island.z], d: [1, 0, 0], s: 0 }, sec: 12, o: { r0: 70, r1: 300, h0: 12, h1: 150, from: Math.PI - 0.2, sweep: 0.6, th: 6 }, min: 2 }] },
     mountains: { name: ['The High Country', 'beyond the falls, the mountains'], shots: [{ shot: 'orbit', a: { p: [-5200, 0, 600], d: [1, 0, 0], s: 0 }, sec: 14, o: { r: 900, h0: 420, h1: 520, from: 0.3, sweep: 0.7, th: 200, fov: 40 }, min: 30 }, { shot: 'long', a: { p: [-6400, 0, 0], d: [1, 0, 0], s: 0 }, sec: 9, o: { from: [-3600, 0, 500], h: 60, th: 500, fov0: 16, fov1: 13 } }] },
   };
   function place(key, seconds) { const pl = PLACE[key]; if (!pl) return null; const all = pl.shots.reduce((s, b) => s + b.sec, 0), t = ((seconds % all) + all) % all; let acc = 0, b = pl.shots[0]; for (const x of pl.shots) { if (t < acc + x.sec) { b = x; break; } acc += x.sec; }
-    const pose = shoot(b, (t - acc) / b.sec); pose.title = seconds > 0.6 && seconds < 6.5 ? pl.name : null; pose.fade = 0; pose.beat = pl.shots.indexOf(b); return pose; }
+    const pose = shoot(b, (t - acc) / b.sec); pose.title = seconds > 0.6 && seconds < 6.5 ? pl.name : null; pose.fade = 0; pose.beat = pl.shots.indexOf(b); if (b.statue != null) pose.statue = b.statue; /* which statue this shot is of, so that the page can caption it with her name (ZW-092) */ return pose; }
 
   // ---------- the close shot (ZW-073): the camera on one thing while Zeya talks about it. An orbit close in: a slow arc, a push in
   // (r0 to r1) or a rise (h0 to h1), whichever the settings give. s = { x, z, o: orbit's settings, min: nearest to the ground }

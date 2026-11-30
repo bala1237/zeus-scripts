@@ -344,6 +344,10 @@ A story line whose anchor is not on the road uses `at(x, z)` in `cinecam.js` (a 
 - **Thunder:** `worldair.js` tells `onStrike` how far off each stroke is; the clap is later and softer with distance.
 - **Check:** `node renders/soundtest.mjs` prints which sounds are up at nine places and hours. It cannot tell whether they sound good.
 
+## The Sound button: what is wanted, remembered (ZW-090)
+
+`wantSound` in `world.js` is the one truth: the button shows it, `localStorage` (`world-sound`) keeps it, and `{ cmd: 'sound', on }` carries it to the picture, which keeps its own copy (OBS has its own browser storage). The picture sounds unasked only if it has never been told. A page with controls begins at off. The control room tells the picture on three occasions: when the button is pressed, when the scene is put on the stream (`zeusShown`), and when the page becomes linked to OBS (looked for every 1.5 s). The fault before was that the button showed `sound.on`, the state of THIS page's sound, while the picture's sound had been started by its own loading.
+
 ## Volume (ZW-065)
 
 `sound.setVolume(0..1)` in `worldsound.js` eases the master level (every layer and the thunder pass through it). The page's slider calls it, keeps the value in `localStorage` (`world-vol`) and sends `{ cmd: 'volume', v }` on the remote; the page in OBS keeps it too, so it survives a restart. `?vol=0.5` in the address wins over the remembered value. In OBS the source needs "Control audio via OBS" ticked for the sound to reach the mixer; OBS's own fader then works on top of this one.
@@ -391,3 +395,26 @@ ZW-086 had the tour ask the co-host app for leave before each line and then play
 - **`duck { what: 'music' }`** does nothing: the world has no music. The tour also keeps the world's sound low for the whole of a telling by itself, so nothing depends on the app sending `duck` for the tour's own lines.
 - **`scene`** is sent by the picture (`live.js`) when the scene on the stream changes, and after every snapshot. The control room does not send it: its tab is not the stream.
 - **The recordings' address** is the page's own origin, so the picture in OBS must be the hosted preview (or whatever the app can reach).
+
+## The Royal Isle (ZW-089)
+
+The Kings and Queens' island: `ISLE` in `worldgen.js` (the land), `royalisle.js` (what stands on it), `royalstatue.js` (a statue with its base and plate), `royals.js` (the names), the place `island` in `cinecam.js`.
+
+- **The land** is one function, `isleHeight`, and the ground is the higher of it and what was there (sea bed), so nothing else had to change. It is 620 m east of the city's middle; the sea there is 25 m deep and the coast about 300 m off.
+- **Three things grew on it that should not**, each from a rule meant for the mainland: grass through the paving (grass grows on green ground: the ground under the court is coloured bare stone); a lone tree in the court (`wet()` now covers the court as well as the falls' pool); ploughed strips (the island is inside the city's farming distance: switched off within 320 m of it). Anything else placed in the sea near the city will meet the same three.
+- **The court has its own directions**: a group turned so that its +z faces the city. Everything on it is placed in those, as on the study page.
+- It loads its models with its own loader, not through `worldplaces.js`: the statues are single objects whose plates change, not batches. The five statues are about 28 MB of models in all, loaded when the world starts.
+- The two villas and the round shrine are stand-ins for palaces not yet designed.
+- **The statues' close shots (ZW-091)** are made in `cinecam.js` from `royalcourt.js` (`COURT`: where each stands, how tall, how wide; no three.js, so the camera can still be checked without a picture). Two orbits a statue: a turn of 1.4 radians round her front at 1.8 to 1.5 times her height, aimed a little below her middle so that the nameplate stays in the picture (at 1.5 to 1.2 it was cut off; ZW-092), then a nearly still one on the plate at about 1.6 times the base's width. A shot of a place may carry `statue: i`; `place()` passes it on in the pose, and `apply()` in `world.js` captions such a shot with her name and title (her title alone if no name is typed). The times within the place: 29 s of approach and court, then 18 s a statue. To see one in a still: `?shot&place=island&at=44`. A still shows the plates blank unless names are in the browser's storage (`zeus-royals`).
+
+## The island's statues: the names (ZW-089)
+
+`royals.js` keeps ten names, rank 1 first, in the browser (`zeus-royals`). The open world's panel has "Statue names" to type them; a change is kept and sent to OBS as `{ cmd: 'royals', list }` on the world's own remote, and again whenever the scene is put on the stream (the picture in OBS has its own browser storage, so it must be told). Typing in a name field does not steer the world: the field stops its key presses from reaching the page (the number keys go to places).
+
+The statues and the island are not in the world yet. `statues.html` is a study page made from catalogue models (`?set=styles|walk|ring`, `&make=marble|bronze|gold`, `&light=dusk`); it shows the typed names on its plaques. What it taught: gold letters on a pale plaque cannot be read from a distance, a bronze plaque with pale raised letters can; metal needs an environment to mirror or it is nearly black; the citizen figure enlarged is not good enough as a statue (the owner wants real carved detail).
+
+**The court's statues (`royalstatue.js`).** `STATUES` lists them in the order of the names setting; `royalStatue(loader, def, name)` gives a whole statue (base, figure, plate) and `setName` changes the plate at once. The base measures the figure's foot and sizes itself. No ranking is shown anywhere (the owner's wish): the plate has a title from the statue's colour, the name, and a line beneath. Pale stone on a pale court could not be seen, so the base is drawn as courses of cut blocks. The names setting labels its places with the statues' titles; places six to ten have no statue yet.
+
+**The statues are made to order** (the owner's standard is finely carved work; the catalogue has nothing like it). The way that worked first time, for 41 credits a statue: a concept picture at the 3D service, then the model from that picture; settings and the words used are in `assets/PROMPTS.md`. What mattered in the words: "the whole object in frame", "straight front view", a plain grey background, and naming the materials. Ask for the picture first and look at it before spending the 35 credits on the model. The raw model is 38 MB; `normalize.mjs` brings it to under 5 MB. `--fit 2.4` alone means 2.4 m WIDE, which made the bust 3.9 m tall: give all three sizes if the height matters.
+
+**Clicking this page in a test here does not work**: under software rendering a frame takes seconds and a click or key press times out. Set the fields and send their `change` event from the page instead.

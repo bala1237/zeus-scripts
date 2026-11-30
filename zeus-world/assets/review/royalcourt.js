@@ -1,0 +1,10 @@
+// The court of the Royal Isle, as numbers only (ZW-089, ZW-091): where each statue stands and roughly how big it is, in the court's own
+// directions (+z its front, +x to the right as you face it), and how those become places in the world. The camera (cinecam.js) and the
+// builder (royalisle.js) both read this, so the shots and the statues cannot drift apart. No three.js here: the camera is checked without a picture.
+// spots: [x, z, turn] for each statue, in the order of STATUES (royalstatue.js). tall: the top of the figure above the paving, wide: the base's width.
+export const COURT = { turn: -Math.PI / 2,   /* the court is turned so that its front faces the city, in the west */
+  spots: [[0, -12, 0], [-16, -3, 0.3], [16, -3, -0.3], [-29, 9, 0.5], [29, 9, -0.5]],
+  tall: [9.6, 9.0, 8.0, 6.9, 6.9], wide: [6.4, 4.6, 3.4, 3.2, 3.6], plate: 1.9 /* the middle of a nameplate above the paving */ };
+// a statue in the world: where it is, and the angle (as the camera's orbit counts angles) of the direction it faces
+export function statueInWorld(place, i) { const [lx, lz, r] = COURT.spots[i], c = Math.cos(COURT.turn), s = Math.sin(COURT.turn), x = place.x + lx * c + lz * s, z = place.z - lx * s + lz * c, a = COURT.turn + r, fx = Math.sin(a), fz = Math.cos(a);
+  return { x, z, front: Math.atan2(fz, fx), tall: COURT.tall[i], wide: COURT.wide[i] }; }

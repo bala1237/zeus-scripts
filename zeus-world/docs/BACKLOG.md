@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-089.**
+- **Next number: ZW-093.**
 
 ## Open
 
@@ -92,13 +92,17 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-079 | Enhancement | The river should be seen to flow; fish in it, and fish jumping | Medium (proposed) | Shipped 30 Nov 2026, judged on stills; movement waits for the owner | 30 Nov 2026, owner |
 | ZW-080 | Enhancement | River as heavy, fast water; the waterfall after the owner's picture | High | Shipped 30 Nov 2026, judged on stills; movement waits for the owner | 30 Nov 2026, owner |
 | ZW-081 | Enhancement | The waterfall redone completely, after the owner's picture of a wide fall into a turquoise pool | High | Built 30 Nov 2026; on the preview, waiting for the owner's check | 30 Nov 2026, owner |
-| ZW-082 | Enhancement | Bring the falls up to the owner's own "Blossom Falls" scene (blossom branch, lotus, leafy canopy on the wall, soft veils, drifting petals) | High | Part 1 built 30 Nov 2026 (his scene is a tab in the control room), waiting for his check; part 2: the veils redrawn his way 30 Nov, waiting for his check; the rest not started | 30 Nov 2026, owner |
+| ZW-082 | Enhancement | Bring the falls up to the owner's own "Blossom Falls" scene (blossom branch, lotus, leafy canopy on the wall, soft veils, drifting petals) | High | Part 1 built 30 Nov 2026 (his scene is a tab in the control room), waiting for his check; part 2: the falling water redrawn his way 30 Nov, **passed by the owner ("looks good")**; the pool and the rest not started | 30 Nov 2026, owner |
 | ZW-083 | Bug | Blossom Falls has no sound in the control room | High | Fixed 30 Nov 2026; confirmed by the owner ("sound works") | 30 Nov 2026, owner |
 | ZW-084 | Enhancement | Take the learning from Blossom Falls (water, fish, birds), and a prompt for building Zeus World in the same tool | High | Learning written down and prompt written 30 Nov 2026; applying it to the open world not started | 30 Nov 2026, owner |
 | ZW-085 | Bug | Fish hang in mid air in front of the Falls of Zeus | High | Fixed 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
 | ZW-086 | Enhancement | One voice at a time: the tour asks the co-host app (Creator Studio) before every line, and obeys its cut and hush | High | Built 30 Nov 2026; failed the owner's test with the app (both voices at once); replaced by ZW-087 | 30 Nov 2026, owner (brief from the Creator Studio session) |
 | ZW-087 | Enhancement | One sound desk: the co-host app plays every voice, the tour's recordings too; the world talks to it over one bus | High | Built 30 Nov 2026; tested here without the app; waiting for the owner's test with the app | 30 Nov 2026, owner (brief from the Creator Studio session) |
 | ZW-088 | Enhancement | The bus: every message sent carries the client id the stream was opened with | Medium | Done 30 Nov 2026 | 30 Nov 2026, owner (from the Creator Studio session) |
+| ZW-089 | Enhancement | Ten statues for the level 50s of the owner's room, each with her name shown | High | The Royal Isle is in the world with its court and five statues (30 Nov 2026), waiting for the owner; palaces, a crossing, close shots and the tour not done | 30 Nov 2026, owner |
+| ZW-090 | Bug | The Sound button says off but the world is still heard | High | Fixed 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
+| ZW-091 | Enhancement | Each statue gets its own close shots: the camera goes round her, then rests on her name | High | Built and published 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
+| ZW-092 | Bug | The name is not visible on the statues | High | Fixed 30 Nov 2026; confirmed by the owner in OBS | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -1034,3 +1038,93 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Asked:** 30 Nov 2026, by the owner, passing on the Creator Studio session: include `client` (the id the stream was opened with) in every POST (`hello`, `ping`, `story.*`), so that the app can show the hello and the pings against the connection. The app's own reference client is its test page at `http://127.0.0.1:4311/output/world.html` (source: `WORLD_TEMPLATE` in `packages/host/src/page.ts` of the creator-studio repository).
 - **Done 30 Nov 2026:** `send()` in `studiobus.js` adds `client` to every message, so nothing sent can lack it. Tested (`test/worldvoice.test.mjs`).
 - **A question of the owner's, answered:** the app's `world.html` is the app's own stand-in page, served by the app. It is not our page. OBS shows our `live.html`, which holds our `world.html` inside it; the bus belongs to `live.html`.
+
+### ZW-089: Ten statues for the level 50s of the owner's room
+
+- **Asked:** 30 Nov 2026, by the owner: "lets focus on the statute. there are level 50s in my room, which i will share when i go live and that name needs to be shown. lets have 10 statues. all by team level 50s are so for women. lets see some visuals before we build".
+- **What is known:** ten statues; each is for a person who has reached level 50 in his room; her name must be shown; all of them so far are women; he will give the names when he goes live; he wants to see pictures before anything is built.
+- **Not known yet:** where in the world they stand; what they are made of and how grand; how the name is shown (carved on the plinth, a plaque, a floating caption); whether the names are typed in by him or sent by the co-host app; whether all ten look alike or each is different; what an empty place looks like before its name is given.
+- **How this sits with what was decided before:** `DECISIONS.md` and `GAME-LOOP.md` have a statue for everyone whose support passes the day's mark, for that day, in "the Patrons' Walk". These ten are a different honour: lasting, for a level reached, not for a day. Both can stand; they should not look the same.
+- **Visuals made 30 Nov 2026** from models the catalogue already has (the citizen woman held in a pose and given one material, the plinth, cypress); no spend. The study page is `assets/review/statues.html` (`?set=styles`, `?set=walk`, `?set=ring`; `&make=marble|bronze|gold`; `&light=dusk`). Four stills sent to the owner: three materials side by side; the ten along a walk in marble; the same in gold at dusk; the ten in a half ring.
+- **Found while making them:** gold letters on a pale plaque cannot be read from any distance; a bronze plaque with pale raised letters can. Bronze and gold need something to mirror (an environment) or they come out nearly black. The victory column has a thunderbolt on its top, so a figure cannot simply stand on it.
+- **The owner's answer to the first pictures, 30 Nov 2026:** "this should be a different section. we talked about the kings and queens community. palaces and statues. i guess its best to keep it as island in the ocean. what you think? the statutes are for high gifters and it should looks very real and feel like lot of details went into it."
+  - So: the statues belong to the Kings and Queens' quarter (`GAME-LOOP.md`, `DECISIONS.md`), with its palaces, and he proposes that quarter be **an island in the sea**.
+  - And: the first pictures are not good enough as statues. They were the small citizen figure enlarged; he wants statues that look real and richly detailed.
+- **The owner's four pictures of the standard he wants, 30 Nov 2026:** a finely carved marble bust of a woman; a marble bust with a crown of flowers on a carved base; a painted and gilded queen seated on a throne with lions; a full-length figure in a flowing gown with a wreath. His words: "i guess each one should have a personality. and i will share top 5 for now. its defenitely in ascending oder".
+  - So: each statue is made for its person and is different from the others; five to begin with, not ten; they are ranked, and the higher the rank the grander the statue.
+  - These pictures are other people's work, to show the standard. Ours are to be made new in that spirit, not copied.
+- **Decided by the owner, 30 Nov 2026:** "island - yes, statue and palace in the island. i will type the name. provide an option. it can be in settings as well".
+  - The Kings and Queens' quarter is an island in the sea; the statues and the palaces stand on it.
+  - He types the names himself.
+- **Built 30 Nov 2026: the names setting.** In the open world's panel, "Statue names": ten places, 1 the greatest. A name is kept by the browser, shown as typed (trimmed, 28 characters at most), and sent to the picture in OBS when connected and whenever the scene is put on the stream (`royals.js`; order `{ cmd: 'royals', list }`). The statues are not in the world yet: the names wait for them, and the study page `statues.html` shows them on its plaques. Checked: three tests; on the real page three names were set, kept and counted, with no errors. Not checked: through real OBS.
+- **Still to decide:** how each statue is made (the owner's pictures need made-to-order statues; one test bust proposed, to be priced before any spend; not yet approved); the five names in order with a few words about each; marble and gold for all, or colour for the first; where exactly the island lies.
+- **The owner, 30 Nov 2026:** "lets do it. test one first. 2. i agree. different colors". So: one test statue approved; the ladder of ranks agreed; **each statue in its own colours**, not all in marble and gold.
+- **The test statue made 30 Nov 2026** (`assets/models/royal_bust_test.glb`, concept in `assets/concepts/royal_bust_test.png`, how and with what words in `assets/PROMPTS.md`): a bust of a woman in ivory marble with a wreath of roses and trim in rose gold, on a carved pedestal. **Cost: 41 credits** (6 for the concept picture, 35 for the model); 3,009 left of 3,050. The file is 4.8 MB with 124,000 triangles and 2K textures. Shown to the owner on the study page (`statues.html?set=real`, `&cam=face`). The carving holds up close: hair, wreath, the folds and the gilded trim.
+- **The owner, 30 Nov 2026:** "go ahead with the other four". Then, while they were being made, a picture of a statue on a base with a nameplate ("check the bases and name and how this looks": a stepped stone base with gold bands, a navy disc with a gold rim under the figure, a black plate with a gold double border reading a title, the name large, and a line beneath), and: "we don't have to have ranking".
+- **The other four made 30 Nov 2026**, each from its own concept picture, each in its own colours (words and settings in `assets/PROMPTS.md`; concept pictures in `assets/concepts/royal_*.png`):
+  - `royal_sapphire`: a bust with a sapphire diadem, blue mantle and silver, on a carved pedestal.
+  - `royal_emerald`: a standing figure in an emerald gown with lilies and a laurel wreath.
+  - `royal_amethyst`: a standing queen with crown, sceptre and a long purple cape.
+  - `royal_crimson`: an empress on a throne with lions, in a crimson mantle, on a stepped dais carved with lightning.
+  - The test bust is now `royal_rose`.
+  - **Cost:** 4 concept pictures at 6 = 24; one redone (the empress's crown had a cross on it, which does not belong in this world) = 6; 4 models at 35 = 140. **170 credits; 211 for all five; 2,839 left.**
+- **No ranking on show.** Each statue has a title from its colour (Crimson Empress, Amethyst Queen, Emerald Queen, Sapphire Queen, Rose Queen), the name the owner types, and the line "ROYAL SUPPORTER · ZEUS WORLD". The "Statue names" setting now labels each place with its statue's title, not a number.
+- **The base and nameplate built after his picture** (`assets/review/royalstatue.js`): stepped cut-stone base with gold bands, a disc in the statue's colour with a gold rim, a black plate with a gold double border and a gold scroll at each end. The base sizes itself to the figure's foot. Shown on the study page: `statues.html?set=court` (all five), `&one=crimson|amethyst|emerald|sapphire|rose` (one), `&cam=plate` (its plate).
+- **Checked:** stills of all five together and four singly, and a plate close up; no errors. Not in the world yet.
+- **The owner, 30 Nov 2026:** "start the island".
+- **The island built 30 Nov 2026: the Royal Isle.**
+  - **The land** (`worldgen.js`, `ISLE`): in the sea 620 m east of the middle of Olympus, across about 300 m of open water. A level top 244 m across, 13 m above the sea, a slope down to a beach all round with an uneven shore. No forest, no ploughed strips.
+  - **The court** (`royalisle.js`): a round paved court facing the city, with a gold line round it and a paved way to its front; the five statues on their bases, the empress in the middle and furthest back; a half ring of cypress behind. The statues carry the typed names and change when a name is changed.
+  - **Stand-ins for the palaces:** two grand villas and a round shrine from the catalogue, behind and beside the court, until the palaces are designed.
+  - **The camera:** "The Royal Isle" is a place like the others (a "Go to" button): a low approach from the city's side, a slow turn round the court, a rise.
+- **Checked:** by numbers (the top is level, sea all round, deep water to the coast: a test); two stills of the real world (the court; the approach), no errors. **Seen in the stills and put right without a new still:** ploughed farm strips were drawn on the island (it is within the city's farming distance). Before that, grass and a tree came up through the paving; put right and seen.
+- **Not done yet:** the palaces themselves; a way across (bridge, causeway or boats) and a landing; gardens, fountains and lamps; close shots of each statue; the island in the story and in Zeya's tour (her lines to be written and priced first); statues six to ten.
+- **The line under each name, settled 30 Nov 2026.** The owner: "Royal supporters is fine." The plate keeps "ROYAL SUPPORTER · ZEUS WORLD". (Taken as agreement to the line as built; if he meant other words, it is one line in `royalstatue.js`, `SUBLINE`.)
+- **State:** the island, its court and five statues are in the world and on the preview, waiting for the owner.
+
+### ZW-090: The Sound button says off but the world is still heard
+
+- **Reported:** 30 Nov 2026, by the owner: "sound is off , but i still hear the Zeus world sound".
+- **Cause:** the picture in OBS switched the world's sound on by itself every time it loaded, while the Sound button in the control room always began at "Sound off". The two agreed only after the button was pressed or the scene was put on the stream again. So with the button saying off, OBS was sounding.
+- **Fix** (`world.js`): the button now says what is wanted, and that is remembered.
+  - The control room begins at off unless it was left on.
+  - The moment the control room becomes linked to OBS, and whenever the scene is put on the stream, it tells the picture how the sound is set (and the volume).
+  - The picture remembers what it was last told, and keeps to it when OBS reloads it. It sounds by itself only if it has never been told anything.
+  - If sound is wanted and the browser would not start it (a page may not make sound before it is clicked), the first click anywhere starts it.
+- **Checked 30 Nov 2026** on the real pages (not by ear): the control room begins at "Sound off" and silent; a picture that has never been told sounds; told off, it stops and remembers; loaded again, it stays off; told on, it sounds; pressing the button in the control room turns it on. No errors. 71 tests pass. **Not checked: through real OBS.**
+- **If it is still heard with the button at off:** an older source in OBS that opens `world.html` by its own address does not obey the control room (ZW-061); only the `live.html` source does. Remove the old source. Blossom Falls has its own sound button.
+
+### ZW-091: Each statue gets its own close shots
+
+- **Asked:** 30 Nov 2026, by the owner: "the statute should get individual close up shots and rotation. showing their name and give some time".
+- **Built 30 Nov 2026:** at the Royal Isle the camera now goes: the approach, a turn round the whole court, then each statue in turn, then a rise, and round again.
+  - For each statue, two shots, eighteen seconds together: a slow turn round her front (about a quarter of a circle, rising a little, eleven seconds), then the camera rests on her nameplate, drawing in slightly (seven seconds).
+  - The turn keeps to her front so the camera never passes through a neighbouring statue; the statues were moved a little further apart for the same reason.
+  - Where each statue stands is now written once (`royalcourt.js`) and read by both the builder and the camera.
+- **Checked:** by numbers (71 tests: every shot of every place keeps the camera above the ground and moves smoothly); five stills of the real world with example names (the empress's turn and her plate, the Amethyst Queen's turn, the Emerald and Rose Queens' plates): each statue fills the frame, each plate reads clearly, nothing in the way, no errors. **Not checked: the motion itself.** Published to the preview 30 Nov 2026 at the owner's word; waiting for his check.
+
+### ZW-092: The name is not visible on the statues
+
+- **Reported:** 30 Nov 2026, by the owner, after checking the statues' close shots (ZW-091) on the preview: "the name is not visible."
+- **What was found:** no fault in the names themselves. On the real page a name set after the world had loaded appeared on its plate at once. Two things made a name easy to miss: during the eleven-second turn round a statue the nameplate was below the bottom of the picture (only the seven-second plate shot showed it); and a statue whose box under "Statue names" is empty shows its title alone. Which of these the owner met is not known; he was asked.
+- **Changed 30 Nov 2026:**
+  - The turn is framed further back and aimed lower, so the whole base with its nameplate is in the picture all the way round (`cinecam.js`).
+  - Each statue's shots are captioned on screen with her name, large, and her title beneath, in the style of the place captions; with no name typed, her title alone (`world.js`; a place's shot now says which statue it is of).
+- **Checked:** three stills of the real world: the plate in view during the turn; a name set after loading appearing on the plate; the caption "Queen Aria / AMETHYST QUEEN". No errors; 71 tests pass. **Not checked: the motion.**
+- **The owner's answer, 30 Nov 2026:** "i see in browser not in obs. thats the issue". So the names were typed and shown in the control room, and the picture in OBS did not have them.
+- **Cause:** the picture in OBS keeps its own copy of the names (OBS has its own browser storage) and learns them only when the control room sends them. They were sent at two moments only: when a name was changed, and when the scene was put on the stream with "Show this in OBS". A picture that was not connected at that moment, or was showing another scene, or was loaded afresh by OBS afterwards, never got them, and it cannot ask: nothing comes back from OBS.
+- **Fix 30 Nov 2026** (`world.js`): while the control room is linked to OBS it sends the standing settings again every twenty seconds, and at once on linking: the statues' names, the sound and the volume. Sending the same thing again changes nothing. These repeats do not write in the status line.
+- **Checked:** 71 tests pass; the page loads. **Not checked: through real OBS**, which is where the fault was. Waiting for the owner.
+- **Still not in OBS** (the owner, 30 Nov 2026: "it doesn't show it yet. i just gave 2 names"; the source's address is `live.html` and the control room says connected).
+- **Reproduced with a stand-in for OBS** (`assets/namestest.mjs`): two names typed in the control room were in the picture six seconds later, and the repeat every twenty seconds was sent. So the road from the control room to the picture works when both are the same build.
+- **What that leaves, and is taken as the cause:** OBS loads the page once and keeps showing that copy. The control room in the browser had the newest build; the picture in OBS was an older one, from before the names (and the island) existed, and an old picture ignores orders it does not know. The same explains the sound that would not go off (ZW-090). Not proved on his machine.
+- **Fix 30 Nov 2026:**
+  - **The picture keeps itself up to date** (`live.js`): the control room tells the picture which build it is, on connecting and every half minute; a picture of another build loads itself afresh, once for each build it is told of. **A picture older than this fix cannot do that: the source in OBS must be refreshed by hand once** (in the browser source's properties, "Refresh cache of current page").
+  - Every copy of the world in OBS obeys the standing settings (names, sound, volume), including one opened by its own address.
+- **Checked:** the stand-in test; 71 tests pass. **Not checked: on real OBS.** Waiting for the owner.
+- **The owner's screenshot from OBS, 30 Nov 2026**, after refreshing: the Crimson Empress's plate with no name on it, and the caption "Crimson Empress / Royal Supporter". The caption is the newest build, so the picture was up to date after all; the name had not arrived.
+- **The cause, taken from that:** the names were sent as a list of texts (`list: ['Soraya', ...]`). OBS's remote control carries an order as its own kind of data, in which a list may hold only objects, and a list of plain texts arrives empty. The picture was told "the names are: nothing". The stand-in for OBS passed the order through untouched, which is why the test passed while the real thing failed. (This is how OBS's remote control is known to treat lists; it was not watched happening on his machine.)
+- **Fix 30 Nov 2026:** the names are sent as one piece of text (`names: '["Soraya", ...]'`) and unpacked in the picture; an order carrying a bare empty list is no longer obeyed, so it cannot wipe names that are there. Both stand-ins for OBS (`namestest.mjs`, `livetest.mjs`) now damage lists as OBS does. No other order sent through OBS today carries a list.
+- **Was the "old copy in OBS" finding wrong?** For the names, yes: that was not the cause. The picture's keeping itself up to date stays, because the fault it cures is real (every publishing leaves OBS a version behind).
+- **Checked:** 71 tests pass; the page loads. **Not checked: on real OBS.** Waiting for the owner.
+- **Confirmed by the owner 30 Nov 2026:** "it works now." The names show in OBS.

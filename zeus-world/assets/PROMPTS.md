@@ -105,3 +105,18 @@ ElevenLabs Sound Effects v2 (`eleven_text_to_sound_v2`), `loop: true` except the
 | night | 22 | A warm Mediterranean night in the countryside: steady crickets, a soft breeze, an owl hooting far off now and then. No people, no music. |
 | falls | 18 | A great waterfall dropping from a high cliff into a pool: a deep continuous roar of falling water with spray, heard from near its foot. No birds, no people, no music. |
 | wind | 20 | High open air above mountains: a broad steady wind with slow gusts, as heard by a bird gliding. No birds, no people, no music. |
+
+## The Kings and Queens' statues (ZW-089)
+
+Made to order, two steps at the 3D service (Meshy): a concept picture (`text-to-image`, model `nano-banana-2`, 3:4), then the model from that picture (`image-to-3d` with `input_task_id`, `ai_model: latest`, `geometry_resolution: 2k`, `texture_resolution: 4k`, `enable_pbr: true`, `should_remesh: true`, `target_polycount: 120000`). Then `node normalize.mjs raw/<name>.glb models/<name>.glb --fit 2.4 --yaw 0 --tris 120000 --tex 2048 --maxerr 0.002`. The concept picture is kept in `concepts/`.
+
+| Model | Cost | Concept prompt |
+| --- | --- | --- |
+| `royal_rose` (the test) | 6 + 35 = 41 credits | A finely carved classical bust statue of an elegant young woman, head and shoulders, serene and regal expression, eyes carved in stone, intricately carved wavy hair gathered up at the back with loose curls falling on one shoulder, crowned with a wreath of roses and laurel leaves, a draped classical gown covering the shoulders and chest, made of polished ivory-white marble with the wreath and the trim of the gown gilded in rose gold, standing on an ornately carved round marble pedestal with acanthus scrollwork. Museum sculpture, extremely detailed chisel work, the whole object in frame from the top of the wreath to the bottom of the pedestal, straight front view at eye level, centred, plain neutral mid-grey studio background, soft even lighting, no shadows on the background, no text, no people. |
+| `royal_sapphire` | 41 credits | A grand classical bust of a noble woman with braided hair piled high, a tall diadem set with sapphires, a jewelled collar, cool white marble with the mantle enamelled deep sapphire blue and the diadem and trim in silver, on a tall carved square pedestal with scrolls, garlands and lion heads. |
+| `royal_emerald` | 41 credits | A full-length statue of a graceful woman lifting the hem of her gown and holding lilies, laurel wreath, the gown painted rich emerald green with gold borders, skin and hair in warm ivory marble, on a round base carved with laurel. |
+| `royal_amethyst` | 41 credits | A full-length monumental statue of a queen holding a long golden sceptre, high golden crown, a very long heavy cape painted royal purple with a wide gold border, gown in pearl white marble, on a two-stepped octagonal base. |
+| `royal_crimson` | 47 credits (the picture was made twice) | A monument of an empress seated on a great throne with two seated lions as its arms, a radiant golden crown of sun rays topped with a small star, a mantle painted deep crimson with a wide gold border spreading over the steps, on a three-stepped dais carved with laurel and lightning bolts. Say "no cross and no religious symbol anywhere": the first picture put a cross on the crown. |
+
+Every statue's prompt ended with the same closing words as the first (museum sculpture, whole object in frame, straight front view, plain mid-grey background, no text), plus "modest classical drapery". The full prompts as sent are in this session's record; the table gives what distinguishes each. Sizes given to `normalize.mjs` as `--fit 0,<height>,0`: busts 3.9 m, standing figures 5.0 and 5.4 m, the throne 5.6 m.
+

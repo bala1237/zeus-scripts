@@ -25,6 +25,12 @@ const RIVER_PTS = [[620, -4300, 7], [540, -3900, 7], [470, -3520, 8], [455, -336
   [-300, -1280, 13], [-90, -980, 14], [150, -760, 14], [360, -520, 15], [470, -240, 17], [480, -60, 20], [472, 60, 30], [470, 190, 55], [470, 420, 90]];
 // where the river goes over the cliff: the falls are between these two z values
 const FALLS = { x: 455, z: -3360, top: 0, foot: 0, drop: 0 };
+// The Royal Isle (ZW-089): the Kings and Queens' island, in the sea east of the city. A level top for the court and the palaces, a slope
+// down to a beach all round, its shore a little uneven. r: the level top; shore: where the sea begins; y: the top's height above the sea.
+const ISLE = { x: 140, z: 620, r: 122, shore: 186, y: 13 };
+function isleHeight(x, z) { const dx = x - ISLE.x, dz = z - ISLE.z; if (Math.abs(dx) > 300 || Math.abs(dz) > 300) return -1e9; const d = Math.hypot(dx, dz), a = Math.atan2(dz, dx), rs = ISLE.shore * (1 + 0.09 * Math.sin(a * 3 + 1.3) + 0.05 * Math.sin(a * 5 + 0.4) + 0.08 * (fbm(x / 40 + 9, z / 40 - 3, 2) - 0.5));
+  if (d <= ISLE.r) return ISLE.y; if (d >= rs) return -1.5 - (d - rs) * 0.3; const t = (d - ISLE.r) / (rs - ISLE.r);
+  return t < 0.62 ? mix(ISLE.y, 1.5, smooth(0, 0.62, t)) : mix(1.5, -1.5, (t - 0.62) / 0.38); }   /* the slope down, then the beach: a gentle strand that runs under the water */
 function catmull(p, i, t) { const a = p[Math.max(0, i - 1)], b = p[i], c = p[Math.min(p.length - 1, i + 1)], d = p[Math.min(p.length - 1, i + 2)], t2 = t * t, t3 = t2 * t;
   return [0, 1, 2].map((k) => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t2 + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t3)); }
 const RIVER = []; for (let i = 0; i < RIVER_PTS.length - 1; i++) for (let k = 0; k < 6; k++) RIVER.push(catmull(RIVER_PTS, i, k / 6)); RIVER.push(RIVER_PTS.at(-1));
@@ -67,6 +73,7 @@ function height(x, z) { let h = rawHeight(x, z);
     else if (b.t < 1.5) { h = Math.min(h, P + 0.4 + 44 * b.t ** 1.15);   /* the wall round it: 36 m in 3 m at the lip, in 17 m at the sides */
       /* where the land outside is lower than the pool (the cliff's edge), a rim of rock holds the water in; the river leaves through a gap in it */
       const rim = Math.min(P + 1.7, P - 0.7 + 20 * b.t), k = smooth(1.5, 0.6, b.t) * (b.u > 0 ? smooth(r.w + 3, r.w + 10, r.d) : 1); if (h < rim) h = mix(h, rim, k); } }
+  { const ih = isleHeight(x, z); if (ih > h) h = ih; }   /* the Royal Isle rises out of the sea */
   const dc = Math.hypot(x - CITY.x, z - CITY.z); if (dc < CITY.r + 260) h = mix(h, CITY.y, smooth(CITY.r + 260, CITY.r + 20, dc) * (r.d < r.w + 3 ? 0 : 1) * smooth(100, 66, z));
   if (!levelling) { const v = PLACES.village, dv = Math.hypot(x - v.x, z - v.z); if (dv < 150) { if (villageY === null) { levelling = true; villageY = height(v.x, v.z); levelling = false; } h = mix(h, villageY, smooth(150, 82, dv) * (r.d < r.w + 8 ? 0 : 1)); } }
   if (!levelling) for (const p of FLATS()) { const d = Math.hypot(x - p.x, z - p.z); if (d < p.flat) { if (p.y == null) { levelling = true; p.y = height(p.x, p.z); levelling = false; } h = mix(h, p.y, smooth(p.flat, p.flat * 0.6, d)); } }
@@ -94,7 +101,8 @@ function bowlAt(x, z) { levels(); const B = FALLS, dx = x - B.x, dz = z - B.z; i
 // the shelf of water above the lip: the river spreads from its own width to the whole lip over the last 55 m
 const fanHalf = (u, w) => mix(w + 2, FALLS.fan, smooth(-55, -8, u));
 // under water at the falls: the pool, or the shelf above the lip. Nothing grows there.
-function wet(x, z) { const b = bowlAt(x, z); return !!b && (b.t < 0.2 || (b.u < 0 && b.u > -58 && Math.abs(b.v) < fanHalf(b.u, 9) + 3)); }
+function wet(x, z) { if (Math.hypot(x - ISLE.x, z - ISLE.z) < 60) return true;   /* the Royal Isle's court is paved: no lone tree comes up through it */
+  const b = bowlAt(x, z); return !!b && (b.t < 0.2 || (b.u < 0 && b.u > -58 && Math.abs(b.v) < fanHalf(b.u, 9) + 3)); }
 function waterLevelAlong(along, carve = false) { const L = levels();
   /* at the lip the level steps down, it does not slope; and for cutting the valley (carve) the pool counts as high ground, or the whole
      plateau round it would be dished out towards the pool's level and there would be no wall */
@@ -116,7 +124,7 @@ function forest(x, z, h = height(x, z)) { if (h < SEA + 1.5 || h > 520) return 0
 function ground(x, z, h, n, f) { const g = [0.36, 0.5, 0.2], dry = [0.56, 0.54, 0.28], floor = [0.2, 0.31, 0.13], sand = [0.78, 0.71, 0.5], rock = [0.47, 0.44, 0.4], snow = [0.93, 0.95, 0.98], mud = [0.36, 0.32, 0.22];
   const v = fbm(x / 60 + 3, z / 60 + 9, 3), big = fbm(x / 700 - 3, z / 700 + 14, 2); let c = g.map((a, i) => mix(a, dry[i], smooth(0.35, 0.75, big) * 0.8 + (v - 0.5) * 0.5));
   const fl = fbm(x / 23 + 71, z / 23 + 13, 2); if (fl > 0.66 && f < 0.3) { const k = smooth(0.66, 0.78, fl) * 0.35; c = [mix(c[0], 0.74, k), mix(c[1], 0.66, k), mix(c[2], 0.3, k)]; }
-  { const dc = Math.hypot(x - CITY.x, z - CITY.z), dv = Math.hypot(x - PLACES.village.x, z - PLACES.village.z), farm = Math.max(smooth(CITY.r - 30, CITY.r + 30, dc) * smooth(CITY.r + 560, CITY.r + 380, dc), smooth(70, 110, dv) * smooth(330, 230, dv)) * smooth(0.25, 0.1, f) * smooth(60, 30, h) * smooth(2.5, 4, h);
+  { const dc = Math.hypot(x - CITY.x, z - CITY.z), dv = Math.hypot(x - PLACES.village.x, z - PLACES.village.z), farm = Math.max(smooth(CITY.r - 30, CITY.r + 30, dc) * smooth(CITY.r + 560, CITY.r + 380, dc), smooth(70, 110, dv) * smooth(330, 230, dv)) * smooth(0.25, 0.1, f) * smooth(60, 30, h) * smooth(2.5, 4, h) * (Math.hypot(x - ISLE.x, z - ISLE.z) < 320 ? 0 : 1);   /* no ploughed strips on the Royal Isle: it is within the city's farming distance, but it is a garden, not a farm */
     if (farm > 0.01) { const a = 0.5, u = (x * Math.cos(a) + z * Math.sin(a)) / 58, w = (-x * Math.sin(a) + z * Math.cos(a)) / 34, iu = Math.floor(u), iw = Math.floor(w), k = hash(iu * 3 + 11, iw * 5 - 7), fu = u - iu, fw = w - iw, edge = Math.min(fu, 1 - fu) * 58 < 1.3 || Math.min(fw, 1 - fw) * 34 < 1.3;
       const crop = k < 0.3 ? [0.8, 0.69, 0.34] : k < 0.55 ? [0.44, 0.58, 0.22] : k < 0.72 ? [0.47, 0.37, 0.25] : k < 0.88 ? [0.63, 0.63, 0.3] : [0.33, 0.5, 0.2], rows = 0.93 + 0.07 * Math.sin(fw * 34 * 2.4);
       c = c.map((q, i) => mix(q, edge ? 0.2 + 0.1 * (i === 1) : crop[i] * rows, farm * (k < 0.94 ? 0.92 : 0))); } }
@@ -126,6 +134,8 @@ function ground(x, z, h, n, f) { const g = [0.36, 0.5, 0.2], dry = [0.56, 0.54, 
   const rk = rock.map((a, i) => a * (0.66 + 0.3 * band + 0.24 * v) * (cleft < 0.36 ? 0.7 : 1) * (i === 0 ? 0.96 + 0.2 * warm : i === 2 ? 1.02 - 0.16 * warm : 1)); c = c.map((a, i) => mix(a, rk[i], Math.max(steep, smooth(380, 620, h))));
   c = c.map((a, i) => mix(a, snow[i], smooth(900, 1150, h + 160 * (v - 0.5)) * smooth(0.45, 0.75, n[1])));
   /* the falls: the pool's bed is pale stone and sand (it is what makes the water over it turquoise), and the wet wall round it is green with moss, not bare rock */
+  /* under the Royal Isle's court and the way to it the ground is bare pale stone, which also keeps the grass off the paving (grass grows only on green ground) */
+  { const dx = x - ISLE.x, dz = z - ISLE.z; if (Math.hypot(dx, dz) < 50 || (Math.abs(dx) < 9 && dz < 0 && dz > -ISLE.r)) c = [0.8, 0.77, 0.68]; }
   { const b = bowlAt(x, z); if (b && b.t < 1.6) { if (b.t < 0.06) c = [0.74, 0.76, 0.62]; else { const k = smooth(1.6, 0.9, b.t) * (0.3 + 0.6 * smooth(0.38, 0.6, fbm(x / 11 + 5, h / 7 + z / 23, 3))) /* in patches and ledges: rock shows between the green */, moss = [0.17 + 0.08 * v, 0.33 + 0.1 * v, 0.11]; c = c.map((a, i) => mix(a, moss[i], k)); } } }
   return c; }
 
@@ -148,6 +158,7 @@ const PLACES = {
   sanctuary: { x: 515, z: -3480, name: 'The High Sanctuary', kind: 'sanctuary', clear: 85, flat: 46 },
   grove: { x: 700, z: -900, name: 'The Olive Grove', kind: 'grove', clear: 100 },
   ruins: { x: 300, z: -2000, name: 'The Old Stones', kind: 'ruins', clear: 62, flat: 20 },
+  island: { x: ISLE.x, z: ISLE.z, name: 'The Royal Isle', kind: 'island', clear: 230, r: ISLE.r, y: ISLE.y },
 };
 // ---------- the door: everything the world uses, in the world's own directions (sea to the east)
 const W = { CITY: { x: CITY.z, z: CITY.x, r: CITY.r, y: CITY.y }, PLACES: Object.fromEntries(Object.entries(PLACES).map(([k, p]) => [k, { ...p, x: p.z, z: p.x }])) };
