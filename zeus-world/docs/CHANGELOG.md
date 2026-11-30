@@ -4,6 +4,7 @@ What changed, when and why. Newest first. One entry per piece of work, in plain 
 
 ## 30 Nov 2026
 
+- **The statues' names are easier to see (ZW-092).** The nameplate now stays in the picture while the camera turns round a statue, and her name and title are captioned on screen during her shots.
 - **Each statue has its own close shots (ZW-091).** At the Royal Isle the camera turns slowly round each statue and then rests on her nameplate, eighteen seconds a statue.
 - **The Sound button now tells the truth (ZW-090).** The picture in OBS used to switch the world's sound on by itself while the control room's button said off. The button's setting is now remembered, sent to OBS as soon as the two are linked, and kept by the picture when OBS reloads it.
 - **The Royal Isle (ZW-089).** An island in the sea east of Olympus, with a paved court and the five statues on it, each carrying the name typed in the control room. A new place to go to, with its own camera shots. The palaces are stand-ins for now. Checked in stills.

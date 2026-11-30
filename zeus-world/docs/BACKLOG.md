@@ -102,7 +102,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-089 | Enhancement | Ten statues for the level 50s of the owner's room, each with her name shown | High | The Royal Isle is in the world with its court and five statues (30 Nov 2026), waiting for the owner; palaces, a crossing, close shots and the tour not done | 30 Nov 2026, owner |
 | ZW-090 | Bug | The Sound button says off but the world is still heard | High | Fixed 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
 | ZW-091 | Enhancement | Each statue gets its own close shots: the camera goes round her, then rests on her name | High | Built and published 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
-| ZW-092 | Bug | The name is not visible on the statues | High | In progress 30 Nov 2026 | 30 Nov 2026, owner |
+| ZW-092 | Bug | The name is not visible on the statues | High | Changed and published 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -1106,4 +1106,8 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 ### ZW-092: The name is not visible on the statues
 
 - **Reported:** 30 Nov 2026, by the owner, after checking the statues' close shots (ZW-091) on the preview: "the name is not visible."
-- **In progress.**
+- **What was found:** no fault in the names themselves. On the real page a name set after the world had loaded appeared on its plate at once. Two things made a name easy to miss: during the eleven-second turn round a statue the nameplate was below the bottom of the picture (only the seven-second plate shot showed it); and a statue whose box under "Statue names" is empty shows its title alone. Which of these the owner met is not known; he was asked.
+- **Changed 30 Nov 2026:**
+  - The turn is framed further back and aimed lower, so the whole base with its nameplate is in the picture all the way round (`cinecam.js`).
+  - Each statue's shots are captioned on screen with her name, large, and her title beneath, in the style of the place captions; with no name typed, her title alone (`world.js`; a place's shot now says which statue it is of).
+- **Checked:** three stills of the real world: the plate in view during the turn; a name set after loading appearing on the plate; the caption "Queen Aria / AMETHYST QUEEN". No errors; 71 tests pass. **Not checked: the motion.**
