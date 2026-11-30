@@ -30,6 +30,10 @@ The scenes are still the pages they were. `live.html` holds one of them at a tim
 - Without OBS, two tabs of one browser work: `live.html?ui=0` in one, `live.html` in the other (a BroadcastChannel carries Show; the scenes' own channels carry their orders).
 - From outside, later (TikFinity): `window.zeusShow('hero')` on the picture.
 
+### Settings the picture must be told again (ZW-090, ZW-092)
+
+The picture in OBS has its own browser storage, and nothing comes back from OBS, so it knows only what it has been sent since it loaded, plus what it kept from before. An order (go to a place, lightning) is sent once. A **standing setting** (the statues' names, sound on or off, the volume) must reach a picture whenever it arrives: the open world sends those on linking to OBS, when the scene is put on the stream, when changed, and again every twenty seconds while linked. Any new standing setting belongs in that list (`settings()` in `world.js`), or it will show in the browser and not in OBS.
+
 ### Which scenes speak (asked by the Creator Studio session, ZW-086)
 
 - **Open world:** Zeya's tour. With the co-host app's address set, the app plays its recordings and the page plays none (ZW-087, `knowledge/world.md`).
