@@ -11,9 +11,12 @@ const ctl = await (await browser.newContext({ viewport: { width: 1280, height: 8
 // every error thrown by a page is counted: a scene that throws on each frame draws nothing, which no other check here would notice (ZW-067)
 const thrown = []; for (const [who, pg] of [['control room', ctl], ['picture', src]]) pg.on('pageerror', (e) => { if (thrown.length < 5) thrown.push(`${who}: ${e.message.slice(0, 120)}`); else thrown.push(''); });
 let fails = 0; const ok = (what, pass, extra = '') => { console.log(`${pass ? 'ok  ' : 'FAIL'} ${what}${extra ? '  · ' + extra : ''}`); if (!pass) fails++; };
+// OBS carries an order as its own kind of data, in which a list may hold only objects: plain texts and numbers in a list are dropped (ZW-092).
+// The stand-in does the same, or a fault of that kind passes here and fails in the real OBS.
+const asObs = (x) => (Array.isArray(x) ? x.filter((v) => v && typeof v === 'object' && !Array.isArray(v)).map(asObs) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, asObs(v)])) : x);
 const wss = new WebSocketServer({ port: 4466 }); wss.on('connection', (ws) => { ws.send(JSON.stringify({ op: 0, d: { rpcVersion: 1 } }));
   ws.on('message', async (raw) => { const { op, d } = JSON.parse(raw); if (op === 1) ws.send(JSON.stringify({ op: 2, d: {} }));
-    if (op === 6) { let responseData = {}; if (d.requestType === 'CallVendorRequest') { const { event_name, event_data } = d.requestData.requestData; await src.evaluate(([n, x]) => dispatchEvent(new CustomEvent(n, { detail: x })), [event_name, event_data]); }   // main frame only, as OBS does
+    if (op === 6) { let responseData = {}; if (d.requestType === 'CallVendorRequest') { const { event_name } = d.requestData.requestData, event_data = asObs(d.requestData.requestData.event_data); await src.evaluate(([n, x]) => dispatchEvent(new CustomEvent(n, { detail: x })), [event_name, event_data]); }   // main frame only, as OBS does
       else if (d.requestType === 'GetInputList') responseData = { inputs: [{ inputName: 'Zeus' }] }; else if (d.requestType === 'GetInputSettings') responseData = { inputSettings: { url: base + 'live.html' } };
       ws.send(JSON.stringify({ op: 7, d: { requestId: d.requestId, requestStatus: { result: true, code: 100 }, responseData } })); } }); });
 

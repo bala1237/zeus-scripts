@@ -9,9 +9,12 @@ const browser = await chromium.launch({ args: ['--use-gl=swiftshader', '--enable
 const obsCtx = await browser.newContext({ viewport: { width: 640, height: 360 } }); await obsCtx.addInitScript(() => { window.obsstudio = { pluginVersion: 'stand-in' }; });
 const ctl = await (await browser.newContext({ viewport: { width: 900, height: 700 } })).newPage(), src = await obsCtx.newPage(); const sent = [];
 for (const [who, pg] of [['control room', ctl], ['picture', src]]) pg.on('pageerror', (e) => console.log(`PAGE ERROR in the ${who}: ${e.message.slice(0, 200)}`));
+// OBS carries an order as its own kind of data, in which a list may hold only objects: plain texts and numbers in a list are dropped (ZW-092).
+// The stand-in does the same, or a fault of that kind passes here and fails in the real OBS.
+const asObs = (x) => (Array.isArray(x) ? x.filter((v) => v && typeof v === 'object' && !Array.isArray(v)).map(asObs) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, asObs(v)])) : x);
 const wss = new WebSocketServer({ port: 4467 }); wss.on('connection', (ws) => { ws.send(JSON.stringify({ op: 0, d: { rpcVersion: 1 } }));
   ws.on('message', async (raw) => { const { op, d } = JSON.parse(raw); if (op === 1) ws.send(JSON.stringify({ op: 2, d: {} }));
-    if (op === 6) { let responseData = {}; if (d.requestType === 'CallVendorRequest') { const { event_name, event_data } = d.requestData.requestData; sent.push(`${event_name} ${event_data?.cmd ?? ''}`); await src.evaluate(([n, x]) => dispatchEvent(new CustomEvent(n, { detail: x })), [event_name, event_data]).catch(() => {}); }
+    if (op === 6) { let responseData = {}; if (d.requestType === 'CallVendorRequest') { const { event_name } = d.requestData.requestData, event_data = asObs(d.requestData.requestData.event_data); sent.push(`${event_name} ${event_data?.cmd ?? ''}`); await src.evaluate(([n, x]) => dispatchEvent(new CustomEvent(n, { detail: x })), [event_name, event_data]).catch(() => {}); }
       else if (d.requestType === 'GetInputList') responseData = { inputs: [{ inputName: 'Zeus' }] }; else if (d.requestType === 'GetInputSettings') responseData = { inputSettings: { url: base + 'live.html' } };
       ws.send(JSON.stringify({ op: 7, d: { requestId: d.requestId, requestStatus: { result: true, code: 100 }, responseData } })); } }); });
 const world = (pg) => pg.frames().find((f) => f.url().includes('world.html')), ready = async (pg, who) => { for (let k = 0; k < 500; k++) { const f = world(pg); if (f && await f.evaluate(() => !!(window.__world && window.__world.isle)).catch(() => false)) return true; await pg.waitForTimeout(2000); } console.log(`${who}: the world never became ready`); return false; };

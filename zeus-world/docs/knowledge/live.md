@@ -30,6 +30,15 @@ The scenes are still the pages they were. `live.html` holds one of them at a tim
 - Without OBS, two tabs of one browser work: `live.html?ui=0` in one, `live.html` in the other (a BroadcastChannel carries Show; the scenes' own channels carry their orders).
 - From outside, later (TikFinity): `window.zeusShow('hero')` on the picture.
 
+### What may be sent through OBS: no lists of texts or numbers (ZW-092)
+
+An order sent with `emit` goes through OBS's remote control, which turns it into OBS's own kind of data and back. In that data **a list may hold only objects. A list of texts or of numbers arrives EMPTY**, and nothing reports it. The statues' names were sent as `list: ['Soraya', 'Aria']`, arrived as `list: []`, and three rounds with the owner went by before his screenshot showed the picture was current and the name simply had not come.
+
+- Send text, numbers, yes/no, and objects of those. For a list, send one piece of text (`JSON.stringify`) and unpack it on arrival, as `royalsOrder()` in `world.js` does; or a list of objects.
+- The same order also travels by `BroadcastChannel` to another tab, which damages nothing: a fault of this kind shows only through OBS.
+- The stand-ins for OBS in `livetest.mjs` and `namestest.mjs` empty such lists as OBS does (`asObs`). A new stand-in must too.
+- The bus to the co-host app (`studiobus.js`) is not OBS: it is plain HTTP and carries lists as they are.
+
 ### The picture in OBS is an old copy until it is loaded again (ZW-092)
 
 OBS loads `live.html` once and shows that copy until the source is refreshed or OBS restarts. After a publishing, the control room (a browser tab the owner reloads) is new and the picture is old. An old picture ignores orders it does not know, silently: a new place cannot be gone to, a new setting is not applied. **When something works in the browser and not in OBS, suspect this first.** It cost three rounds with the owner over the statues' names.
