@@ -185,7 +185,7 @@ export function createBattle({ scene, camera, controls = null, tickers, kit, gat
     for (const m of guard.men) m.sol.g.position.y = wallTop - 1.5;
   }
   function tick(t) {
-    const real = last === null ? 0.016 : Math.max(0, Math.min(0.1, t - last)); last = t; if (!st.on) return;
+    const real = last === null ? 0.016 : Math.max(0, Math.min(0.1, t - last)); last = t; if (!st.on || st.held) return;   /* held: a still has been posed and must stay as posed. Without it the battle ran on while the page waited to be photographed, and a charge or a banner was over before the picture was taken. */
     /* the great moments are seen slowed: for a couple of seconds after Zeus is called on, the field runs at a third of its pace. The clock does not slow. */
     let dt = real; if (st.slow > 0) { st.slow -= real; dt = real * 0.32; }
     st.t += dt; st.enter += dt / 10; st.push *= Math.exp(-dt / 7); st.shown += (Math.min(0.97, Math.max(0.03, st.share + st.push)) - st.shown) * Math.min(1, dt * 0.9); st.shake *= Math.exp(-dt * 3.2);
@@ -236,7 +236,7 @@ export function createBattle({ scene, camera, controls = null, tickers, kit, gat
   }
   tickers.push(tick);
 
-  function start({ rival = 'Rival', seconds = 80, share = 0.5, lastAt = null } = {}) { Object.assign(st, { on: true, phase: 'fight', t: 0, enter: 0, share, shown: share, left: seconds, seconds, rival, result: null, shake: 0, act: 'idle', lastAt: lastAt ?? Math.min(60, seconds * 0.25), push: 0, slow: 0, scar: 0, wallBurn: 0, campBurn: 0, bolt: 3 }); soon.length = 0; calls.length = 0; callUntil = 0; cine.force = null; for (const k of ['us', 'them']) { charge[k].on = false; for (const m of picked[k].men) { m.s = 0; m.sol.g.visible = false; } for (const b of banners[k]) { b.until = 0; b.g.visible = false; } } group.visible = true; hud.style.display = '';
+  function start({ rival = 'Rival', seconds = 80, share = 0.5, lastAt = null } = {}) { Object.assign(st, { on: true, phase: 'fight', t: 0, enter: 0, share, shown: share, left: seconds, seconds, rival, result: null, shake: 0, act: 'idle', lastAt: lastAt ?? Math.min(60, seconds * 0.25), push: 0, slow: 0, scar: 0, wallBurn: 0, campBurn: 0, bolt: 3, held: false }); soon.length = 0; calls.length = 0; callUntil = 0; cine.force = null; for (const k of ['us', 'them']) { charge[k].on = false; for (const m of picked[k].men) { m.s = 0; m.sol.g.visible = false; } for (const b of banners[k]) { b.until = 0; b.g.visible = false; } } group.visible = true; hud.style.display = '';
     $('.t').textContent = 'THE BATTLE AT THE SOUTH GATE'; $('.a').textContent = 'Zeus World'; $('.r').textContent = rival; for (const s of shafts) { s.t = 1; s.stuck = 0; } for (const s of stones) { s.t = 1; s.m.visible = false; } }
   const setShare = (s) => { st.share = Math.min(0.97, Math.max(0.03, s)); };
   const setScore = (ours, theirs) => setShare(ours + theirs > 0 ? ours / (ours + theirs) : 0.5);
@@ -250,10 +250,10 @@ export function createBattle({ scene, camera, controls = null, tickers, kit, gat
   // sup: an act of support to show (small | medium | large | legendary), with the shot that belongs to it. lastStand: pose it in the last minute.
   function pose(share, t = 8, shotName = null, sup = null, lastStand = false) { start({ rival: '@rival_city', seconds: 300, share }); st.enter = 1; st.left = lastStand ? 31 : 147; last = null; for (let x = 0; x <= t; x += 0.05) tick(x);
     if (lastStand) st.storm = 1;
-    if (sup && support({ name: 'Soraya', level: sup })) { const more = { small: 0.9, medium: 5.6, large: 2.2, legendary: 3.4 }[sup]; for (let x = t; x <= t + more; x += 0.05) tick(x); t += more; if (cine.force) { const f = cine.force; cine.force = null; free(true); aim(f.name, 0.55, 1, f.c, t); tick(t); aim(f.name, 0.55, 1, f.c, t); mood?.(st.storm); return; } }
-    mood?.(st.storm);
+    if (sup && support({ name: 'Soraya', level: sup })) { const more = { small: 0.9, medium: 5.6, large: 2.2, legendary: 3.4 }[sup]; for (let x = t; x <= t + more; x += 0.05) tick(x); t += more; if (cine.force) { const f = cine.force; cine.force = null; free(true); aim(f.name, 0.55, 1, f.c, t); tick(t); aim(f.name, 0.55, 1, f.c, t); mood?.(st.storm); st.held = true; return; } }
+    mood?.(st.storm); if (sup) st.held = true;
     if (shotName && SHOTS[shotName]) { free(true); let c = { i: 7, e: 0 }; if (SHOTS[shotName].ride) { const o = shotName === 'arrow' ? shafts.find((q) => q.t < 1 && q.t > 0.2) : stones.find((q) => q.t < 1); if (!o) return; c = { ride: o }; } aim(shotName, 0.5, 1, c, t); tick(t); aim(shotName, 0.5, 1, c, t); } }
   /* the clock as the app counts it, so that the two do not drift apart */
   const setLeft = (secs) => { if (st.phase === 'fight' && Number.isFinite(secs)) st.left = Math.max(0, secs); };
-  return { start, setShare, setScore, setLeft, support, end, stop, pose, filming, shots: Object.keys(SHOTS), state: st, cine };
+  return { start, setShare, setScore, setLeft, support, end, stop, pose, filming, shots: Object.keys(SHOTS), state: st, cine, parts: { banners, charge, picked } };
 }
