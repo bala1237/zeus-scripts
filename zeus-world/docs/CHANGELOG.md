@@ -4,6 +4,7 @@ What changed, when and why. Newest first. One entry per piece of work, in plain 
 
 ## 30 Nov 2026
 
+- **The picture in OBS keeps itself up to date (ZW-092).** OBS used to go on showing an old copy of the page after something new was published, so new things (the statue names, the sound button's fix) worked in the browser and not in OBS. The control room now tells the picture which version it is, and an out-of-date picture reloads itself. OBS needs one manual refresh to get this.
 - **The statues' names reach OBS (ZW-092).** The names typed in the control room showed in the browser but not in OBS. They are now sent to OBS again every twenty seconds while connected, with the sound setting and the volume, so a picture that missed them catches up.
 - **The statues' names are easier to see (ZW-092).** The nameplate now stays in the picture while the camera turns round a statue, and her name and title are captioned on screen during her shots.
 - **Each statue has its own close shots (ZW-091).** At the Royal Isle the camera turns slowly round each statue and then rests on her nameplate, eighteen seconds a statue.

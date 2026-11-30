@@ -30,6 +30,14 @@ The scenes are still the pages they were. `live.html` holds one of them at a tim
 - Without OBS, two tabs of one browser work: `live.html?ui=0` in one, `live.html` in the other (a BroadcastChannel carries Show; the scenes' own channels carry their orders).
 - From outside, later (TikFinity): `window.zeusShow('hero')` on the picture.
 
+### The picture in OBS is an old copy until it is loaded again (ZW-092)
+
+OBS loads `live.html` once and shows that copy until the source is refreshed or OBS restarts. After a publishing, the control room (a browser tab the owner reloads) is new and the picture is old. An old picture ignores orders it does not know, silently: a new place cannot be gone to, a new setting is not applied. **When something works in the browser and not in OBS, suspect this first.** It cost three rounds with the owner over the statues' names.
+
+- The cure built in: the control room sends `zeusLive { cmd: 'build', id }` on connecting and every 30 s; a picture whose own build differs reloads itself, once for each build it hears of (`renew` in `live.js`; the guard is in `sessionStorage`, so it cannot loop). The build is the commit, put in by `vite.config.js` (`__BUILD__`); `dev` on the local server, where nothing reloads.
+- A picture from before this cannot renew itself. By hand: the browser source's properties in OBS, "Refresh cache of current page".
+- `node namestest.mjs` in `assets` (after `npm run build`) types names in a control room and reads them in a stand-in OBS picture. It takes several minutes here.
+
 ### Settings the picture must be told again (ZW-090, ZW-092)
 
 The picture in OBS has its own browser storage, and nothing comes back from OBS, so it knows only what it has been sent since it loaded, plus what it kept from before. An order (go to a place, lightning) is sent once. A **standing setting** (the statues' names, sound on or off, the volume) must reach a picture whenever it arrives: the open world sends those on linking to OBS, when the scene is put on the stream, when changed, and again every twenty seconds while linked. Any new standing setting belongs in that list (`settings()` in `world.js`), or it will show in the browser and not in OBS.
