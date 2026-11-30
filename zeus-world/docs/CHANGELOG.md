@@ -4,6 +4,7 @@ What changed, when and why. Newest first. One entry per piece of work, in plain 
 
 ## 30 Nov 2026
 
+- **Each statue has its own close shots (ZW-091).** At the Royal Isle the camera turns slowly round each statue and then rests on her nameplate, eighteen seconds a statue.
 - **The Sound button now tells the truth (ZW-090).** The picture in OBS used to switch the world's sound on by itself while the control room's button said off. The button's setting is now remembered, sent to OBS as soon as the two are linked, and kept by the picture when OBS reloads it.
 - **The Royal Isle (ZW-089).** An island in the sea east of Olympus, with a paved court and the five statues on it, each carrying the name typed in the control room. A new place to go to, with its own camera shots. The palaces are stand-ins for now. Checked in stills.
 - **Five statues for the island's court (ZW-089).** Each made to order in its own colours: the Crimson Empress on her throne, the Amethyst, Emerald and Sapphire Queens, and the Rose Queen. Each stands on a stepped stone base with gold bands and a black-and-gold nameplate, after the owner's picture. No ranking is shown. 211 credits in all. On the study page; not in the world yet.

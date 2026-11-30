@@ -405,6 +405,7 @@ The Kings and Queens' island: `ISLE` in `worldgen.js` (the land), `royalisle.js`
 - **The court has its own directions**: a group turned so that its +z faces the city. Everything on it is placed in those, as on the study page.
 - It loads its models with its own loader, not through `worldplaces.js`: the statues are single objects whose plates change, not batches. The five statues are about 28 MB of models in all, loaded when the world starts.
 - The two villas and the round shrine are stand-ins for palaces not yet designed.
+- **The statues' close shots (ZW-091)** are made in `cinecam.js` from `royalcourt.js` (`COURT`: where each stands, how tall, how wide; no three.js, so the camera can still be checked without a picture). Two orbits a statue: a turn of 1.4 radians round her front at 1.5 to 1.2 times her height, then a nearly still one on the plate at about 1.6 times the base's width. A shot of a place may carry `statue: i` and `name: true` for whoever wants to know what is on screen. The times within the place: 29 s of approach and court, then 18 s a statue. To see one in a still: `?shot&place=island&at=44`. A still shows the plates blank unless names are in the browser's storage (`zeus-royals`).
 
 ## The island's statues: the names (ZW-089)
 

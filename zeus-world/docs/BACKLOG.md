@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-091.**
+- **Next number: ZW-092.**
 
 ## Open
 
@@ -101,6 +101,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-088 | Enhancement | The bus: every message sent carries the client id the stream was opened with | Medium | Done 30 Nov 2026 | 30 Nov 2026, owner (from the Creator Studio session) |
 | ZW-089 | Enhancement | Ten statues for the level 50s of the owner's room, each with her name shown | High | The Royal Isle is in the world with its court and five statues (30 Nov 2026), waiting for the owner; palaces, a crossing, close shots and the tour not done | 30 Nov 2026, owner |
 | ZW-090 | Bug | The Sound button says off but the world is still heard | High | Fixed 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
+| ZW-091 | Enhancement | Each statue gets its own close shots: the camera goes round her, then rests on her name | High | In progress 30 Nov 2026 | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -1091,3 +1092,12 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
   - If sound is wanted and the browser would not start it (a page may not make sound before it is clicked), the first click anywhere starts it.
 - **Checked 30 Nov 2026** on the real pages (not by ear): the control room begins at "Sound off" and silent; a picture that has never been told sounds; told off, it stops and remembers; loaded again, it stays off; told on, it sounds; pressing the button in the control room turns it on. No errors. 71 tests pass. **Not checked: through real OBS.**
 - **If it is still heard with the button at off:** an older source in OBS that opens `world.html` by its own address does not obey the control room (ZW-061); only the `live.html` source does. Remove the old source. Blossom Falls has its own sound button.
+
+### ZW-091: Each statue gets its own close shots
+
+- **Asked:** 30 Nov 2026, by the owner: "the statute should get individual close up shots and rotation. showing their name and give some time".
+- **Built 30 Nov 2026:** at the Royal Isle the camera now goes: the approach, a turn round the whole court, then each statue in turn, then a rise, and round again.
+  - For each statue, two shots, eighteen seconds together: a slow turn round her front (about a quarter of a circle, rising a little, eleven seconds), then the camera rests on her nameplate, drawing in slightly (seven seconds).
+  - The turn keeps to her front so the camera never passes through a neighbouring statue; the statues were moved a little further apart for the same reason.
+  - Where each statue stands is now written once (`royalcourt.js`) and read by both the builder and the camera.
+- **Checked:** by numbers (71 tests: every shot of every place keeps the camera above the ground and moves smoothly); stills being looked at. **Not checked: the motion itself.**
