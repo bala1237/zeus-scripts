@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
-import { STATUES, royalStatue } from './royalstatue.js';
+import { STATUES, royalStatue, LEGENDS, legendStatue } from './royalstatue.js';
 import { royals } from './royals.js';
 import { COURT } from './royalcourt.js';
 
@@ -20,7 +20,9 @@ export async function createIsle({ scene, place, heightAt }) { const loader = ne
   // the five, the empress in the middle and furthest back, the others either side of her, turned a little inwards
   const SPOTS = COURT.spots, names = royals.list(), statues = [];   /* where each stands is in royalcourt.js, which the camera reads too */
   await Promise.all(STATUES.map(async (def, i) => { const s = await royalStatue(loader, def, names[i]); s.group.position.set(SPOTS[i][0], 0.08, SPOTS[i][1]); s.group.rotation.y = SPOTS[i][2]; g.add(s.group); statues[i] = s; }));
-  royals.on((list) => statues.forEach((s, i) => s && s.setName(list[i])));
+  royals.on((list) => statues.forEach((s, i) => s && s.setName && s.setName(list[i])));
+  /* the legends (ZW-094): statues made from a picture of the person, on their own bases, standing after the five in the court's list of places */
+  await Promise.all(LEGENDS.map(async (def, k) => { const i = STATUES.length + k, s = await legendStatue(loader, def).catch((e) => { console.warn('a legend could not be built', def.key, e); return null; }); if (!s || !SPOTS[i]) return; s.group.position.set(SPOTS[i][0], 0.08, SPOTS[i][1]); s.group.rotation.y = SPOTS[i][2]; g.add(s.group); statues[i] = s; }));
   // behind the court: a half ring of cypress, and two great houses, the first of the palaces (stand-ins from the catalogue until the palaces are designed)
   const [cypress, villa, tholos] = await Promise.all(['nature_cypress_t1', 'home_grand-villa_t4', 'civic_tholos'].map((n) => loader.loadAsync(`./models/${n}.glb`).then((m) => m.scene).catch(() => null)));
   if (cypress) for (let i = 0; i < 17; i++) { const a = Math.PI * (0.02 + 0.96 * i / 16), t = shadow(cypress.clone(true)); t.position.set(Math.cos(a) * 52, 0, -Math.sin(a) * 52 + 6); t.scale.setScalar(2.2 + (i % 3) * 0.25); g.add(t); }

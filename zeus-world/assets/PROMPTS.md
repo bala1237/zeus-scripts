@@ -120,3 +120,13 @@ Made to order, two steps at the 3D service (Meshy): a concept picture (`text-to-
 
 Every statue's prompt ended with the same closing words as the first (museum sculpture, whole object in frame, straight front view, plain mid-grey background, no text), plus "modest classical drapery". The full prompts as sent are in this session's record; the table gives what distinguishes each. Sizes given to `normalize.mjs` as `--fit 0,<height>,0`: busts 3.9 m, standing figures 5.0 and 5.4 m, the throne 5.6 m.
 
+### A statue from a picture of the person (ZW-094)
+
+When the owner supplies the finished picture, two steps: lift the statue out of its scene with `image-to-image` (`nano-banana-2`, the picture as a data address in `reference_image_urls`), then `image-to-3d` from that task as usual. Without the first step the background is built into the model.
+
+| Model | Cost | Words for the cut-out |
+| --- | --- | --- |
+| `royal_andie` | 6 + 35 = 41 credits | Keep the subject of this picture exactly as it is, unchanged in every detail (the seated woman, her face, hair, pose and hands, gown, jewellery, sandals, the lion's head, the throne, the LEVEL 50 shield, the round marble base with its nameplate and lettering). Remove everything behind and around it. Put it on a plain neutral mid-grey studio background with soft even lighting, the whole object in frame, with a little empty space all round. Do not redraw, restyle, re-pose or re-light the subject. |
+
+Sending a picture of a named person to the service needs the owner's plain word, as does the spend.
+

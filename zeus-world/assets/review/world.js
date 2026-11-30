@@ -16,7 +16,7 @@ import { createLife } from './worldlife.js';
 import { createSound } from './worldsound.js';
 import { createVoice } from './worldvoice.js';
 import { royals } from './royals.js';
-import { STATUES } from './royalstatue.js';
+import { STATUES, LEGENDS } from './royalstatue.js';
 import { createIsle } from './royalisle.js';
 import { createBus, mountBusPanel } from './studiobus.js';
 import { TOUR, LOOKS_CHECKED } from './zeyatour.js';
@@ -168,6 +168,7 @@ function apply(pose, t) { const k = pose.shake || 0; camera.position.set(pose.p[
   // the breath and tremor of a held camera: tiny turns, slow and quicker together, less through a long lens
   const a = k * 0.0045 * (pose.fov / 40); camera.rotateX(a * (Math.sin(t * 1.3) + 0.5 * Math.sin(t * 3.1 + 1))); camera.rotateY(a * (Math.sin(t * 1.1 + 2) + 0.5 * Math.sin(t * 2.7))); camera.rotateZ((pose.roll || 0) + a * 0.5 * Math.sin(t * 0.9));
   /* a shot of one of the island's statues is captioned with her name and her title for as long as it lasts (ZW-092): the name is on her plate too, but a plate is small on a phone */
+  if (pose.statue != null && !pose.title && LEGENDS[pose.statue - STATUES.length]) { const L = LEGENDS[pose.statue - STATUES.length]; pose.title = [L.name.replace(/\B\w+/g, (w) => w.toLowerCase()), L.title]; }
   if (pose.statue != null && !pose.title && STATUES[pose.statue]) { const nm = royals.list()[pose.statue]; pose.title = nm ? [nm, STATUES[pose.statue].title] : [STATUES[pose.statue].title.replace(/\B\w+/g, (w) => w.toLowerCase()), 'Royal Supporter']; }
   $('curtain').style.opacity = String(pose.fade || 0); showTitle(pose.title || null);
   // the shadows follow the ground in front of the camera

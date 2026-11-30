@@ -44,3 +44,22 @@ export function royalBase(w, d, colour, plateTex) { const g = new THREE.Group(),
 export async function royalStatue(loader, def, name = '') { const gltf = await loader.loadAsync(`./models/${def.model}.glb`), fig = gltf.scene; fig.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } });
   const b = new THREE.Box3().setFromObject(fig), plate = nameplate(def.title, name), base = royalBase(b.max.x - b.min.x, b.max.z - b.min.z, def.colour, plate.tex); fig.position.set(-(b.min.x + b.max.x) / 2, base.top - b.min.y, -(b.min.z + b.max.z) / 2); base.group.add(fig);
   return { group: base.group, def, width: base.width, height: base.top + (b.max.y - b.min.y), setName: (n) => plate.set(n) }; }
+
+// ---------- a statue of a legend (ZW-094): made from the owner's own picture of the person, base and all, so it has no base of ours.
+// The lettering the 3D service makes is blurred and misspelt in the small lines, so the plate on the round base is laid over with real
+// lettering, on a band curved to the base. plate: where that band is on the model, measured from stills (radius, half its angle, bottom and top).
+export const LEGENDS = [
+  { key: 'andie', model: 'royal_andie', name: 'ANDIE', title: 'HALL OF LEGENDS', line: 'Mentor  ·  Protector  ·  Real  ·  Always in Your Corner', plate: { r: 2.63, half: 0.8, y0: 0.3, y1: 1.24 } },   /* at 2.44 the model's own raised plate stood through the band in the middle */
+];
+export async function legendStatue(loader, def) { const gltf = await loader.loadAsync(`./models/${def.model}.glb`), fig = gltf.scene, g = new THREE.Group(); fig.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } }); g.add(fig);
+  const c = document.createElement('canvas'); c.width = 2048; c.height = 512; const x = c.getContext('2d'), grd = x.createLinearGradient(0, 0, 0, 512); grd.addColorStop(0, '#1a1410'); grd.addColorStop(0.5, '#0d0b0a'); grd.addColorStop(1, '#17110c'); x.fillStyle = grd; x.fillRect(0, 0, 2048, 512);
+  x.strokeStyle = '#e2b860'; x.lineWidth = 9; x.strokeRect(26, 24, 1996, 464); x.lineWidth = 3; x.strokeRect(46, 44, 1956, 424); x.textAlign = 'center'; x.textBaseline = 'middle';
+  const gold = x.createLinearGradient(0, 80, 0, 260); gold.addColorStop(0, '#fff0b8'); gold.addColorStop(0.5, '#e9b84c'); gold.addColorStop(1, '#b07a1e'); x.fillStyle = gold; x.font = `700 190px ${FONT}`; x.fillText(def.name, 1024, 160);
+  /* a sprig of laurel either side of the name */
+  for (const sx of [-1, 1]) { const w = x.measureText(def.name).width, cx = 1024 + sx * (w / 2 + 120); x.save(); x.translate(cx, 165); x.scale(sx, 1); x.strokeStyle = '#e2b860'; x.fillStyle = '#e2b860'; x.lineWidth = 5; x.beginPath(); x.arc(40, 0, 78, Math.PI * 0.62, Math.PI * 1.38); x.stroke(); for (let i = 0; i < 7; i++) { const a = Math.PI * (0.66 + 0.11 * i), px = 40 + Math.cos(a) * 78, py = Math.sin(a) * 78; x.save(); x.translate(px, py); x.rotate(a + 0.9); x.beginPath(); x.ellipse(-14, 0, 26, 9, 0, 0, 6.3); x.fill(); x.restore(); } x.restore(); }
+  x.fillStyle = '#e9d6a0'; x.font = `600 62px ${FONT}`; const sp = def.title.split('').join('  '); x.fillText(sp, 1024, 300); x.fillStyle = '#e2b860'; x.fillRect(724, 352, 600, 3);
+  x.font = `italic 600 64px Georgia, serif`; x.fillStyle = '#f0c96a'; x.fillText(def.line, 1024, 412);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; const p = def.plate;
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(p.r, p.r, p.y1 - p.y0, 48, 1, true, -p.half, p.half * 2), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.4, metalness: 0.25 })); band.position.y = (p.y0 + p.y1) / 2; g.add(band);
+  const b = new THREE.Box3().setFromObject(fig); return { group: g, def, width: b.max.x - b.min.x, height: b.max.y }; }
+

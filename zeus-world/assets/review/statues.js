@@ -7,7 +7,7 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { royals } from './royals.js';
-import { STATUES, royalStatue } from './royalstatue.js';
+import { STATUES, royalStatue, LEGENDS, legendStatue } from './royalstatue.js';
 
 const q = new URLSearchParams(location.search), SET = q.get('set') || 'styles', DUSK = q.get('light') === 'dusk';
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = DUSK ? 0.95 : 1.05; document.body.appendChild(renderer.domElement);
@@ -67,6 +67,13 @@ if (SET === 'styles') { tag = 'Three ways to make one   ·   A  white marble    
     const spots = [[0, -8, 0], [-8.5, -3.5, 0.3], [8.5, -3.5, -0.3], [-14.5, 2.5, 0.5], [14.5, 2.5, -0.5]]; made.forEach((m, i) => { m.group.position.set(spots[i][0], 0, spots[i][1]); m.group.rotation.y = spots[i][2]; scene.add(m.group); });
     for (let i = -5; i <= 5; i++) tree(i * 7, -22 - (i % 2) * 2, 2.1); const live = SkeletonUtils.clone(woman.scene); live.position.set(-4, 0, 6); live.rotation.y = 0.4; live.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } }); scene.add(live);
     camera.fov = 34; camera.updateProjectionMatrix(); camera.position.set(0, 6.5, 33); camera.lookAt(0, 4.4, -3); }
+} else if (SET === 'legend') { const ang = Number(q.get('ang') || 0) * Math.PI / 180; tag = 'A statue of a legend, with its lettering made sharp';
+  const L = await legendStatue(loader, LEGENDS[0]); scene.add(L.group); const h = L.height, live = SkeletonUtils.clone(woman.scene); live.position.set(-L.width / 2 - 1.4, 0, L.width / 2); live.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } }); scene.add(live);
+  if (q.get('cam') === 'plate') { camera.fov = 26; camera.updateProjectionMatrix(); camera.position.set(Math.sin(ang) * h * 1.5, 1.5, Math.cos(ang) * h * 1.5); camera.lookAt(0, 0.8, 0); } else { camera.position.set(Math.sin(ang) * h * 2.3, h * 0.6, Math.cos(ang) * h * 2.3); camera.lookAt(0, h * 0.47, 0); }
+} else if (SET === 'model') { const name = q.get('m') || 'royal_andie', ang = Number(q.get('ang') || 0) * Math.PI / 180; tag = `${name}  ·  seen from ${q.get('ang') || 0}°`;
+  /* one made-to-order model by itself, from any side: ?set=model&m=royal_andie&ang=0 (0 its front, 90 its left side, 180 its back); &cam=face for the head */
+  const m = (await load(name)).scene; m.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } }); scene.add(m); const b = boxOf(m), h = b.max.y, live = SkeletonUtils.clone(woman.scene); live.position.set(b.min.x - 1.4, 0, b.max.z + 0.6); live.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } }); scene.add(live);
+  if (q.get('cam') === 'face') { camera.fov = 22; camera.updateProjectionMatrix(); camera.position.set(Math.sin(ang) * h * 1.3, h * 0.86, Math.cos(ang) * h * 1.3); camera.lookAt(0, h * 0.8, 0); } else { camera.position.set(Math.sin(ang) * h * 2.3, h * 0.6, Math.cos(ang) * h * 2.3); camera.lookAt(0, h * 0.47, 0); }
 } else if (SET === 'walk') { tag = 'The ten along a walk  ·  five each side of a paved way, names facing in';
   const way = new THREE.Mesh(new THREE.PlaneGeometry(9, 76), new THREE.MeshStandardMaterial({ color: 0xe6dfd0, roughness: 0.9 })); way.rotation.x = -Math.PI / 2; way.position.set(0, 0.03, -26); way.receiveShadow = true; scene.add(way);
   for (let i = 0; i < 10; i++) { const side = i % 2 ? 1 : -1, row = Math.floor(i / 2), s = statue({ name: NAMES[i], make: q.get('make') || 'marble', on: 'plinth', clip: POSES[i][0], at: POSES[i][1] }); s.position.set(side * 8.2, 0, -row * 14); s.rotation.y = -side * 0.5; scene.add(s); tree(side * 13.5, -row * 14 - 7, 1.5); }
