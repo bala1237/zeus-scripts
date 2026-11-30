@@ -25,6 +25,13 @@
       <button data-p="-1,0" title="Pan left">←</button><button data-p="0,1" title="Pan forward">↑</button><button data-p="0,-1" title="Pan back">↓</button><button data-p="1,0" title="Pan right">→</button>
       <button id="reset">Reset</button>
     </div>
+    <details id="labBox" style="margin-top:8px"><summary style="cursor:pointer;font-weight:700" title="A battle steered by hand, to see every part of it without going live. What you press here also happens in OBS when connected.">Battle rehearsal</summary>
+      <div id="lab">
+        <div class="row"><button data-lab="start" title="A three-minute battle against the name on the right. The last minute is the last stand.">Start a battle</button><input id="labRival" value="@rival_city" title="The rival's name, as on their banners" style="width:120px;padding:6px 8px;border-radius:8px;border:0;font:inherit"></div>
+        <div class="row"><input id="labName" value="Soraya" title="The supporter's name, shown on the field" style="width:120px;padding:6px 8px;border-radius:8px;border:0;font:inherit"><button data-sup="small" title="A small act of support: a volley of arrows under their banner">Volley</button><button data-sup="medium" title="A medium one: the picked men charge behind their banner">Charge</button><button data-sup="large" title="A large one: fire from the towers on the rival's camp">Fire</button><button data-sup="legendary" title="The greatest: Zeus's lightning on the rival's line, seen slowed">Zeus</button></div>
+        <div class="row"><button data-rival="small">Rival: volley</button><button data-rival="medium">Rival: charge</button><button data-rival="large">Rival: fire on our gate</button></div>
+        <div class="row"><button data-share="0.1" title="The score moves our way">We gain</button><button data-share="-0.1" title="The score moves their way">They gain</button><button data-lab="last" title="Jump to the last minute">Last stand now</button><button data-lab="win">End: we win</button><button data-lab="loss">End: we lose</button></div>
+      </div></details>
   </div>
 </div>
 <style>

@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-093.**
+- **Next number: ZW-094.**
 
 ## Open
 
@@ -103,6 +103,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-090 | Bug | The Sound button says off but the world is still heard | High | Fixed 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
 | ZW-091 | Enhancement | Each statue gets its own close shots: the camera goes round her, then rests on her name | High | Built and published 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
 | ZW-092 | Bug | The name is not visible on the statues | High | Fixed 30 Nov 2026; confirmed by the owner in OBS | 30 Nov 2026, owner |
+| ZW-093 | Enhancement | Battles taken to the next level: as real as possible, so that people stay and want to support | High | First three pieces (score and stakes, named support, acts) built 30 Nov 2026; on the preview, waiting for the owner | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -1079,6 +1080,7 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
   - **The camera:** "The Royal Isle" is a place like the others (a "Go to" button): a low approach from the city's side, a slow turn round the court, a rise.
 - **Checked:** by numbers (the top is level, sea all round, deep water to the coast: a test); two stills of the real world (the court; the approach), no errors. **Seen in the stills and put right without a new still:** ploughed farm strips were drawn on the island (it is within the city's farming distance). Before that, grass and a tree came up through the paving; put right and seen.
 - **Not done yet:** the palaces themselves; a way across (bridge, causeway or boats) and a landing; gardens, fountains and lamps; close shots of each statue; the island in the story and in Zeya's tour (her lines to be written and priced first); statues six to ten.
+- **Parked by the owner, 30 Nov 2026** ("keep it in todo. we will revist it"): the palaces; a way across; gardens, fountains and lamps; the island in the story and in Zeya's tour; statues six to ten. The close shots are done (ZW-091).
 - **The line under each name, settled 30 Nov 2026.** The owner: "Royal supporters is fine." The plate keeps "ROYAL SUPPORTER · ZEUS WORLD". (Taken as agreement to the line as built; if he meant other words, it is one line in `royalstatue.js`, `SUBLINE`.)
 - **State:** the island, its court and five statues are in the world and on the preview, waiting for the owner.
 
@@ -1128,3 +1130,17 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Was the "old copy in OBS" finding wrong?** For the names, yes: that was not the cause. The picture's keeping itself up to date stays, because the fault it cures is real (every publishing leaves OBS a version behind).
 - **Checked:** 71 tests pass; the page loads. **Not checked: on real OBS.** Waiting for the owner.
 - **Confirmed by the owner 30 Nov 2026:** "it works now." The names show in OBS.
+
+### ZW-093: Battles taken to the next level
+
+- **Asked:** 30 Nov 2026, by the owner: "lets focus on battle. I need the battles to be in next level. thats something which can keep people glued and wanna support. it has to get as real as possible. lets discuss and gimme some good ideas."
+- **What exists:** the siege at the south gate in the city scene (`knowledge/battle.md`): two lines of soldiers, arrows, catapults, lightning, an action camera, and after a win the storm of gold, the triumph and the house tour. It runs on a made-up score; no real battle is connected. `GAME-LOOP.md` section 6a proposes doubled Bolts in a battle, tripled in the last minute, a victory share and Defenders; not decided.
+- **Nine ideas put to the owner 30 Nov 2026** (the real score moving the fight; supporters seeing themselves fight; taps and comments counting; acts; champions; comebacks; endings; a wall of victories; scale).
+- **Decided by the owner 30 Nov 2026:** "lets start with 1, 2 and 4. high quality realism". So first: (1) the real score moves the fight, with the stakes visible; (2) every act of support summons something on the field under the supporter's name; (4) the battle has acts: the muster, the clash, the last stand.
+- **Built 30 Nov 2026** (`assets/review/battle.js`, `city.js`, `city.html`; how it works is in `knowledge/battle.md`):
+  - **The acts.** The armies gather (ten seconds, the rival's name called); the battle is joined; the last stand (the final minute, or the last quarter of a short battle): the sky darkens, lightning plays behind the rival's camp, arrows and stones come twice as fast, the clock pulses.
+  - **The stakes of the score.** Losing, our wall and gate burn and their stones fall on the gate; winning, their camp burns. A new plate at the top: both names, the strength bar, the clock, the act, a line saying how it goes. No numbers.
+  - **Named support.** Small: a volley under a banner with the name. Medium: twelve picked men charge in a wedge behind the banner. Large: fire from the towers on the rival's camp, which burns. Legendary: Zeus's lightning on the rival's line, seen slowed. Each calls the name across the bottom of the picture at once, cuts to a shot of its own, and wins ground for a while. The rival's support does the same against us.
+  - **Driven by** the co-host app's messages (the battle's state; each act of support with its level, name and side), or by a "Battle rehearsal" panel in the City tab, which also steers the picture in OBS.
+- **Not as proposed:** the medium act was to be a cavalry charge. The catalogue's horse is a standing figure that cannot gallop, so the charge is on foot. Cavalry needs a horse made to move; to be priced if the owner wants it.
+- **Checked:** stills of the burning gate in the last stand, the volley, the charge, the fire on the camp, and Zeus, each looked at and put right over four rounds (fire that read as sparkles; name banners out of frame, then in mirror writing; a camera behind the leader's helmet). 71 tests pass. **Not checked: any of it in motion, the rehearsal buttons by hand, the picture in OBS.** Waiting for the owner.
