@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-092.**
+- **Next number: ZW-093.**
 
 ## Open
 
@@ -102,6 +102,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-089 | Enhancement | Ten statues for the level 50s of the owner's room, each with her name shown | High | The Royal Isle is in the world with its court and five statues (30 Nov 2026), waiting for the owner; palaces, a crossing, close shots and the tour not done | 30 Nov 2026, owner |
 | ZW-090 | Bug | The Sound button says off but the world is still heard | High | Fixed 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
 | ZW-091 | Enhancement | Each statue gets its own close shots: the camera goes round her, then rests on her name | High | Built and published 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
+| ZW-092 | Bug | The name is not visible on the statues | High | In progress 30 Nov 2026 | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -1101,3 +1102,8 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
   - The turn keeps to her front so the camera never passes through a neighbouring statue; the statues were moved a little further apart for the same reason.
   - Where each statue stands is now written once (`royalcourt.js`) and read by both the builder and the camera.
 - **Checked:** by numbers (71 tests: every shot of every place keeps the camera above the ground and moves smoothly); five stills of the real world with example names (the empress's turn and her plate, the Amethyst Queen's turn, the Emerald and Rose Queens' plates): each statue fills the frame, each plate reads clearly, nothing in the way, no errors. **Not checked: the motion itself.** Published to the preview 30 Nov 2026 at the owner's word; waiting for his check.
+
+### ZW-092: The name is not visible on the statues
+
+- **Reported:** 30 Nov 2026, by the owner, after checking the statues' close shots (ZW-091) on the preview: "the name is not visible."
+- **In progress.**
