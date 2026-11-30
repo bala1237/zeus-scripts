@@ -14,7 +14,7 @@ import { createTour } from './tour.js';
 import { createAftermath } from './aftermath.js';
 import { soldierKit } from './soldier.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import { host, onceOnly, sceneReady } from './source.js';
+import { host, onceOnly, sceneReady, sharedBus } from './source.js';
 
 const q = new URLSearchParams(location.search);
 // ---------- the remote (ZW-062). The page with controls tells the page without them (the picture in OBS, or another tab) what was pressed:
@@ -296,7 +296,10 @@ const topThree = ['@queen_calli', '@theo_builds', '@lina.sky'].map((n) => owned.
 // ---------- the siege at the south gate (ZW-018). Until real battle events are connected the score is made up:
 // ?battle runs a demo battle on a loop, the Battle button starts one, and ?battle=0.3 with ?shot poses a still at that share of the score.
 const kit = await soldierKit({ get, url: M('char_soldier'), farUrl: farOn ? F('char_soldier') : null, farMaterial });
-const battle = createBattle({ scene, camera, controls, tickers, kit, gateZ: Z1, wallTop: new THREE.Box3().setFromObject((await get(M('infra_city-wall'))).scene).max.y, towers: [[-28, Z1], [28, Z1]],
+/* the sky of the last stand (ZW-093): the picture is darkened and cooled from above by a veil over the page. A veil, and not the scene's own
+   lights, because the day's lights are set afresh every frame elsewhere and two hands on them would fight. */
+const stormVeil = document.createElement('div'); stormVeil.style.cssText = 'position:fixed;inset:0;pointer-events:none;opacity:0;mix-blend-mode:multiply;background:radial-gradient(ellipse at 50% 60%, #7d8aa6 0%, #39445e 70%, #232b40 100%);z-index:4'; document.body.append(stormVeil);
+const battle = createBattle({ scene, camera, controls, tickers, kit, gateZ: Z1, strike: (x, y, z) => life.strike(x, y, z), mood: (k) => { const o = (0.62 * k).toFixed(3); if (stormVeil.style.opacity !== o) stormVeil.style.opacity = o; }, wallTop: new THREE.Box3().setFromObject((await get(M('infra_city-wall'))).scene).max.y, towers: [[-28, Z1], [28, Z1]],
   onResult: (result) => { if (result !== 'win') return; life.cheerNear(0, 44, 46, 9); for (const [i, x] of [-14, 9, -2].entries()) setTimeout(() => life.strike(x, 0, Z1 + 52 + i * 4), 900 + i * 1100); } });
 { const fly = { on: false, t0: null, from: [new THREE.Vector3(), new THREE.Vector3()], to: null, back: null }, ease = (k) => k * k * (3 - 2 * k);
   const go = (to) => { fly.on = true; fly.t0 = null; fly.from[0].copy(camera.position); fly.from[1].copy(controls.target); fly.to = to; };
@@ -306,25 +309,48 @@ const battle = createBattle({ scene, camera, controls, tickers, kit, gateZ: Z1, 
   let demo = null; const wave = (u, wins) => 0.5 + 0.3 * Math.sin(u * 5.2 + 0.6) * (1 - u * 0.5) + 0.12 * Math.sin(u * 17) + (wins ? 0.26 : -0.26) * u * u;
   const begin = (wins) => { if (battle.state.on) return; demo = { wins, seconds: 75 }; fly.back = { tour: tour.on, spin: controls.autoRotate, cam: [camera.position.toArray(), controls.target.toArray()] }; tour.on = false; controls.autoRotate = false;
     battle.start({ rival: '@rival_city', seconds: demo.seconds, share: 0.5 }); go(cams.battle); };
+  /* A battle run from outside (ZW-093): the co-host app, which knows the real score, or the rehearsal buttons. No made-up score: the line goes
+     where it is told, and what supporters do is shown under their names. */
+  const beginReal = ({ rival = 'The rival', seconds = 300, left = null, share = 0.5 } = {}) => { if (battle.state.on) return; demo = { real: true, wins: null, seconds }; fly.back = { tour: tour.on, spin: controls.autoRotate, cam: [camera.position.toArray(), controls.target.toArray()] }; tour.on = false; controls.autoRotate = false;
+    battle.start({ rival: String(rival).slice(0, 28), seconds: left ?? seconds, share }); go(cams.battle); };
+  /* what the co-host app says (the same messages as its brief, LEDGER-BRIEF.md): the state of the battle, and each act of support as it happens */
+  const ledger = (m) => { if (!m || typeof m !== 'object') return;
+    if (m.type === 'state' && m.battle && typeof m.battle === 'object') { const b = m.battle; if (b.on && !battle.state.on) beginReal({ rival: b.rival, seconds: Number(b.seconds) || Number(b.left) || 300, left: b.left != null ? Number(b.left) : null });
+      if (battle.state.on && demo?.real) { if (b.ours != null && b.theirs != null) battle.setScore(Number(b.ours), Number(b.theirs)); if (b.left != null) battle.setLeft(Number(b.left)); if (b.result === 'win' || b.result === 'loss') battle.end(b.result); else if (b.on === false) battle.end(); } }
+    else if (m.type === 'moment' && m.kind === 'support' && battle.state.on) battle.support({ name: m.user?.name, level: ['small', 'medium', 'large', 'legendary'].includes(m.level) ? m.level : 'small', side: m.side === 'them' ? 'them' : 'us' }); };
+  addEventListener('zeusEvent', (e) => ledger(e.detail)); sharedBus()?.on(ledger, 'scene');
   let next = q.has('battle') && !q.has('shot') ? 10 : Infinity, wins = true;
   tickers.push((t) => { const s = battle.state;
+    if (!s.on && demo?.real && demo.wins == null) demo.wins = s.result === 'win';   /* a battle run from outside: who won is what the battle ended on */
     if (!s.on && demo && fly.back && demo.wins && !demo.celebrated && q.get('after') !== '0' && topThree.length) { demo.celebrated = true; demo.wait = true; after.play({ heroes: topThree, onDone: () => { if (demo) demo.wait = false; } }); return; }
     if (demo?.wait) return;
     if (!s.on && demo && fly.back) { tour.on = fly.back.tour; controls.autoRotate = fly.back.spin; if (!tour.on) go(fly.back.cam); fly.back = null; demo = null; next = q.has('battle') ? t + 30 : Infinity; }
     if (!s.on && t > next) { begin(wins); wins = !wins; }
-    if (s.on && s.phase === 'fight' && demo) battle.setShare(wave(1 - s.left / demo.seconds, demo.wins));
+    if (s.on && s.phase === 'fight' && demo && !demo.real) battle.setShare(wave(1 - s.left / demo.seconds, demo.wins));
     if (s.on && demo && !demo.filmed && s.t > 5 && !fly.on && q.get('cine') !== '0') { demo.filmed = true; battle.filming(true); } });   // once the armies are marching out, the cinematic camera takes over
   document.getElementById('battle')?.addEventListener('click', () => { tell({ cmd: 'battle', wins }); begin(wins); wins = !wins; });
+  { const lab = document.getElementById('lab'), act = (m) => { obey(m); tell(m); }; let share = 0.5;
+    if (lab) lab.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const name = document.getElementById('labName').value.trim(), d = b.dataset;
+      if (d.lab === 'start') { share = 0.5; act({ cmd: 'fight', rival: document.getElementById('labRival').value.trim() || '@rival_city', seconds: 180 }); }
+      else if (d.sup) act({ cmd: 'support', name, level: d.sup, side: 'us' }); else if (d.rival) act({ cmd: 'support', name: '', level: d.rival, side: 'them' });
+      else if (d.share) { share = Math.min(0.92, Math.max(0.08, share + Number(d.share))); act({ cmd: 'score', share }); }
+      else if (d.lab === 'last') act({ cmd: 'last' }); else if (d.lab === 'win' || d.lab === 'loss') act({ cmd: 'finish', result: d.lab }); }); }
   // what the picture does when told. A view is flown to (no loading again, which would show on the stream); only a change of light loads the city again.
   const obey = (m) => { if (!m || typeof m !== 'object') return;
     if (m.cmd === 'battle') { const w = m.wins ?? wins; begin(w); wins = !w; }
+    /* the rehearsal (ZW-093): a battle steered by hand, to see every part of it without going live */
+    else if (m.cmd === 'fight') beginReal({ rival: m.rival || '@rival_city', seconds: Number(m.seconds) || 180 });
+    else if (m.cmd === 'score') { if (battle.state.on) battle.setShare(Number(m.share)); }
+    else if (m.cmd === 'support') battle.support({ name: m.name, level: m.level, side: m.side });
+    else if (m.cmd === 'last') battle.setLeft(battle.state.lastAt);
+    else if (m.cmd === 'finish') battle.end(m.result);
     else if (m.cmd === 'tour') { tour.on = !!m.on; tour.t0 = null; tour.phase = 'dwell'; controls.autoRotate = tour.spin; }
     else if (m.cmd === 'spin') { controls.autoRotate = tour.spin = !!m.on; }
     else if (m.cmd === 'reset') go(cams[view]);
     else if (m.cmd === 'address') { if (m.light && m.light !== light) { const u = new URLSearchParams(location.search); u.set('light', m.light); if (m.view) u.set('view', m.view); location.search = u.toString(); }
       else if (m.view && cams[m.view] && !battle.state.on) { tour.on = false; go(cams[m.view]); } } };
   const fresh = onceOnly(); addEventListener('zeusCity', (e) => { if (fresh(e.detail)) obey(e.detail); }); if (chan && SOURCE) chan.onmessage = (e) => obey(e.data); sceneReady('city'); window.cityObey = obey;
-  if (q.has('shot') && q.has('battle')) { battle.pose(Number(q.get('battle')) || 0.5, 8, q.get('cine')); controls.update(); } }
+  if (q.has('shot') && q.has('battle')) { battle.pose(Number(q.get('battle')) || 0.5, 8, q.get('cine'), q.get('sup'), q.has('last')); controls.update(); } }   /* &sup=medium shows an act of support and its shot; &last poses the last stand */
 
 // ---------- the cinematic tour (ZW-024): runs whenever the tour is on and no battle is being fought. ?pace=lively shortens every shot.
 const film = createTour({ camera, controls, tickers, walkers: life.walkers, pace: q.get('pace') === 'lively' ? 0.6 : 1, setLabel: (n) => { document.getElementById('label').textContent = n; } });

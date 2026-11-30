@@ -103,7 +103,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-090 | Bug | The Sound button says off but the world is still heard | High | Fixed 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
 | ZW-091 | Enhancement | Each statue gets its own close shots: the camera goes round her, then rests on her name | High | Built and published 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
 | ZW-092 | Bug | The name is not visible on the statues | High | Fixed 30 Nov 2026; confirmed by the owner in OBS | 30 Nov 2026, owner |
-| ZW-093 | Enhancement | Battles taken to the next level: as real as possible, so that people stay and want to support | High | In discussion with the owner 30 Nov 2026; nothing built | 30 Nov 2026, owner |
+| ZW-093 | Enhancement | Battles taken to the next level: as real as possible, so that people stay and want to support | High | First three pieces (score, named support, acts) in progress 30 Nov 2026 | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -1135,4 +1135,6 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 
 - **Asked:** 30 Nov 2026, by the owner: "lets focus on battle. I need the battles to be in next level. thats something which can keep people glued and wanna support. it has to get as real as possible. lets discuss and gimme some good ideas."
 - **What exists:** the siege at the south gate in the city scene (`knowledge/battle.md`): two lines of soldiers, arrows, catapults, lightning, an action camera, and after a win the storm of gold, the triumph and the house tour. It runs on a made-up score; no real battle is connected. `GAME-LOOP.md` section 6a proposes doubled Bolts in a battle, tripled in the last minute, a victory share and Defenders; not decided.
-- **In discussion.** Ideas put to the owner 30 Nov 2026; nothing built.
+- **Nine ideas put to the owner 30 Nov 2026** (the real score moving the fight; supporters seeing themselves fight; taps and comments counting; acts; champions; comebacks; endings; a wall of victories; scale).
+- **Decided by the owner 30 Nov 2026:** "lets start with 1, 2 and 4. high quality realism". So first: (1) the real score moves the fight, with the stakes visible; (2) every act of support summons something on the field under the supporter's name; (4) the battle has acts: the muster, the clash, the last stand.
+- **In progress.**
