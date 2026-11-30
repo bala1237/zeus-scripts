@@ -80,7 +80,8 @@ export function createBattle({ scene, camera, controls = null, tickers, kit, gat
   // a banner in the field: a tall standard whose cloth carries a name
   const nameCloth = (side) => { const c = document.createElement('canvas'); c.width = 512; c.height = 256; const x = c.getContext('2d'), tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
     const write = (name) => { x.fillStyle = side === 'us' ? '#1f4f8c' : '#7c1a1e'; x.fillRect(0, 0, 512, 256); x.strokeStyle = side === 'us' ? '#e8b84a' : '#1c1418'; x.lineWidth = 14; x.strokeRect(10, 10, 492, 236); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; let size = 110; x.font = `700 ${size}px Georgia, serif`; while (x.measureText(name).width > 440 && size > 34) { size -= 6; x.font = `700 ${size}px Georgia, serif`; } x.fillText(name, 256, 132); tex.needsUpdate = true; };
-    const g = new THREE.Group(), pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 8.2, 6), new THREE.MeshStandardMaterial({ color: 0x5d4630 })); pole.position.y = 4.1; const cloth = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 2.1, 8, 1), new THREE.MeshStandardMaterial({ map: tex, side: THREE.DoubleSide, roughness: 0.85 })); cloth.position.set(2.17, 7.0, 0); const tip = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.45, 6), new THREE.MeshStandardMaterial({ color: 0xe2b04a, metalness: 0.9, roughness: 0.3 })); tip.position.y = 8.4; g.add(pole, cloth, tip); g.visible = false; group.add(g); return { g, cloth, write, until: 0 }; };
+    const g = new THREE.Group(), pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 7.0, 6), new THREE.MeshStandardMaterial({ color: 0x5d4630 })); pole.position.y = 3.5; const cm = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85 }), cloth = new THREE.Group(), front = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 1.8), cm), rear = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 1.8), cm); rear.rotation.y = Math.PI; rear.position.z = -0.02; cloth.add(front, rear); cloth.position.set(1.87, 6.0, 0);   /* two faces back to back, so that the name reads the right way round from either side: one cloth seen from behind showed it in mirror writing */
+    const tip = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.45, 6), new THREE.MeshStandardMaterial({ color: 0xe2b04a, metalness: 0.9, roughness: 0.3 })); tip.position.y = 7.2; g.add(pole, cloth, tip); g.visible = false; group.add(g); return { g, cloth, write, until: 0 }; };
   const banners = { us: [nameCloth('us'), nameCloth('us'), nameCloth('us')], them: [nameCloth('them'), nameCloth('them')] };
   const raise = (side, name, x, z, secs) => { const b = banners[side].find((q) => st.t >= q.until) || banners[side][0]; b.write(name || (side === 'us' ? 'ZEUS WORLD' : st.rival)); b.g.position.set(x, 0, z); b.g.rotation.y = side === 'us' ? 0 : Math.PI; b.g.visible = true; b.until = st.t + secs; return b; };
   // the picked men who charge: twelve a side, a head taller than the line, in a wedge behind their banner
@@ -102,7 +103,7 @@ export function createBattle({ scene, camera, controls = null, tickers, kit, gat
   function support({ name = '', level = 'small', side = 'us' } = {}) { if (!st.on || st.phase !== 'fight' || st.enter < 1 || !POWER[level]) return false; const dir = side === 'us' ? 1 : -1, f = frontZ(), who = String(name || '').trim().slice(0, 28);
     st.push += dir * POWER[level]; const tone = side === 'us' ? (level === 'legendary' ? '#bfe0ff' : '#f3d489') : '#ff9c8f';
     cry(side === 'us' ? (who || 'The city') : (who || st.rival), WORDS[side][level], level === 'legendary' ? 4.6 : 3.2, tone, true);
-    if (level === 'small') { const x0 = (rnd() - 0.5) * 20; raise(side, who, x0, f - dir * 9, 4.5);
+    if (level === 'small') { const x0 = (rnd() - 0.5) * 20; raise(side, who, x0, f - dir * 6.6, 4.5);
       for (let i = 0; i < 34; i++) after(i * 0.022, () => { const x = x0 + (rnd() - 0.5) * 11; loose(A.set(x, 1.9, f - dir * 8), B.set(x + (rnd() - 0.5) * 4, 0.25, f + dir * (2.5 + rnd() * 5)), 6 + rnd() * 3, 1.15 + rnd() * 0.3); });
       cine.force = { name: 'salvo', c: { x: x0, dir } }; }
     else if (level === 'medium') { const c = charge[side]; Object.assign(c, { on: true, t: 0, x: (rnd() - 0.5) * 14 }); c.banner = raise(side, who, c.x, 0, 14); cine.force = { name: 'charge', c: { lead: c.lead, dir } }; }
@@ -110,7 +111,7 @@ export function createBattle({ scene, camera, controls = null, tickers, kit, gat
       for (let i = 0; i < 6; i++) after(0.3 + i * 0.38, () => { const from = side === 'us' ? (towers.length ? towers[i % towers.length] : [0, gateZ]) : [engines[i % engines.length].position.x, CAMP - 4]; if (side === 'them') engines[i % engines.length].userData.fired = st.t;
           hurl(A.set(from[0], (side === 'us' ? wallTop + 5 : 4.5), from[1]), side === 'us' ? B.set((rnd() - 0.5) * 34, 0.3, i < 2 ? f + 4 + rnd() * 6 : CAMP + 2 + rnd() * 9) : B.set((rnd() - 0.5) * 22, 1.2 + rnd() * (wallTop - 2), gateZ + 0.9), 17, 2.3, 2); });
       after(0.5, () => { const sn = stones.find((q) => q.t < 0.4); if (sn) cine.force = { name: 'stone', c: { ride: sn } }; }); }
-    else { st.slow = 2.6; st.shake = 1; const x0 = (rnd() - 0.5) * 8, z0 = f + dir * 6; raise(side, who, x0, f - dir * 9, 8);
+    else { st.slow = 2.6; st.shake = 1; const x0 = (rnd() - 0.5) * 8, z0 = f + dir * 6; raise(side, who, x0, f - dir * 6.6, 8);
       for (let i = 0; i < 5; i++) after(0.25 + i * 0.16, () => { const x = x0 + (i - 2) * 6 + (rnd() - 0.5) * 3, z = z0 + (rnd() - 0.5) * 5; strike?.(x, 0, z); st.shake = 1; for (let k = 0; k < 8; k++) puff(x + (rnd() - 0.5) * 4, 0.5 + rnd(), z + (rnd() - 0.5) * 4, k % 2 ? 0xe8f2ff : 0xd8c8a4, 3.2, 1.6, 3); });
       after(0.3, () => { ring.position.set(x0, 0.12, z0); ring.visible = true; ringT = 0; }); cine.force = { name: 'wrath', c: { dir, x: x0 } }; }
     return true; }
@@ -184,8 +185,11 @@ export function createBattle({ scene, camera, controls = null, tickers, kit, gat
     guard.men.forEach((m, i) => { m.x = (i - 4.5) * 3.4 + (Math.abs(i - 4.5) < 1 ? Math.sign(i - 4.5) * 2.6 : 0); m.z = gateZ + 0.15; m.face = 0; m.s = 1; m.act = 'Guard'; }); guard.write();
     for (const m of guard.men) m.sol.g.position.y = wallTop - 1.5;
   }
+  /* pose the soldiers the camera can see, after the camera has moved. A held still goes on doing only this: a soldier is drawn once he has been
+     found in view, and stopping everything left the whole army undrawn. */
+  function seen(dt) { camera.updateMatrixWorld(); frustum.setFromProjectionMatrix(pv.multiplyMatrices(camera.projectionMatrix, inv.copy(camera.matrixWorld).invert())); for (const m of everyone) m.sol.update(dt, camera, frustum); for (const k of ['us', 'them']) if (charge[k].on) for (const m of picked[k].men) m.sol.update(dt, camera, frustum); }
   function tick(t) {
-    const real = last === null ? 0.016 : Math.max(0, Math.min(0.1, t - last)); last = t; if (!st.on || st.held) return;   /* held: a still has been posed and must stay as posed. Without it the battle ran on while the page waited to be photographed, and a charge or a banner was over before the picture was taken. */
+    const real = last === null ? 0.016 : Math.max(0, Math.min(0.1, t - last)); last = t; if (!st.on) return; if (st.held) { seen(0.016); return; }   /* held: a still has been posed and must stay as posed. Without it the battle ran on while the page waited to be photographed, and a charge or a banner was over before the picture was taken. */
     /* the great moments are seen slowed: for a couple of seconds after Zeus is called on, the field runs at a third of its pace. The clock does not slow. */
     let dt = real; if (st.slow > 0) { st.slow -= real; dt = real * 0.32; }
     st.t += dt; st.enter += dt / 10; st.push *= Math.exp(-dt / 7); st.shown += (Math.min(0.97, Math.max(0.03, st.share + st.push)) - st.shown) * Math.min(1, dt * 0.9); st.shake *= Math.exp(-dt * 3.2);
@@ -231,7 +235,7 @@ export function createBattle({ scene, camera, controls = null, tickers, kit, gat
       $('.n').textContent = st.danger > 0.6 ? 'The gate is burning. Hold the line!' : st.shown < 0.44 ? 'They are pressing us back to the wall' : st.glory > 0.6 ? 'Their camp is burning' : st.shown > 0.56 ? 'We are pushing them back' : 'The line is holding'; }
     film();
     // pose the soldiers the camera can see, after the camera has moved
-    camera.updateMatrixWorld(); frustum.setFromProjectionMatrix(pv.multiplyMatrices(camera.projectionMatrix, inv.copy(camera.matrixWorld).invert())); for (const m of everyone) m.sol.update(dt, camera, frustum); for (const k of ['us', 'them']) if (charge[k].on) for (const m of picked[k].men) m.sol.update(dt, camera, frustum);
+    seen(dt);
     if (st.phase === 'after' && st.t - st.endAt > 13) stop();
   }
   tickers.push(tick);
