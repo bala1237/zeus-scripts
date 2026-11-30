@@ -4,6 +4,7 @@ What changed, when and why. Newest first. One entry per piece of work, in plain 
 
 ## 30 Nov 2026
 
+- **The battle, next level, first part (ZW-093).** The battle now has acts (the armies gather, the battle is joined, the last stand), shows what the score means (our gate burns when we are losing, their camp when we are winning), and puts supporters on the field under their names: a volley, a charge, fire from the towers, Zeus's lightning. It can be driven by the co-host app or rehearsed by hand from the City tab. Checked in stills; motion waits for the owner.
 - **The statues' names really do reach OBS now (ZW-092).** They were being sent in a form that OBS empties on the way (a list of texts). They are now sent as one piece of text.
 - **The picture in OBS keeps itself up to date (ZW-092).** OBS used to go on showing an old copy of the page after something new was published, so new things (the statue names, the sound button's fix) worked in the browser and not in OBS. The control room now tells the picture which version it is, and an out-of-date picture reloads itself. OBS needs one manual refresh to get this.
 - **The statues' names reach OBS (ZW-092).** The names typed in the control room showed in the browser but not in OBS. They are now sent to OBS again every twenty seconds while connected, with the sound setting and the volume, so a picture that missed them catches up.

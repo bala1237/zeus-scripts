@@ -103,7 +103,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-090 | Bug | The Sound button says off but the world is still heard | High | Fixed 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
 | ZW-091 | Enhancement | Each statue gets its own close shots: the camera goes round her, then rests on her name | High | Built and published 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
 | ZW-092 | Bug | The name is not visible on the statues | High | Fixed 30 Nov 2026; confirmed by the owner in OBS | 30 Nov 2026, owner |
-| ZW-093 | Enhancement | Battles taken to the next level: as real as possible, so that people stay and want to support | High | First three pieces (score, named support, acts) in progress 30 Nov 2026 | 30 Nov 2026, owner |
+| ZW-093 | Enhancement | Battles taken to the next level: as real as possible, so that people stay and want to support | High | First three pieces (score and stakes, named support, acts) built 30 Nov 2026; on the preview, waiting for the owner | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -1137,4 +1137,10 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **What exists:** the siege at the south gate in the city scene (`knowledge/battle.md`): two lines of soldiers, arrows, catapults, lightning, an action camera, and after a win the storm of gold, the triumph and the house tour. It runs on a made-up score; no real battle is connected. `GAME-LOOP.md` section 6a proposes doubled Bolts in a battle, tripled in the last minute, a victory share and Defenders; not decided.
 - **Nine ideas put to the owner 30 Nov 2026** (the real score moving the fight; supporters seeing themselves fight; taps and comments counting; acts; champions; comebacks; endings; a wall of victories; scale).
 - **Decided by the owner 30 Nov 2026:** "lets start with 1, 2 and 4. high quality realism". So first: (1) the real score moves the fight, with the stakes visible; (2) every act of support summons something on the field under the supporter's name; (4) the battle has acts: the muster, the clash, the last stand.
-- **In progress.**
+- **Built 30 Nov 2026** (`assets/review/battle.js`, `city.js`, `city.html`; how it works is in `knowledge/battle.md`):
+  - **The acts.** The armies gather (ten seconds, the rival's name called); the battle is joined; the last stand (the final minute, or the last quarter of a short battle): the sky darkens, lightning plays behind the rival's camp, arrows and stones come twice as fast, the clock pulses.
+  - **The stakes of the score.** Losing, our wall and gate burn and their stones fall on the gate; winning, their camp burns. A new plate at the top: both names, the strength bar, the clock, the act, a line saying how it goes. No numbers.
+  - **Named support.** Small: a volley under a banner with the name. Medium: twelve picked men charge in a wedge behind the banner. Large: fire from the towers on the rival's camp, which burns. Legendary: Zeus's lightning on the rival's line, seen slowed. Each calls the name across the bottom of the picture at once, cuts to a shot of its own, and wins ground for a while. The rival's support does the same against us.
+  - **Driven by** the co-host app's messages (the battle's state; each act of support with its level, name and side), or by a "Battle rehearsal" panel in the City tab, which also steers the picture in OBS.
+- **Not as proposed:** the medium act was to be a cavalry charge. The catalogue's horse is a standing figure that cannot gallop, so the charge is on foot. Cavalry needs a horse made to move; to be priced if the owner wants it.
+- **Checked:** stills of the burning gate in the last stand, the volley, the charge, the fire on the camp, and Zeus, each looked at and put right over four rounds (fire that read as sparkles; name banners out of frame, then in mirror writing; a camera behind the leader's helmet). 71 tests pass. **Not checked: any of it in motion, the rehearsal buttons by hand, the picture in OBS.** Waiting for the owner.

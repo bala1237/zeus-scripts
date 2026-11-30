@@ -163,6 +163,15 @@ The ids are the names of the models that already exist in Zeus World, so both si
 
 Indoor furniture does not exist yet. When it is made it will be added here.
 
+## 6a. Battles: what the world now acts on (added 30 Nov 2026, ZW-093)
+
+The city scene acts on two of the messages above while a battle is on:
+
+- `state.battle`: `on` true starts the battle on screen (add `seconds`, the battle's whole length, and `rival`); `ours` and `theirs` move the fighting line; `left` keeps the clock in step; `result` `"win"` or `"loss"` ends it (or `on: false`, and the world takes whoever led).
+- A `moment` of `kind: "support"` with a `level` appears on the field under `user.name`: small, a volley of arrows; medium, a charge; large, fire from the towers; legendary, Zeus's lightning. **For the rival's support send the same with `side: "them"`**; a name is optional there.
+
+The last minute is shown as the last stand by the world itself, from `left`. Nothing else is needed for it.
+
 ## 7. What Zeus World does not do yet
 
 As of 30 Nov 2026 **the world does not listen for `zeusEvent`.** The messages above are the agreed shape; the world's side is the next thing to be built, starting with moments (the "+Bolts"), the community building with its board, then statues. A panel in the control room will send these same messages by hand, so each side can be tested without the other.

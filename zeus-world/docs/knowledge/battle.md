@@ -4,6 +4,36 @@ Backlog: ZW-018. A TikTok battle shown as a fight outside the city wall, driven 
 
 Source: `assets/review/battle.js`, wired up in `assets/review/city.js` (search for `createBattle`).
 
+## Next level, first part, 30 Nov 2026 (ZW-093): acts, stakes, named support
+
+The owner wants the battle to keep people in the room and wanting to support. Three things were added to `battle.js`; nothing was taken away.
+
+**How to see it.** City tab, "Battle rehearsal": Start a battle (three minutes), then the buttons. Stills: `PAGE=city.html node shot.mjs renders/x.png "light=day&battle=0.5&sup=medium"` (`sup`: `small`, `medium`, `large`, `legendary`; add `&last` for the last stand; `battle=0.2&cine=fire&last` for the burning gate).
+
+**The acts** (`st.act`): `muster` while the armies march out (ten seconds), `clash`, and `last` when the time left is at or under `st.lastAt` (60 s, or a quarter of a short battle). `onAct(act)` tells whoever asks. In the last stand the intervals between volleys, stones and dust are halved, `st.storm` eases to 1 and is handed to `mood(k)`, and lightning strikes far behind the camp every few seconds.
+
+**The sky of the last stand is a veil over the page** (`stormVeil` in `city.js`, a dark blue layer blended by multiplying), not the scene's lights: those are set afresh every frame by the day-and-dusk code, and a second hand on them would fight it.
+
+**The stakes** (`stakes()`): `st.danger` rises as our share falls from 0.44 to 0.16, `st.glory` as it rises from 0.58 to 0.86. Fires on our wall and gate follow danger; fires on their tents follow glory; a large act of support sets the other side alight for sixteen seconds whatever the score.
+- **Fire is drawn as itself, not as added light.** Added-light sprites vanish against a bright sky or a white tent and read as pale sparkles. A flame here is two orange puffs drawn normally, one small bright heart of added light, and thin grey smoke above.
+- Dark discs on the wall for scorching were tried and removed: flat circles in front of a wall read as holes.
+
+**Named support** (`support({ name, level, side })`): level `small | medium | large | legendary`, side `us | them`. Never an amount. Each one:
+- wins ground for a while: `st.push` is added to the share shown and fades over about seven seconds (the real score is expected to follow anyway);
+- calls the name across the bottom of the picture **at once**, ahead of anything waiting (`cry(..., now)`). A name that arrives late is worthless to the person who earned it;
+- raises a banner in the field with the name on its cloth (`nameCloth`). **The cloth has two faces back to back**: the camera is usually behind our own line, and one cloth seen from behind shows the name in mirror writing;
+- forces a shot of its own (`cine.force`): `salvo`, `charge`, the stone ride, `wrath`. These stand well back (17 to 21 m): closer, the banner was out of the picture or one helmet filled it.
+- The charge is a wedge of twelve soldiers a little larger than the line (`picked`), on foot: the horse model cannot gallop.
+- Zeus: the field runs at a third of its pace for 2.6 s (`st.slow`; the clock does not slow), five strikes through the `strike` function given by the city, a ring spreading on the ground.
+
+**Driven from outside** (`city.js`):
+- The co-host app, by `zeusEvent` or the bus: `{ type: 'state', battle: { on, left, seconds, ours, theirs, rival, result } }` starts, steers and ends it; `{ type: 'moment', kind: 'support', user: { name }, level, side }` is an act of support (`side: 'them'` for the rival's). A battle begun this way has no made-up score.
+- The rehearsal panel sends `zeusCity` orders: `fight`, `score`, `support`, `last`, `finish`. They are objects of text and numbers only (see `live.md`: nothing sent through OBS may be a list of texts).
+
+**A posed still is held** (`st.held`). The page goes on running while it waits to be photographed; without the hold a charge or a banner was over before the picture was taken. A held still goes on finding which soldiers are in view (`seen()`), or the whole army is undrawn.
+
+**Not built yet (from the ideas of 30 Nov):** taps and comments counting; champions on the field; the comeback horn; the endings and the wall of victories; cavalry and ships.
+
 ## Rebuilt 24 Nov 2026 (ZW-026, ZW-027, ZW-028)
 
 The first version drew soldiers as simple shapes, arrows as thin boxes, and filmed it at a documentary pace. The owner's verdict after seeing it closer: the soldiers were "just like a shape and no hands", the arrows "like lines", the lightning "very basic", and the camera needed to be "a cinematic action sequence with fast cuts". All four were rebuilt. Where the sections below describe the first version, this section is the current state.

@@ -139,7 +139,7 @@ export function createBattle({ scene, camera, controls = null, tickers, kit, gat
     gate: { s: 4.5, fov: 42, at: (u, f, k) => [[k * (16 - 5 * u), 3.2, gateZ + 20 - 4 * u], [0, 3.4, gateZ]] },
     /* the shots of an act of support (ZW-093): c is given by support() */
     salvo: { s: 2.6, fov: 48, at: (u, f, k, c) => [[c.x + k * 3.5, 2.4 + 0.6 * u, f - c.dir * (21 - 2 * u)], [c.x, 5.2 - 1.5 * u, f + c.dir * 4]] },   /* far enough behind the archers that the banner with the name is in the picture: at 13 m it was off to one side of it */
-    charge: { s: 6.4, fov: 46, at: (u, f, k, c) => [[c.lead.x + k * (7.5 - 2 * u), 2.7 + 0.5 * u, c.lead.z - c.dir * (13 - 3 * u)], [c.lead.x, 2.2, c.lead.z + c.dir * 6]] },   /* behind and above the wedge, so that the banner and the whole wedge are seen: close behind the leader, his helmet was the picture */
+    charge: { s: 6.4, fov: 46, at: (u, f, k, c) => [[c.lead.x + k * (7.5 - 2 * u), 2.7 + 0.5 * u, c.lead.z - c.dir * (17 - 3 * u)], [c.lead.x, 2.6, c.lead.z + c.dir * 6]] },   /* behind and above the wedge, so that the banner and the whole wedge are seen: close behind the leader, his helmet was the picture */
     wrath: { s: 4.6, fov: 56, at: (u, f, k, c) => [[c.x + k * (7 - 2 * u), 3.2 + 1.2 * u, f - c.dir * (19 - 3 * u)], [c.x, 8 - 3 * u, f + c.dir * 9]] },
     fire: { s: 2.8, fov: 40, at: (u, f, k) => [[k * (26 - 5 * u), 7.5 + u, gateZ + 24 - 3 * u], [k * 3, wallTop - 1, gateZ]] },   /* from above and to one side: at head height among our own men a standard filled the picture */
     rout: { s: 4.5, fov: 40, at: (u, f, k) => [[k * (10 - 4 * u), 4.2 + 2 * u, f - 16], [0, 2.5, CAMP - 6]] },
