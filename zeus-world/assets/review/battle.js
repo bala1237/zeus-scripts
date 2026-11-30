@@ -59,7 +59,9 @@ export function createBattle({ scene, camera, controls = null, tickers, kit, gat
   const CAMPFIRES = Array.from({ length: 9 }, (_, i) => [-32 + i * 8, 2.4, CAMP + 6 + (i % 3) * 3.5]);
   /* a fire is many small tongues of flame close together, rising fast and dying young, with thin grey smoke drawn off above it. (One large puff
      of flame and one of black smoke, as first tried, read as blots.) */
-  const blaze = (x, y, z, size) => { for (let i = 0; i < 3; i++) puff(x + (rnd() - 0.5) * size * 0.9, y + rnd() * 0.5, z + (rnd() - 0.5) * size * 0.5, i === 0 ? 0xfff0a8 : rnd() < 0.5 ? 0xff6a14 : 0xffb030, 0.55 + rnd() * 0.5 * size, 0.35 + rnd() * 0.3, 1.6 + rnd() * 1.6, true); if (rnd() < 0.22) puff(x + (rnd() - 0.5) * size, y + 1.8 + rnd(), z, 0x5a544c, 1.3 + rnd(), 2.6, 5 + rnd() * 3); };
+  const blaze = (x, y, z, size) => { /* the body of the flame is drawn as itself (orange over whatever is behind it): added light, as first tried, vanished against a bright sky or a white tent. Only its heart is added light. */
+    for (let i = 0; i < 2; i++) puff(x + (rnd() - 0.5) * size * 1.1, y + rnd() * 0.6, z + (rnd() - 0.5) * size * 0.6, rnd() < 0.5 ? 0xff5a12 : 0xff8a1e, (1.5 + rnd() * 1.1) * size, 0.4 + rnd() * 0.3, 2.2 + rnd() * 1.8);
+    puff(x + (rnd() - 0.5) * size * 0.6, y + 0.2, z, 0xffe08a, 0.9 * size, 0.3 + rnd() * 0.2, 1.4, true); if (rnd() < 0.3) puff(x + (rnd() - 0.5) * size, y + 2.2 + rnd(), z, 0x4a453f, 2.2 + rnd() * 1.4, 3.2, 7 + rnd() * 4); };
   const glow = [gateZ + 4, CAMP + 6].map((z) => { const l = new THREE.PointLight(0xff7a2a, 0, 70, 1.5); l.position.set(0, 6, z); group.add(l); return l; });
   let fireAt = 0;
   function stakes(dt, f) { st.danger = sm(0.44, 0.16, st.shown); st.glory = sm(0.58, 0.86, st.shown); st.scar = Math.max(st.scar, st.danger); st.wallBurn = Math.max(0, st.wallBurn - dt); st.campBurn = Math.max(0, st.campBurn - dt);
@@ -72,12 +74,13 @@ export function createBattle({ scene, camera, controls = null, tickers, kit, gat
   const call = document.createElement('div'); call.style.cssText = 'position:fixed;left:0;right:0;bottom:15vh;text-align:center;pointer-events:none;opacity:0;transition:opacity .35s, transform .35s;transform:translateY(12px);color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.9);z-index:6';
   call.innerHTML = '<div class="who" style="font:700 clamp(26px,4.6vw,68px) Georgia, serif;letter-spacing:.06em"></div><div class="what" style="font:600 clamp(12px,1.5vw,22px) Georgia, serif;letter-spacing:.32em;text-transform:uppercase;margin-top:.35em;color:#f3d489"></div>';
   document.body.append(call); const calls = []; let callUntil = 0;
-  const cry = (who, what, secs = 3.4, tone = '#f3d489') => { calls.push({ who, what, secs, tone }); if (calls.length > 4) calls.splice(0, calls.length - 4); };
+  /* now: a supporter's name is called at once, ahead of anything waiting. A name must never arrive late: it is why they did it. */
+  const cry = (who, what, secs = 3.4, tone = '#f3d489', now = false) => { if (now) { calls.unshift({ who, what, secs, tone }); callUntil = 0; } else calls.push({ who, what, secs, tone }); if (calls.length > 4) calls.length = 4; };
   function crier() { if (st.t < callUntil) return; if (call.style.opacity !== '0' && !calls.length) { call.style.opacity = '0'; call.style.transform = 'translateY(12px)'; return; } const c = calls.shift(); if (!c) return; call.querySelector('.who').textContent = c.who; const w = call.querySelector('.what'); w.textContent = c.what; w.style.color = c.tone; call.style.opacity = '1'; call.style.transform = 'none'; callUntil = st.t + c.secs; }
   // a banner in the field: a tall standard whose cloth carries a name
   const nameCloth = (side) => { const c = document.createElement('canvas'); c.width = 512; c.height = 256; const x = c.getContext('2d'), tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
     const write = (name) => { x.fillStyle = side === 'us' ? '#1f4f8c' : '#7c1a1e'; x.fillRect(0, 0, 512, 256); x.strokeStyle = side === 'us' ? '#e8b84a' : '#1c1418'; x.lineWidth = 14; x.strokeRect(10, 10, 492, 236); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; let size = 110; x.font = `700 ${size}px Georgia, serif`; while (x.measureText(name).width > 440 && size > 34) { size -= 6; x.font = `700 ${size}px Georgia, serif`; } x.fillText(name, 256, 132); tex.needsUpdate = true; };
-    const g = new THREE.Group(), pole = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 6.4, 6), new THREE.MeshStandardMaterial({ color: 0x5d4630 })); pole.position.y = 3.2; const cloth = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 1.3, 8, 1), new THREE.MeshStandardMaterial({ map: tex, side: THREE.DoubleSide, roughness: 0.85 })); cloth.position.set(1.36, 5.6, 0); const tip = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.4, 6), new THREE.MeshStandardMaterial({ color: 0xe2b04a, metalness: 0.9, roughness: 0.3 })); tip.position.y = 6.6; g.add(pole, cloth, tip); g.visible = false; group.add(g); return { g, cloth, write, until: 0 }; };
+    const g = new THREE.Group(), pole = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 8.2, 6), new THREE.MeshStandardMaterial({ color: 0x5d4630 })); pole.position.y = 4.1; const cloth = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 2.1, 8, 1), new THREE.MeshStandardMaterial({ map: tex, side: THREE.DoubleSide, roughness: 0.85 })); cloth.position.set(2.17, 7.0, 0); const tip = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.45, 6), new THREE.MeshStandardMaterial({ color: 0xe2b04a, metalness: 0.9, roughness: 0.3 })); tip.position.y = 8.4; g.add(pole, cloth, tip); g.visible = false; group.add(g); return { g, cloth, write, until: 0 }; };
   const banners = { us: [nameCloth('us'), nameCloth('us'), nameCloth('us')], them: [nameCloth('them'), nameCloth('them')] };
   const raise = (side, name, x, z, secs) => { const b = banners[side].find((q) => st.t >= q.until) || banners[side][0]; b.write(name || (side === 'us' ? 'ZEUS WORLD' : st.rival)); b.g.position.set(x, 0, z); b.g.rotation.y = side === 'us' ? 0 : Math.PI; b.g.visible = true; b.until = st.t + secs; return b; };
   // the picked men who charge: twelve a side, a head taller than the line, in a wedge behind their banner
@@ -98,7 +101,7 @@ export function createBattle({ scene, camera, controls = null, tickers, kit, gat
   // level: small | medium | large | legendary. side: 'us' (a supporter of ours) or 'them'. Never an amount: the level is all the field knows.
   function support({ name = '', level = 'small', side = 'us' } = {}) { if (!st.on || st.phase !== 'fight' || st.enter < 1 || !POWER[level]) return false; const dir = side === 'us' ? 1 : -1, f = frontZ(), who = String(name || '').trim().slice(0, 28);
     st.push += dir * POWER[level]; const tone = side === 'us' ? (level === 'legendary' ? '#bfe0ff' : '#f3d489') : '#ff9c8f';
-    cry(side === 'us' ? (who || 'The city') : (who || st.rival), WORDS[side][level], level === 'legendary' ? 4.6 : 3.2, tone);
+    cry(side === 'us' ? (who || 'The city') : (who || st.rival), WORDS[side][level], level === 'legendary' ? 4.6 : 3.2, tone, true);
     if (level === 'small') { const x0 = (rnd() - 0.5) * 20; raise(side, who, x0, f - dir * 9, 4.5);
       for (let i = 0; i < 34; i++) after(i * 0.022, () => { const x = x0 + (rnd() - 0.5) * 11; loose(A.set(x, 1.9, f - dir * 8), B.set(x + (rnd() - 0.5) * 4, 0.25, f + dir * (2.5 + rnd() * 5)), 6 + rnd() * 3, 1.15 + rnd() * 0.3); });
       cine.force = { name: 'salvo', c: { x: x0, dir } }; }
@@ -107,7 +110,7 @@ export function createBattle({ scene, camera, controls = null, tickers, kit, gat
       for (let i = 0; i < 6; i++) after(0.3 + i * 0.38, () => { const from = side === 'us' ? (towers.length ? towers[i % towers.length] : [0, gateZ]) : [engines[i % engines.length].position.x, CAMP - 4]; if (side === 'them') engines[i % engines.length].userData.fired = st.t;
           hurl(A.set(from[0], (side === 'us' ? wallTop + 5 : 4.5), from[1]), side === 'us' ? B.set((rnd() - 0.5) * 34, 0.3, i < 2 ? f + 4 + rnd() * 6 : CAMP + 2 + rnd() * 9) : B.set((rnd() - 0.5) * 22, 1.2 + rnd() * (wallTop - 2), gateZ + 0.9), 17, 2.3, 2); });
       after(0.5, () => { const sn = stones.find((q) => q.t < 0.4); if (sn) cine.force = { name: 'stone', c: { ride: sn } }; }); }
-    else { st.slow = 2.6; st.shake = 1; const x0 = (rnd() - 0.5) * 8, z0 = f + dir * 6; raise(side, who, x0 * 0.5, f - dir * 8, 8);
+    else { st.slow = 2.6; st.shake = 1; const x0 = (rnd() - 0.5) * 8, z0 = f + dir * 6; raise(side, who, x0, f - dir * 9, 8);
       for (let i = 0; i < 5; i++) after(0.25 + i * 0.16, () => { const x = x0 + (i - 2) * 6 + (rnd() - 0.5) * 3, z = z0 + (rnd() - 0.5) * 5; strike?.(x, 0, z); st.shake = 1; for (let k = 0; k < 8; k++) puff(x + (rnd() - 0.5) * 4, 0.5 + rnd(), z + (rnd() - 0.5) * 4, k % 2 ? 0xe8f2ff : 0xd8c8a4, 3.2, 1.6, 3); });
       after(0.3, () => { ring.position.set(x0, 0.12, z0); ring.visible = true; ringT = 0; }); cine.force = { name: 'wrath', c: { dir, x: x0 } }; }
     return true; }
@@ -134,9 +137,9 @@ export function createBattle({ scene, camera, controls = null, tickers, kit, gat
     wide: { s: 3.2, fov: 38, at: (u, f, k) => { const a = k * (0.8 + 0.25 * u); return [[52 * Math.sin(a), 17, f + 42 * Math.cos(a)], [0, 2, f]]; } },
     gate: { s: 4.5, fov: 42, at: (u, f, k) => [[k * (16 - 5 * u), 3.2, gateZ + 20 - 4 * u], [0, 3.4, gateZ]] },
     /* the shots of an act of support (ZW-093): c is given by support() */
-    salvo: { s: 2.4, fov: 50, at: (u, f, k, c) => [[c.x + k * 5, 1.5 + 0.6 * u, f - c.dir * (13 - 2 * u)], [c.x, 4.5 - 2 * u, f + c.dir * 3]] },
-    charge: { s: 6.4, fov: 46, at: (u, f, k, c) => [[c.lead.x + k * (4.2 - 1.2 * u), 1.35 + 0.5 * u, c.lead.z - c.dir * (6.5 - 2.5 * u)], [c.lead.x, 1.6, c.lead.z + c.dir * 5]] },
-    wrath: { s: 4.6, fov: 56, at: (u, f, k, c) => [[c.x + k * (11 - 3 * u), 1.6 + 1.2 * u, f - c.dir * (10 - 2 * u)], [c.x, 7 - 3 * u, f + c.dir * 9]] },
+    salvo: { s: 2.6, fov: 48, at: (u, f, k, c) => [[c.x + k * 3.5, 2.4 + 0.6 * u, f - c.dir * (21 - 2 * u)], [c.x, 5.2 - 1.5 * u, f + c.dir * 4]] },   /* far enough behind the archers that the banner with the name is in the picture: at 13 m it was off to one side of it */
+    charge: { s: 6.4, fov: 46, at: (u, f, k, c) => [[c.lead.x + k * (7.5 - 2 * u), 2.7 + 0.5 * u, c.lead.z - c.dir * (13 - 3 * u)], [c.lead.x, 2.2, c.lead.z + c.dir * 6]] },   /* behind and above the wedge, so that the banner and the whole wedge are seen: close behind the leader, his helmet was the picture */
+    wrath: { s: 4.6, fov: 56, at: (u, f, k, c) => [[c.x + k * (7 - 2 * u), 3.2 + 1.2 * u, f - c.dir * (19 - 3 * u)], [c.x, 8 - 3 * u, f + c.dir * 9]] },
     fire: { s: 2.8, fov: 40, at: (u, f, k) => [[k * (26 - 5 * u), 7.5 + u, gateZ + 24 - 3 * u], [k * 3, wallTop - 1, gateZ]] },   /* from above and to one side: at head height among our own men a standard filled the picture */
     rout: { s: 4.5, fov: 40, at: (u, f, k) => [[k * (10 - 4 * u), 4.2 + 2 * u, f - 16], [0, 2.5, CAMP - 6]] },
   };
