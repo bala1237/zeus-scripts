@@ -102,7 +102,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-089 | Enhancement | Ten statues for the level 50s of the owner's room, each with her name shown | High | The Royal Isle is in the world with its court and five statues (30 Nov 2026), waiting for the owner; palaces, a crossing, close shots and the tour not done | 30 Nov 2026, owner |
 | ZW-090 | Bug | The Sound button says off but the world is still heard | High | Fixed 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
 | ZW-091 | Enhancement | Each statue gets its own close shots: the camera goes round her, then rests on her name | High | Built and published 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
-| ZW-092 | Bug | The name is not visible on the statues | High | Changed and published 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
+| ZW-092 | Bug | The name is not visible on the statues | High | Fixed 30 Nov 2026; confirmed by the owner in OBS | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -1127,3 +1127,4 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Fix 30 Nov 2026:** the names are sent as one piece of text (`names: '["Soraya", ...]'`) and unpacked in the picture; an order carrying a bare empty list is no longer obeyed, so it cannot wipe names that are there. Both stand-ins for OBS (`namestest.mjs`, `livetest.mjs`) now damage lists as OBS does. No other order sent through OBS today carries a list.
 - **Was the "old copy in OBS" finding wrong?** For the names, yes: that was not the cause. The picture's keeping itself up to date stays, because the fault it cures is real (every publishing leaves OBS a version behind).
 - **Checked:** 71 tests pass; the page loads. **Not checked: on real OBS.** Waiting for the owner.
+- **Confirmed by the owner 30 Nov 2026:** "it works now." The names show in OBS.
