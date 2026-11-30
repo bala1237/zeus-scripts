@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-094.**
+- **Next number: ZW-095.**
 
 ## Open
 
@@ -104,6 +104,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-091 | Enhancement | Each statue gets its own close shots: the camera goes round her, then rests on her name | High | Built and published 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
 | ZW-092 | Bug | The name is not visible on the statues | High | Fixed 30 Nov 2026; confirmed by the owner in OBS | 30 Nov 2026, owner |
 | ZW-093 | Enhancement | Battles taken to the next level: as real as possible, so that people stay and want to support | High | First three pieces (score and stakes, named support, acts) built 30 Nov 2026; on the preview, waiting for the owner | 30 Nov 2026, owner |
+| ZW-094 | Enhancement | A statue made from the owner's picture of Andie on a throne ("Hall of Legends"), as a 3D model | High | Waiting for the owner's go-ahead (spend, and sending the picture), 30 Nov 2026 | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -1144,3 +1145,9 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
   - **Driven by** the co-host app's messages (the battle's state; each act of support with its level, name and side), or by a "Battle rehearsal" panel in the City tab, which also steers the picture in OBS.
 - **Not as proposed:** the medium act was to be a cavalry charge. The catalogue's horse is a standing figure that cannot gallop, so the charge is on foot. Cavalry needs a horse made to move; to be priced if the owner wants it.
 - **Checked:** stills of the burning gate in the last stand, the volley, the charge, the fire on the camp, and Zeus, each looked at and put right over four rounds (fire that read as sparkles; name banners out of frame, then in mirror writing; a camera behind the leader's helmet). 71 tests pass. **Not checked: any of it in motion, the rehearsal buttons by hand, the picture in OBS.** Waiting for the owner.
+
+### ZW-094: A statue from the owner's picture of Andie
+
+- **Asked:** 30 Nov 2026, by the owner, with a picture: a woman seated on a throne with a lion at its arm, in a gold gown, on a marble base with a black-and-gold plate reading "ANDIE / HALL OF LEGENDS / Mentor · Protector · Real · Always in Your Corner", a "LEVEL 50" shield, a Zeus World banner behind. His words: "Can we get this into a 3d model. Exact."
+- **Not started.** Making it means sending the picture to the 3D service and spending about 41 credits (6 to lift the statue out of its background, 35 for the model). The session was not allowed to do that without the owner's plain word, and asked him 30 Nov 2026 for: his go-ahead for the spend; his go-ahead to send this picture of a named person to the service; and whether Andie has agreed to a statue in her likeness.
+- **What "exact" can and cannot mean:** the pose, throne, lion, gown, base and colours will follow the picture. The back is invented by the service (the picture shows only the front). The face will be like, not identical. Lettering made by the service comes out blurred, so the name, "Hall of Legends" and the line beneath would be put on as real lettering afterwards.
