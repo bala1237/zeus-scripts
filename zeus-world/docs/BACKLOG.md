@@ -101,7 +101,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-088 | Enhancement | The bus: every message sent carries the client id the stream was opened with | Medium | Done 30 Nov 2026 | 30 Nov 2026, owner (from the Creator Studio session) |
 | ZW-089 | Enhancement | Ten statues for the level 50s of the owner's room, each with her name shown | High | The Royal Isle is in the world with its court and five statues (30 Nov 2026), waiting for the owner; palaces, a crossing, close shots and the tour not done | 30 Nov 2026, owner |
 | ZW-090 | Bug | The Sound button says off but the world is still heard | High | Fixed 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
-| ZW-091 | Enhancement | Each statue gets its own close shots: the camera goes round her, then rests on her name | High | In progress 30 Nov 2026 | 30 Nov 2026, owner |
+| ZW-091 | Enhancement | Each statue gets its own close shots: the camera goes round her, then rests on her name | High | Built and published 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -1100,4 +1100,4 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
   - For each statue, two shots, eighteen seconds together: a slow turn round her front (about a quarter of a circle, rising a little, eleven seconds), then the camera rests on her nameplate, drawing in slightly (seven seconds).
   - The turn keeps to her front so the camera never passes through a neighbouring statue; the statues were moved a little further apart for the same reason.
   - Where each statue stands is now written once (`royalcourt.js`) and read by both the builder and the camera.
-- **Checked:** by numbers (71 tests: every shot of every place keeps the camera above the ground and moves smoothly); stills being looked at. **Not checked: the motion itself.**
+- **Checked:** by numbers (71 tests: every shot of every place keeps the camera above the ground and moves smoothly); five stills of the real world with example names (the empress's turn and her plate, the Amethyst Queen's turn, the Emerald and Rose Queens' plates): each statue fills the frame, each plate reads clearly, nothing in the way, no errors. **Not checked: the motion itself.** Published to the preview 30 Nov 2026 at the owner's word; waiting for his check.
