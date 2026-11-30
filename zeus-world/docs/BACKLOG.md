@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-093.**
+- **Next number: ZW-094.**
 
 ## Open
 
@@ -103,6 +103,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-090 | Bug | The Sound button says off but the world is still heard | High | Fixed 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
 | ZW-091 | Enhancement | Each statue gets its own close shots: the camera goes round her, then rests on her name | High | Built and published 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
 | ZW-092 | Bug | The name is not visible on the statues | High | Fixed 30 Nov 2026; confirmed by the owner in OBS | 30 Nov 2026, owner |
+| ZW-093 | Enhancement | Battles taken to the next level: as real as possible, so that people stay and want to support | High | In discussion with the owner 30 Nov 2026; nothing built | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -1079,6 +1080,7 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
   - **The camera:** "The Royal Isle" is a place like the others (a "Go to" button): a low approach from the city's side, a slow turn round the court, a rise.
 - **Checked:** by numbers (the top is level, sea all round, deep water to the coast: a test); two stills of the real world (the court; the approach), no errors. **Seen in the stills and put right without a new still:** ploughed farm strips were drawn on the island (it is within the city's farming distance). Before that, grass and a tree came up through the paving; put right and seen.
 - **Not done yet:** the palaces themselves; a way across (bridge, causeway or boats) and a landing; gardens, fountains and lamps; close shots of each statue; the island in the story and in Zeya's tour (her lines to be written and priced first); statues six to ten.
+- **Parked by the owner, 30 Nov 2026** ("keep it in todo. we will revist it"): the palaces; a way across; gardens, fountains and lamps; the island in the story and in Zeya's tour; statues six to ten. The close shots are done (ZW-091).
 - **The line under each name, settled 30 Nov 2026.** The owner: "Royal supporters is fine." The plate keeps "ROYAL SUPPORTER · ZEUS WORLD". (Taken as agreement to the line as built; if he meant other words, it is one line in `royalstatue.js`, `SUBLINE`.)
 - **State:** the island, its court and five statues are in the world and on the preview, waiting for the owner.
 
@@ -1128,3 +1130,9 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Was the "old copy in OBS" finding wrong?** For the names, yes: that was not the cause. The picture's keeping itself up to date stays, because the fault it cures is real (every publishing leaves OBS a version behind).
 - **Checked:** 71 tests pass; the page loads. **Not checked: on real OBS.** Waiting for the owner.
 - **Confirmed by the owner 30 Nov 2026:** "it works now." The names show in OBS.
+
+### ZW-093: Battles taken to the next level
+
+- **Asked:** 30 Nov 2026, by the owner: "lets focus on battle. I need the battles to be in next level. thats something which can keep people glued and wanna support. it has to get as real as possible. lets discuss and gimme some good ideas."
+- **What exists:** the siege at the south gate in the city scene (`knowledge/battle.md`): two lines of soldiers, arrows, catapults, lightning, an action camera, and after a win the storm of gold, the triumph and the house tour. It runs on a made-up score; no real battle is connected. `GAME-LOOP.md` section 6a proposes doubled Bolts in a battle, tripled in the last minute, a victory share and Defenders; not decided.
+- **In discussion.** Ideas put to the owner 30 Nov 2026; nothing built.
