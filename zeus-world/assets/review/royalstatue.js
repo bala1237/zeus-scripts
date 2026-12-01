@@ -57,14 +57,16 @@ export async function royalStatue(loader, def, name = '') { const gltf = await l
      sat: above 1 makes colour richer;  env: how much of the sky's fill light she takes (1 all of it: flat). */
 export const LOOK = { shade: 0.5, gamma: 1.3, sat: 1.15, env: 0.4 };
 const KEY = new THREE.Vector3(-0.55, 0.5, 0.67).normalize();   /* her key light, in her own directions: from her front, above, towards her right hand */
+/* The legends are their own pictures standing in the world (card), not 3D models: the owner, after six rounds of models, "lets only have images"
+   (ZW-097, ZW-099). A 3D maker repaints a face and changes its nose; a picture cannot. Andie and Peace Of Mind are still their models
+   until he sends their pictures in the new style ("i will give for Andie and Peace of mind as well"). name and title are what the caption on screen says; the plate's lettering is the picture's own. */
 export const LEGENDS = [
-  { key: 'andie', model: 'royal_andie', name: 'ANDIE', title: 'HALL OF LEGENDS', line: 'Mentor  ·  Protector  ·  Real  ·  Always in Your Corner', plate: { r: 2.63, half: 0.8, y0: 0.3, y1: 1.24 } },   /* at 2.44 the model's own raised plate stood through the band in the middle */
-  { key: 'bonnie', model: 'royal_bonnie', name: 'BONNIE', title: 'HALL OF LEGENDS', line: 'Loyal  ·  Genuine  ·  Supportive  ·  Always Real', plate: { half: 0.76, y0: 0.2, y1: 1.2 } },
-  { key: 'sensational', model: 'royal_sensational', name: 'SENSATIONAL', title: 'HALL OF LEGENDS', plate: { half: 0.66, y0: 0.14, y1: 0.92 } },
+  { key: 'andie', model: 'royal_andie', name: 'ANDIE', title: 'HALL OF LEGENDS', line: 'Mentor  ·  Protector  ·  Real  ·  Always in Your Corner', plate: { r: 2.63, half: 0.8, y0: 0.3, y1: 1.24 } },   /* her model, until the owner sends her picture in the new style; at 2.44 the model's own raised plate stood through the band in the middle */
+  { key: 'bonnie', card: 'royal_bonnie_pic.webp', name: 'BONNIE', title: 'HALL OF LEGENDS' },
+  { key: 'sensational', card: 'royal_sensational_pic.webp', name: 'SENSATIONAL', title: 'HALL OF LEGENDS' },
   { key: 'peace', model: 'royal_peace', name: 'PEACE OF MIND', title: 'HALL OF LEGENDS', plate: { half: 0.88, y0: 0.24, y1: 1.16 } },
-  { key: 'edith', model: 'royal_edith', name: 'EDITH', title: 'HALL OF LEGENDS', plate: { half: 0.8, y0: 0.16, y1: 1.04 } },
-  /* Wanda is her own picture standing in the world, not a model (ZW-097; legendcard.js): the picture the owner chose, with its own sharp lettering */
-  { key: 'wanda', card: 'royal_wanda_pic.png', name: 'WANDA', title: 'HALL OF LEGENDS' },
+  { key: 'edith', card: 'royal_edith_pic.webp', name: 'EDITH', title: 'HALL OF LEGENDS' },
+  { key: 'wanda', card: 'royal_wanda_pic.webp', name: 'WANDA', title: 'HALL OF LEGENDS' },
 ];
 export async function legendStatue(loader, def, look = LOOK) { if (def.card) { const C = await legendCard(`./models/${def.card}`, { tall: 6 }); return { group: C.group, def, width: C.width, height: C.height, flat: true }; }
   const gltf = await loader.loadAsync(`./models/${def.model}.glb`), fig = gltf.scene, g = new THREE.Group(), L = { ...LOOK, ...look };

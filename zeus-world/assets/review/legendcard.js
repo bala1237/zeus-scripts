@@ -17,10 +17,21 @@ export async function legendCard(url, { tall = 6, depth = 0.38, base = 0.24 } = 
      grey, and a plain colour test ate holes in the base. A point belongs to the background if it can be reached from the edge through points
      that are neutral grey (the studio grey has no colour; marble is warm) and near the background's brightness; darker neutral grey counts too,
      which takes the soft shadow on the studio floor with it. Then the edge is softened by two dots so that it is not a staircase. */
-  const isBg = (k) => { const r = px[k], g = px[k + 1], b = px[k + 2], lum = (r + g + b) / 3 - (bg[0] + bg[1] + bg[2]) / 3, chroma = Math.abs((r - b) - (bg[0] - bg[2])) + Math.abs((r - g) - (bg[0] - bg[1])); return chroma < 9 && lum < 22 && lum > -75; };
+  /* The owner's own pictures have a studio wall that is lighter in the middle than at the corners and a glow round the gold, so 'near the corners'
+     colour' is not enough. A point is background if it is as colourless as the wall (the wall's own slight tint allowed for), not far from
+     the wall's brightness either way, and SMOOTH: the wall and the glow change slowly from dot to dot, marble and cloth do not. */
+  const bgC = [bg[0] - bg[2], bg[0] - bg[1]], bgL = (bg[0] + bg[1] + bg[2]) / 3;
+  const isBg = (k) => { const r = px[k], g = px[k + 1], b = px[k + 2], lum = (r + g + b) / 3 - bgL, chroma = Math.abs((r - b) - bgC[0]) + Math.abs((r - g) - bgC[1]); if (chroma > 26 || lum > 75 || lum < -80) return false;
+    const kr = k + 4, kd = k + W * 4; if (kd + 2 >= px.length) return true; return Math.abs(px[kr] - r) + Math.abs(px[kr + 1] - g) + Math.abs(px[kr + 2] - b) + Math.abs(px[kd] - r) + Math.abs(px[kd + 1] - g) + Math.abs(px[kd + 2] - b) < 16; };
   const out = new Uint8Array(W * H), stack = []; const push = (xx, yy) => { if (xx < 0 || yy < 0 || xx >= W || yy >= H) return; const i = yy * W + xx; if (out[i] || !isBg(i * 4)) return; out[i] = 1; stack.push(i); };
   for (let xx = 0; xx < W; xx++) { push(xx, 0); push(xx, H - 1); } for (let yy = 0; yy < H; yy++) { push(0, yy); push(W - 1, yy); }
   while (stack.length) { const i = stack.pop(), xx = i % W, yy = (i - xx) / W; push(xx + 1, yy); push(xx - 1, yy); push(xx, yy + 1); push(xx, yy - 1); }
+  /* The glow round the gold: brighter and warmer than the wall, so the first flood stops at it and leaves a pale halo all round the statue.
+     But a glow is soft and the statue's own edge is sharp. So a second flood goes on from the background through anything SMOOTH, whatever
+     its colour, for at most 34 dots (as a part of a 1084-dot picture): it eats the halo and stops dead at the statue's edge. */
+  { const soft = (i) => { const k = i * 4, kr = k + 4, kd = k + W * 4; if (kd + 2 >= px.length) return true; return Math.abs(px[kr] - px[k]) + Math.abs(px[kr + 1] - px[k + 1]) + Math.abs(px[kr + 2] - px[k + 2]) + Math.abs(px[kd] - px[k]) + Math.abs(px[kd + 1] - px[k + 1]) + Math.abs(px[kd + 2] - px[k + 2]) < 14; };
+    let edge = []; for (let yy = 1; yy < H - 1; yy++) for (let xx = 1; xx < W - 1; xx++) { const i = yy * W + xx; if (out[i] && (!out[i + 1] || !out[i - 1] || !out[i + W] || !out[i - W])) edge.push(i); }
+    for (let step = 0, reach = Math.round(34 * W / 1084); step < reach && edge.length; step++) { const next = []; for (const i of edge) for (const j of [i + 1, i - 1, i + W, i - W]) { if (j < 0 || j >= W * H || out[j] || !soft(j)) continue; out[j] = 1; next.push(j); } edge = next; } }
   /* the foot of the base: where it meets the studio floor its shaded underside is neutral grey too, and the flood left it ragged. So the statue
      ends on a straight line: the lowest row that is still nearly as wide as the base, and everything under that row is cleared. */
   { const rows = new Int32Array(H); let most = 0; for (let yy = 0; yy < H; yy++) { let n = 0; for (let xx = 0; xx < W; xx++) if (!out[yy * W + xx]) n++; rows[yy] = n; if (yy > H * 0.8 && n > most) most = n; }

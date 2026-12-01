@@ -34,11 +34,14 @@
   <button id="story" class="on" title="The newcomer's journey, by itself">Story</button>
   <span>Go to:</span><span id="places"></span>
   <div style="margin-top:8px"><span>Light:</span> <span id="airs"></span> <button id="bolt" title="A stroke of lightning now (in the storm)">⚡</button> <button id="sound" title="Birds, river, sea, market, rain and thunder, following the camera. In OBS, tick Control audio via OBS on the browser source to hear it there.">Sound off</button> <label title="How loud the world is, here and in OBS" style="font-weight:500;display:inline-flex;align-items:center;gap:6px;vertical-align:middle">Volume <input id="vol" type="range" min="0" max="100" step="1" value="80" style="width:120px;accent-color:#e2b04a"> <span id="volN" style="min-width:3.2em">80%</span></label> <label title="Linked to OBS, this page is silent so that the sound is not heard twice. Tick to listen here as well." style="font-weight:500;display:inline-flex;align-items:center;gap:5px;vertical-align:middle"><input id="here" type="checkbox" style="width:16px;height:16px;accent-color:#e2b04a"> Hear it here too</label> <span id="hereNote" style="font-size:12px;opacity:.7"></span> <button id="zeya" title="Zeya takes the picture to every place in turn and talks it through, and says how people take part. About twenty minutes, then round again. Press again to stop her.">Tell the story</button> <span id="zeyaAt" style="font-size:12px;opacity:.75"></span></div>
-  <details id="royalBox" style="flex-basis:100%;border-top:1px solid rgba(233,194,117,.2);padding-top:8px;text-align:center">
-    <summary style="cursor:pointer;font-weight:600" title="The names on the statues of the Kings and Queens' island. There is no ranking: each statue has its own title. Leave a place empty and its statue stands without a name.">Statue names <span id="royalCount" style="font-weight:500;opacity:.75"></span></summary>
-    <div id="royalRows" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px 12px;margin-top:8px;text-align:left"></div>
-    <div style="margin-top:6px;font-weight:500;opacity:.75">Type a name and press Enter or click away. It is kept, and sent to OBS when connected.</div>
-  </details>
+  <div id="camRow" style="flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;justify-content:center;border-top:1px solid rgba(233,194,117,.2);padding-top:8px">
+    <span>Camera:</span>
+    <button id="camStop" title="Stop the camera where it is, here and in OBS. Press again to let the film carry on from the same moment.">Stop camera</button>
+    <button id="camIn" title="Zoom in">＋</button><button id="camOut" title="Zoom out">－</button>
+    <button id="camL" title="Pan left">◀</button><button id="camR" title="Pan right">▶</button><button id="camU" title="Pan up">▲</button><button id="camD" title="Pan down">▼</button>
+    <button id="camTL" title="Turn round the subject, to the left">⟲</button><button id="camTR" title="Turn round the subject, to the right">⟳</button>
+    <span id="camNote" style="font-weight:500;opacity:.75"></span>
+  </div>
   <div id="obsRow" style="flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;border-top:1px solid rgba(233,194,117,.2);padding-top:8px">
     <span>Steer the world in OBS:</span>
     <label title="OBS: Tools, WebSocket Server Settings, Show Connect Info" style="font-weight:500">OBS password <input id="obsPass" type="password" autocomplete="off" style="font:inherit;padding:6px 8px;border-radius:6px;border:1px solid #3a4660;background:#141a26;color:#fff;width:130px"></label>

@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-101.**
+- **Next number: ZW-103.**
 
 ## Open
 
@@ -107,10 +107,12 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-094 | Enhancement | A statue made from the owner's picture of Andie on a throne ("Hall of Legends"), as a 3D model | High | Made (41 credits) and standing on the Royal Isle, 30 Nov 2026; approved by the owner 1 Dec 2026 ("looks good") | 30 Nov 2026, owner |
 | ZW-095 | Enhancement | A second legend's statue, from the owner's picture of Bonnie | High | Built 1 Dec 2026 and placed beside Andie; stills checked here, motion waits for the owner | 1 Dec 2026, owner |
 | ZW-096 | Enhancement | Four more legends' statues in Andie's style, from the owner's pictures: Sensational, Peace Of Mind, Edith, Wanda | High | Sensational, Peace Of Mind and Edith built and placed 1 Dec 2026 (stills checked here); Wanda placed as her own picture, see ZW-097 | 1 Dec 2026, owner |
-| ZW-097 | Bug | The legends' 3D statues do not look close to their pictures | High | Open, 1 Dec 2026: cause found; Wanda now stands as her own picture in relief (the owner's idea), stills checked; the other five are still 3D models, waiting for his word | 1 Dec 2026, owner |
-| ZW-098 | Enhancement | Sharp lettering on the legends' LEVEL 50 shields, like the nameplates | Medium | Open | 1 Dec 2026, owner |
-| ZW-099 | Enhancement | The 3D legends (Bonnie, Sensational, Edith): the nose, and contrast and shadows, to bring them close to their pictures | High | Reopened 1 Dec 2026: the look is better but the noses are the wrong shape in the models; picture versions shown to the owner, waiting for his choice | 1 Dec 2026, owner |
-| ZW-100 | Enhancement | The legends' throne and nameplate after the owner's new picture of Wanda (ZEUS WORLD line, lightning medallion, Greek key band) | Medium | Open: waiting for the owner to say whether all six get it | 1 Dec 2026, owner |
+| ZW-097 | Bug | The legends' 3D statues do not look close to their pictures | High | Decided 1 Dec 2026: the legends are pictures standing in the world. Bonnie, Sensational, Edith and Wanda done from the owner's own pictures; Andie and Peace Of Mind wait for their picture files | 1 Dec 2026, owner |
+| ZW-098 | Enhancement | Sharp lettering on the legends' LEVEL 50 shields, like the nameplates | Medium | Closed 1 Dec 2026: the pictures carry their own sharp lettering | 1 Dec 2026, owner |
+| ZW-099 | Enhancement | The 3D legends (Bonnie, Sensational, Edith): the nose, and contrast and shadows, to bring them close to their pictures | High | Closed 1 Dec 2026: after two more rounds of models the owner chose pictures instead (ZW-097) | 1 Dec 2026, owner |
+| ZW-100 | Enhancement | The legends' throne and nameplate after the owner's new picture of Wanda (ZEUS WORLD line, lightning medallion, Greek key band) | Medium | Done 1 Dec 2026 for the four whose pictures are in: the new throne and nameplate come with the owner's pictures | 1 Dec 2026, owner |
+| ZW-101 | Enhancement | The Royal Isle holds only the legends: the five colour statues are removed | High | Done 1 Dec 2026 in code and stills; waiting for the owner to check on the preview | 1 Dec 2026, owner |
+| ZW-102 | Enhancement | A way to stop the camera, zoom and pan | High | Done 1 Dec 2026 in code; not tried by hand here (clicks time out under software rendering); waiting for the owner | 1 Dec 2026, owner |
 
 ## Closed
 
@@ -1230,3 +1232,19 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Asked:** 1 Dec 2026, by the owner, sending a new, larger picture of Wanda's statue: "does this image help? also look at the chair and name place". The picture has a stepped marble throne edged in gold, a plate reading WANDA / HALL OF LEGENDS / ZEUS WORLD, a gold lightning medallion under it and a Greek key band round the base, with a glow on the gold.
 - **Answered:** yes, it is a better picture for the 3D maker (larger, clearly shaded face); the glow may come through as pale smudges. Asked whether all six legends should get this base; not answered yet.
 - **The owner, 1 Dec 2026:** "yes build Wanda" (from this picture, 35 credits). Her model from the earlier picture was already building.
+- **The owner, 1 Dec 2026:** sent finished pictures of Edith ("EDITH PERLIN" on the plate), Sensational (no wings) and Bonnie in the same new style, and after being asked: "build all three". To be built once Wanda's model from his picture has shown that the glow on the gold does not smudge.
+
+### ZW-101: The Royal Isle holds only the legends
+
+- **Asked:** 1 Dec 2026, by the owner: "also in the royale isle, remove the other statue and we should only have these people."
+- **Read as:** the five statues in their colours (Crimson Empress and the rest, with the typed names) go; the court is for Andie, Bonnie, Sensational, Peace Of Mind, Edith and Wanda.
+
+### ZW-102: A way to stop the camera, zoom and pan
+
+- **Asked:** 1 Dec 2026, by the owner, in the same message: "provide an option to stop, zoom and pan".
+- **Read as:** in the control room, stop the camera where it is, then zoom and pan by hand, with the picture in OBS following; and a way to hand the camera back.
+- **The owner, 1 Dec 2026, after seeing Wanda's 3D model from his own picture:** "nope. lets only have images and have zoom and top and bottom close to the statute". Decision: **the legends are pictures standing in the world, not 3D models** (as Wanda was first shown, ZW-097), from his new pictures, and each one's shots are: come in on the whole statue, then close on the top (her face), then close on the bottom (her nameplate). The three models he had just ordered from his pictures were already building (105 credits) and are not used; no more are to be built.
+- **Done 1 Dec 2026:** Bonnie, Sensational, Edith and Wanda stand on the isle as the owner's own new pictures (`assets/models/royal_<key>_pic.webp`), cut out and in gentle relief. His studio wall is lighter in the middle and the gold glows, so the cut-out was reworked: background is what is colourless, near the wall's brightness and smooth; then a second flood eats the soft glow for up to 34 dots and stops at the statue's sharp edge. Each has three shots: in on the whole statue, close on her face, close on her nameplate. The five colour statues are off the isle (ZW-101) and the six legends stand in an arc turned towards the front. All 3D models of these four are removed from the project.
+- **Andie and Peace Of Mind:** the owner sent their pictures in the new style while work was under way; they showed on screen but were not saved as files here. Asked him to send them again. Until then they stand as their 3D models.
+- **To confirm with the owner:** Edith's plate reads "EDITH PERLIN" (the caption on screen says "Edith"); every plate carries the line "Loyal · Genuine · Supportive · Always Real"; Sensational has no wings and Edith no glasses in the new pictures.
+- **Spend on the legends, 1 Dec 2026:** balance 2,798 at the start of the day. Models that are not used in the end: about 560 credits' worth. Recorded so that the next person does not go down the same road: for a likeness, use the picture.

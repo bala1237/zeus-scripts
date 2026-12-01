@@ -16,7 +16,7 @@ import { createLife } from './worldlife.js';
 import { createSound } from './worldsound.js';
 import { createVoice } from './worldvoice.js';
 import { royals } from './royals.js';
-import { STATUES, LEGENDS } from './royalstatue.js';
+import { LEGENDS } from './royalstatue.js';
 import { createIsle } from './royalisle.js';
 import { createBus, mountBusPanel } from './studiobus.js';
 import { TOUR, LOOKS_CHECKED } from './zeyatour.js';
@@ -129,7 +129,7 @@ if (sound) setSound(wantSound);
    in OBS keeps its own copy of them (OBS has its own browser storage) and cannot ask for them: nothing comes back from OBS. So a picture
    that was not there when a name was typed, or that OBS has just loaded afresh, or that was showing another scene at the time, would
    never have learned it. The owner saw his names in the browser and not in OBS for this reason. Sending the same thing again changes nothing. */
-if (q.get('ui') !== '0' && !SHOT) { let was = false, since = 0; const settings = () => { tell(royalsOrder(), true); if (sound) { tell({ cmd: 'sound', on: wantSound }, true); tell({ cmd: 'volume', v: sound.volume }, true); } };
+if (q.get('ui') !== '0' && !SHOT) { let was = false, since = 0; const settings = () => { tell(royalsOrder(), true); tell(handOrder(), true); if (sound) { tell({ cmd: 'sound', on: wantSound }, true); tell({ cmd: 'volume', v: sound.volume }, true); } };
   setInterval(() => { const l = linked(); since += 1.5; if (l && (!was || since >= 20)) { since = 0; settings(); } was = l; }, 1500); }
 window.worldGo = go; window.worldStory = backToStory; window.worldLight = setAir; window.worldSound = setSound;
 // ---------- the remote (phase 4). A page without controls (a browser source in OBS) does what it is told: by OBS itself (an event OBS
@@ -146,12 +146,12 @@ function drawRoyals() { const box = $('royalRows'); if (!box) return; const list
     const keep = () => { const all = [...box.querySelectorAll('input')].map((e) => e.value); if (royals.set(all)) tell(royalsOrder()); drawRoyals(); }; inp.addEventListener('change', keep); inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') inp.blur(); e.stopPropagation(); /* typing a name must not steer the world (the number keys go to places) */ }); box.append(l); });
   [...box.querySelectorAll('input')].forEach((e, i) => { if (document.activeElement !== e) e.value = list[i]; }); const n = royals.named().length; if ($('royalCount')) $('royalCount').textContent = n ? `(${n} of ${royals.MAX})` : '(none yet)'; }
 drawRoyals();
-const chan = 'BroadcastChannel' in window ? new BroadcastChannel('zeus-world') : null, obey = (m) => { if (!m || typeof m !== 'object') return; if (m.cmd === 'go') go(m.key); else if (m.cmd === 'story') { voice?.stop(); backToStory(); } else if (m.cmd === 'air') setAir(m.key); else if (m.cmd === 'bolt') air.strike(); else if (m.cmd === 'sound') setSound(!!m.on); else if (m.cmd === 'volume') setVolume(m.v); else if (m.cmd === 'tell') tellStory(); else if (m.cmd === 'hush') hushZeya(); else if (m.cmd === 'every') setEvery(m.min); else if (m.cmd === 'royals') { let l = m.list; if (typeof m.names === 'string') { try { l = JSON.parse(m.names); } catch { l = null; } } if (Array.isArray(l) && (typeof m.names === 'string' || l.length)) { royals.set(l); drawRoyals(); } } };   /* an order with a bare empty list and no `names` is the damaged form described at royalsOrder: it is not obeyed, or it would wipe the names */
+const chan = 'BroadcastChannel' in window ? new BroadcastChannel('zeus-world') : null, obey = (m) => { if (!m || typeof m !== 'object') return; if (m.cmd === 'go') go(m.key); else if (m.cmd === 'story') { voice?.stop(); backToStory(); } else if (m.cmd === 'air') setAir(m.key); else if (m.cmd === 'bolt') air.strike(); else if (m.cmd === 'sound') setSound(!!m.on); else if (m.cmd === 'volume') setVolume(m.v); else if (m.cmd === 'tell') tellStory(); else if (m.cmd === 'hush') hushZeya(); else if (m.cmd === 'every') setEvery(m.min); else if (m.cmd === 'cam') { try { const h = JSON.parse(m.v); if (Array.isArray(h.p) && Array.isArray(h.t)) { hand = { p: h.p.map(Number), t: h.t.map(Number), fov: Number(h.fov) || 40 }; markHand(); } } catch { /* not a camera */ } } else if (m.cmd === 'camfree') { hand = null; markHand(); } else if (m.cmd === 'royals') { let l = m.list; if (typeof m.names === 'string') { try { l = JSON.parse(m.names); } catch { l = null; } } if (Array.isArray(l) && (typeof m.names === 'string' || l.length)) { royals.set(l); drawRoyals(); } } };   /* an order with a bare empty list and no `names` is the damaged form described at royalsOrder: it is not obeyed, or it would wipe the names */
 /* A standing setting (the statues' names, sound on or off, the volume) is obeyed by EVERY copy of the world, including one that OBS shows by
    its own address and not inside live.html (ZW-092). Such a copy ignores the control room's orders, so that a film or a flight is not
    played twice (ZW-061); but that left it deaf to the names and to "Sound off" as well, and setting those twice does no harm. */
-const fresh = onceOnly(), STANDING = ['royals', 'sound', 'volume']; addEventListener('zeusWorld', (e) => { const m = e.detail; if (fresh(m) || (m && STANDING.includes(m.cmd))) obey(m); }); if (chan && q.get('ui') === '0') chan.onmessage = (e) => obey(e.data); sceneReady('world');
-let obs = null; const tell = (m, quiet = false) => { if (q.get('ui') === '0' || SHOT) return; chan?.postMessage(m); const via = host || obs; if (via) via.emit('zeusWorld', m).then(() => { if (quiet) return; /* a setting sent again by itself: no need to say so */ $('obsStatus').textContent = m.cmd === 'go' ? `OBS: flying to ${cine.places[m.key].name[0]}` : m.cmd === 'air' ? `OBS: ${AIR[m.key].name.toLowerCase()}` : m.cmd === 'bolt' ? 'OBS: lightning' : m.cmd === 'sound' ? `OBS: sound ${m.on ? 'on' : 'off'}` : m.cmd === 'volume' ? `OBS: volume ${Math.round(m.v * 100)}%` : m.cmd === 'tell' ? 'OBS: Zeya is telling the story' : m.cmd === 'hush' ? 'OBS: Zeya stopped' : m.cmd === 'every' ? (m.min ? `OBS: Zeya tells it every ${m.min} minutes` : 'OBS: Zeya speaks only when asked') : m.cmd === 'royals' ? 'OBS: statue names sent' : 'OBS: back to the story'; }).catch((e) => { $('obsStatus').textContent = 'OBS: ' + e.message; }); };
+const fresh = onceOnly(), STANDING = ['royals', 'sound', 'volume', 'cam', 'camfree']; addEventListener('zeusWorld', (e) => { const m = e.detail; if (fresh(m) || (m && STANDING.includes(m.cmd))) obey(m); }); if (chan && q.get('ui') === '0') chan.onmessage = (e) => obey(e.data); sceneReady('world');
+let obs = null; const tell = (m, quiet = false) => { if (q.get('ui') === '0' || SHOT) return; chan?.postMessage(m); const via = host || obs; if (via) via.emit('zeusWorld', m).then(() => { if (quiet) return; /* a setting sent again by itself: no need to say so */ $('obsStatus').textContent = m.cmd === 'go' ? `OBS: flying to ${cine.places[m.key].name[0]}` : m.cmd === 'air' ? `OBS: ${AIR[m.key].name.toLowerCase()}` : m.cmd === 'bolt' ? 'OBS: lightning' : m.cmd === 'sound' ? `OBS: sound ${m.on ? 'on' : 'off'}` : m.cmd === 'volume' ? `OBS: volume ${Math.round(m.v * 100)}%` : m.cmd === 'tell' ? 'OBS: Zeya is telling the story' : m.cmd === 'hush' ? 'OBS: Zeya stopped' : m.cmd === 'every' ? (m.min ? `OBS: Zeya tells it every ${m.min} minutes` : 'OBS: Zeya speaks only when asked') : m.cmd === 'royals' ? 'OBS: statue names sent' : m.cmd === 'cam' ? 'OBS: camera stopped, in your hands' : m.cmd === 'camfree' ? 'OBS: camera running again' : 'OBS: back to the story'; }).catch((e) => { $('obsStatus').textContent = 'OBS: ' + e.message; }); };
 if (host && !document.body.classList.contains('plain')) { $('obsPass').parentElement.style.display = $('obsConnect').style.display = 'none'; $('obsStatus').textContent = 'OBS is connected from the bar at the top'; }
 else if (!document.body.classList.contains('plain')) { const keep = { get: () => { try { return localStorage.getItem('world-obspass'); } catch { return null; } }, set: (v) => { try { localStorage.setItem('world-obspass', v); } catch { /* private window */ } } }; $('obsPass').value = keep.get() || '';
   // if OBS drops the connection (it does whenever its WebSocket settings are applied, or OBS restarts), the page says why and joins again by itself
@@ -168,13 +168,42 @@ function apply(pose, t) { const k = pose.shake || 0; camera.position.set(pose.p[
   // the breath and tremor of a held camera: tiny turns, slow and quicker together, less through a long lens
   const a = k * 0.0045 * (pose.fov / 40); camera.rotateX(a * (Math.sin(t * 1.3) + 0.5 * Math.sin(t * 3.1 + 1))); camera.rotateY(a * (Math.sin(t * 1.1 + 2) + 0.5 * Math.sin(t * 2.7))); camera.rotateZ((pose.roll || 0) + a * 0.5 * Math.sin(t * 0.9));
   /* a shot of one of the island's statues is captioned with her name and her title for as long as it lasts (ZW-092): the name is on her plate too, but a plate is small on a phone */
-  if (pose.statue != null && !pose.title && LEGENDS[pose.statue - STATUES.length]) { const L = LEGENDS[pose.statue - STATUES.length]; pose.title = [L.name.replace(/\B\w+/g, (w) => w.toLowerCase()), L.title]; }
-  if (pose.statue != null && !pose.title && STATUES[pose.statue]) { const nm = royals.list()[pose.statue]; pose.title = nm ? [nm, STATUES[pose.statue].title] : [STATUES[pose.statue].title.replace(/\B\w+/g, (w) => w.toLowerCase()), 'Royal Supporter']; }
+  if (pose.statue != null && !pose.title && LEGENDS[pose.statue]) { const L = LEGENDS[pose.statue]; pose.title = [L.name.replace(/\B\w+/g, (w) => w.toLowerCase()), L.title]; }
   $('curtain').style.opacity = String(pose.fade || 0); showTitle(pose.title || null);
   // the shadows follow the ground in front of the camera
   camera.getWorldDirection(ahead); const reach = Math.min(130, Math.max(20, V.copy(T).sub(camera.position).length())); focus.copy(camera.position).addScaledVector(ahead, reach); focus.y = heightAt(focus.x, focus.z); }
+// ---------- the camera by hand (ZW-102): stop it where it is, then zoom, turn and slide it; let go and the film carries on.
+// hand = { p: where the camera is, t: what it looks at, fov }. The page with the controls works it out and sends it to the picture in OBS
+// as one piece of text (OBS empties lists of numbers), at most twelve times a second while it is being moved, and again every twenty
+// seconds with the other standing settings, so that a picture that missed a move, or the letting go, catches up.
+let hand = null, handDue = 0;
+const markHand = () => { const b = $('camStop'); if (b) { b.classList.toggle('on', !!hand); b.textContent = hand ? 'Resume camera' : 'Stop camera'; } const n = $('camNote'); if (n) n.textContent = hand ? 'drag to turn · Shift-drag to slide · wheel to zoom' : ''; };
+const handOrder = () => (hand ? { cmd: 'cam', v: JSON.stringify({ p: hand.p.map((v) => Math.round(v * 100) / 100), t: hand.t.map((v) => Math.round(v * 100) / 100), fov: hand.fov }) } : { cmd: 'camfree' });
+const sendHand = () => { if (handDue) return; handDue = setTimeout(() => { handDue = 0; tell(handOrder(), true); }, 80); };
+function stopCam() { if (hand || !dir.pose) return; hand = { p: [camera.position.x, camera.position.y, camera.position.z], t: [...dir.pose.t], fov: dir.pose.fov || 40 }; markHand(); tell(handOrder()); }
+function freeCam() { if (!hand) return; hand = null; markHand(); tell(handOrder()); }
+/* one move of the held camera. zoom: f below 1 comes closer. turn: radians round what it looks at (a sideways, b up and over). slide: the camera
+   and what it looks at move together, as parts of the distance between them (a to the right, b up): a pan in the plain sense. */
+function moveCam(kind, a = 0, b = 0) { if (!hand) return; const P = new THREE.Vector3(...hand.p), Tt = new THREE.Vector3(...hand.t), d = P.clone().sub(Tt); let dist = d.length() || 1;
+  if (kind === 'zoom') { dist = Math.min(4000, Math.max(1.5, dist * a)); d.setLength(dist); }
+  else if (kind === 'turn') { const flat = Math.hypot(d.x, d.z), yaw = Math.atan2(d.z, d.x) + a, el = Math.min(1.45, Math.max(-0.2, Math.atan2(d.y, flat) + b)); d.set(Math.cos(yaw) * Math.cos(el), Math.sin(el), Math.sin(yaw) * Math.cos(el)).multiplyScalar(dist); }
+  else if (kind === 'slide') { const right = new THREE.Vector3(-d.z, 0, d.x).normalize(); Tt.addScaledVector(right, a * dist); Tt.y += b * dist; }
+  P.copy(Tt).add(d); const floor = Math.max(heightAt(P.x, P.z), 0) + 1; if (P.y < floor) P.y = floor;
+  hand = { p: [P.x, P.y, P.z], t: [Tt.x, Tt.y, Tt.z], fov: hand.fov }; sendHand(); }
+if (q.get('ui') !== '0' && !SHOT) { const on = (id, f) => $(id) && $(id).addEventListener('click', f);
+  on('camStop', () => (hand ? freeCam() : stopCam())); on('camIn', () => { stopCam(); moveCam('zoom', 0.85); }); on('camOut', () => { stopCam(); moveCam('zoom', 1 / 0.85); });
+  on('camL', () => { stopCam(); moveCam('slide', -0.08, 0); }); on('camR', () => { stopCam(); moveCam('slide', 0.08, 0); }); on('camU', () => { stopCam(); moveCam('slide', 0, 0.06); }); on('camD', () => { stopCam(); moveCam('slide', 0, -0.06); });
+  on('camTL', () => { stopCam(); moveCam('turn', 0.14, 0); }); on('camTR', () => { stopCam(); moveCam('turn', -0.14, 0); });
+  /* on the picture itself, once the camera is stopped: drag to turn round what it looks at, Shift-drag (or the right button) to slide, the wheel to zoom */
+  const el = renderer.domElement; let drag = null; el.addEventListener('pointerdown', (e) => { if (!hand) return; drag = { x: e.clientX, y: e.clientY, slide: e.shiftKey || e.button === 2 }; el.setPointerCapture?.(e.pointerId); });
+  el.addEventListener('pointermove', (e) => { if (!drag || !hand) return; const dx = (e.clientX - drag.x) / innerHeight, dy = (e.clientY - drag.y) / innerHeight; drag.x = e.clientX; drag.y = e.clientY; if (drag.slide) moveCam('slide', -dx * 0.9, dy * 0.9); else moveCam('turn', dx * 2.6, dy * 1.6); });
+  addEventListener('pointerup', () => { drag = null; }); el.addEventListener('contextmenu', (e) => { if (hand) e.preventDefault(); });
+  el.addEventListener('wheel', (e) => { if (!hand) return; e.preventDefault(); moveCam('zoom', Math.exp(Math.sign(e.deltaY) * 0.09)); }, { passive: false }); }
 let lastT = 0;
-function step(t) { const dt = Math.min(0.1, Math.max(0, t - lastT)); lastT = t; dir.clock += dt;
+function step(t) { const dt = Math.min(0.1, Math.max(0, t - lastT)); lastT = t;
+  /* the camera held by hand (ZW-102): the journey, the place's shots and Zeya's tour all stand still where they were, and go on from there when it is let go */
+  if (hand) { apply({ p: hand.p, t: hand.t, fov: hand.fov, roll: 0, shake: 0, fade: 0, title: null }, t); people?.update(t, dt, camera.position); sound?.update(camera.position, dt); return; }
+  dir.clock += dt;
   if (dir.mode === 'story') { dir.storyAt += dt; dir.pose = cine.story(dir.storyAt); }
   else if (dir.mode === 'place') dir.pose = cine.place(dir.key, dir.clock);
   else if (dir.mode === 'look') dir.pose = (dir.look.shot != null ? cine.placeShot(dir.key, dir.look.shot, dir.clock / dir.lookSec) : cine.look(dir.look, dir.clock / dir.lookSec)) || cine.place(dir.key, dir.clock);
