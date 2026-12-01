@@ -104,7 +104,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-091 | Enhancement | Each statue gets its own close shots: the camera goes round her, then rests on her name | High | Built and published 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
 | ZW-092 | Bug | The name is not visible on the statues | High | Fixed 30 Nov 2026; confirmed by the owner in OBS | 30 Nov 2026, owner |
 | ZW-093 | Enhancement | Battles taken to the next level: as real as possible, so that people stay and want to support | High | First three pieces (score and stakes, named support, acts) built 30 Nov 2026; on the preview, waiting for the owner | 30 Nov 2026, owner |
-| ZW-094 | Enhancement | A statue made from the owner's picture of Andie on a throne ("Hall of Legends"), as a 3D model | High | Made (41 credits) and standing on the Royal Isle, 30 Nov 2026; waiting for the owner's check | 30 Nov 2026, owner |
+| ZW-094 | Enhancement | A statue made from the owner's picture of Andie on a throne ("Hall of Legends"), as a 3D model | High | Made (41 credits) and standing on the Royal Isle, 30 Nov 2026; approved by the owner 1 Dec 2026 ("looks good") | 30 Nov 2026, owner |
 
 ## Closed
 
@@ -1157,3 +1157,4 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **The lettering made sharp:** a band curved to the round base carries the name, "HALL OF LEGENDS" and the line beneath as real lettering (`LEGENDS` and `legendStatue` in `royalstatue.js`), so the words can be changed. The "LEVEL 50" shield is the model's own and reads well.
 - **On the Royal Isle:** at the front of the court in the middle, facing the city. She has her own close shots (the turn, then her plate) after the five, and the caption "Andie / HALL OF LEGENDS".
 - **Checked:** stills from the front, three-quarters, the back and close on the face; the plate close up; her turn shot and the court in the real world. 71 tests pass. **Not checked: motion.** Waiting for the owner.
+- **The owner, 1 Dec 2026:** "looks good."
