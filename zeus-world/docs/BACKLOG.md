@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-098.**
+- **Next number: ZW-099.**
 
 ## Open
 
@@ -108,6 +108,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-095 | Enhancement | A second legend's statue, from the owner's picture of Bonnie | High | Built 1 Dec 2026 and placed beside Andie; stills checked here, motion waits for the owner | 1 Dec 2026, owner |
 | ZW-096 | Enhancement | Four more legends' statues in Andie's style, from the owner's pictures: Sensational, Peace Of Mind, Edith, Wanda | High | Sensational, Peace Of Mind and Edith built and placed 1 Dec 2026 (stills checked here); Wanda's picture redone and waiting for the owner's yes before her model is built | 1 Dec 2026, owner |
 | ZW-097 | Bug | The legends' 3D statues do not look close to their pictures | High | Open, 1 Dec 2026: cause found (the 3D service repaints the picture); waiting for the owner to choose the next try | 1 Dec 2026, owner |
+| ZW-098 | Enhancement | Sharp lettering on the legends' LEVEL 50 shields, like the nameplates | Medium | Open | 1 Dec 2026, owner |
 
 ## Closed
 
@@ -1190,3 +1191,11 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Found 1 Dec 2026 (no spend), on Wanda:** the loss is in the model the service returns, not in how it is lit here. Drawn with no light at all (`statues.html?set=model&m=royal_wanda&cam=face&unlit=1`) her face is still plainer and doll-like, her skin paler and her hair near black: the service repaints the picture rather than keeping it. Our light adds a little more paleness; taking most of it off (`&own=0.6`) warms the skin slightly and no more.
 - **Tried and dropped:** laying the approved picture over the front of the model like a slide projector (with a hidden-surface check so the throne did not carry a ghost of her). The colours came back at once, but the picture and the model do not line up closely enough: the shield showed twice, the face slid onto the hair, and the paint tore wherever the depth changed. It would need the picture registered to the model feature by feature, and would still smear when the camera goes round her.
 - **Waiting for the owner** to choose the next try (each on ONE statue first): the service's re-texturing from the picture; a different 3D maker; or a closer registration of the projected picture.
+- **The owner, 1 Dec 2026:** asked what picture gives the 3D maker the best chance (answered: a large sharp face, several views, flat light and matte skin, nothing touching the face), then: "go ahead, try it with Wanda". Trial on Wanda only: a larger matte picture with her hand off her face, side and back views, the model from all of them; each picture shown to him before the model.
+- **Trial on Wanda, 1 Dec 2026, so far (12 credits):** a new statue picture with both hands on the throne's arms, matte skin and flat even light (6), and front, back and side views of it from the service's multi-view option (6). Both sent to the owner; the model waits for his yes. Noted: the lion came out as pale stone, not gold, and in the side view it became a whole seated lion. The service gives pictures at 1024 dots only, so the face could not be made larger in the picture.
+- **Found in the service's documentation:** a second painter, `texture_model: meshy-n1`, which takes the colour "from reference images only" instead of repainting (the default painter is what loses the likeness). Same price. The model for this trial is to be built from the views with that painter (`multi-image-to-3d`, about 35 credits). The same painter can re-paint an existing model from a picture (`retexture`, `ai_model: meshy-n1`, 10 credits): not tried, a call to do so on Wanda's existing model was refused here as outside what the owner had approved.
+
+### ZW-098: Sharp lettering on the legends' LEVEL 50 shields
+
+- **Asked:** 1 Dec 2026, by the owner: "the text needs to be shaper and clear like the image". The nameplates already carry real lettering laid over the model; the shield beside the lion ("LEVEL 50", crown, laurel) is still the 3D maker's smeared text on every legend.
+- **To do:** a small sharp plaque laid over each shield, placed per statue as the nameplate band is.
