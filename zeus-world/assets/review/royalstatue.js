@@ -5,6 +5,7 @@
 // a gold double border: the title in gold, the name large in white, a line beneath.
 //   const s = await royalStatue(loader, STATUES[0], 'Soraya');  scene.add(s.group);  s.setName('New name');
 import * as THREE from 'three';
+import { legendCard } from './legendcard.js';
 
 // in the order of the names in the control room's "Statue names". colour: the disc under the figure and the tint of her title
 export const STATUES = [
@@ -55,9 +56,11 @@ export const LEGENDS = [
   { key: 'sensational', model: 'royal_sensational', name: 'SENSATIONAL', title: 'HALL OF LEGENDS', plate: { half: 0.66, y0: 0.14, y1: 0.92 } },
   { key: 'peace', model: 'royal_peace', name: 'PEACE OF MIND', title: 'HALL OF LEGENDS', plate: { half: 0.88, y0: 0.24, y1: 1.16 } },
   { key: 'edith', model: 'royal_edith', name: 'EDITH', title: 'HALL OF LEGENDS', plate: { half: 0.8, y0: 0.16, y1: 1.04 } },
-  { key: 'wanda', model: 'royal_wanda', name: 'WANDA', title: 'HALL OF LEGENDS', plate: { half: 0.8, y0: 0.2, y1: 1.16 } },
+  /* Wanda is her own picture standing in the world, not a model (ZW-097; legendcard.js): the picture the owner chose, with its own sharp lettering */
+  { key: 'wanda', card: 'royal_wanda_pic.png', name: 'WANDA', title: 'HALL OF LEGENDS' },
 ];
-export async function legendStatue(loader, def, own = OWN) { const gltf = await loader.loadAsync(`./models/${def.model}.glb`), fig = gltf.scene, g = new THREE.Group();
+export async function legendStatue(loader, def, own = OWN) { if (def.card) { const C = await legendCard(`./models/${def.card}`, { tall: 6 }); return { group: C.group, def, width: C.width, height: C.height, flat: true }; }
+  const gltf = await loader.loadAsync(`./models/${def.model}.glb`), fig = gltf.scene, g = new THREE.Group();
   /* A legend is a painted statue: her colours are the paint, and they must read as painted whatever the hour. Lit like stone, by the full sun and sky,
      her skin washed out to near white and she stopped looking like her picture (ZW-097). So part of her colour is her own (it shows whatever the light)
      and only the rest answers to the sun: own = how much, 0 (all from the light, as before) to 1 (no light on her at all, flat). */

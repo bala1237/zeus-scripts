@@ -9,7 +9,7 @@
 // most of its colour is its own (own), so that the sun here does not wash out the skin as it did on the models.
 import * as THREE from 'three';
 
-export async function legendCard(url, { tall = 6, depth = 0.9, own = 0.8 } = {}) {
+export async function legendCard(url, { tall = 6, depth = 0.6, own = 0.8, base = 0.24 } = {}) {
   const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; }), W = img.width, H = img.height;
   const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0); const d = x.getImageData(0, 0, W, H), px = d.data;
   const bg = [0, 0, 0]; for (const [cx, cy] of [[4, 4], [W - 5, 4], [4, H - 5], [W - 5, H - 5]]) { const k = (cy * W + cx) * 4; for (let j = 0; j < 3; j++) bg[j] += px[k + j] / 4; }
@@ -29,7 +29,8 @@ export async function legendCard(url, { tall = 6, depth = 0.9, own = 0.8 } = {})
   for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) { const sx = Math.min(W - 1, Math.round(x0 + i / N * bw)), sy = Math.min(H - 1, Math.round(y0 + j / N * bh)); m[j * (N + 1) + i] = px[(sy * W + sx) * 4 + 3] > 128 ? 1 : 0; }
   const solid = m.slice(); for (let pass = 0; pass < 60; pass++) { const n = new Float32Array(m.length); for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) { let s = 0, k = 0; for (const [di, dj] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = i + di, b = j + dj; k++; if (a >= 0 && a <= N && b >= 0 && b <= N) s += m[b * (N + 1) + a]; } n[j * (N + 1) + i] = solid[j * (N + 1) + i] ? s / k : 0; } m = n; }
   const wide = tall * bw / bh, geo = new THREE.PlaneGeometry(wide, tall, N, N), pos = geo.attributes.position, uv = geo.attributes.uv;
-  for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) { const k = j * (N + 1) + i; /* the plane's rows run from the top down, as the picture's do */ pos.setZ(k, Math.sqrt(m[k]) * depth); uv.setXY(k, (x0 + i / N * bw) / W, 1 - (y0 + j / N * bh) / H); }
+  for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) { const k = j * (N + 1) + i; /* the plane's rows run from the top down, as the picture's do */ { /* the round base (the lowest part, 'base' of the height) is a straight thing: bulged like the figure it looked bent from the side, so it is one flat face standing a little forward, and the bulge fades in above it */
+      const up = 1 - j / N, f = Math.max(0, Math.min(1, (up - base) / 0.1)), e = f * f * (3 - 2 * f); pos.setZ(k, (Math.sqrt(m[k]) * e + 0.55 * (1 - e) * (solid[k] ? 1 : 0)) * depth); } uv.setXY(k, (x0 + i / N * bw) / W, 1 - (y0 + j / N * bh) / H); }
   geo.translate(0, tall / 2, 0); geo.computeVertexNormals();
   const mat = new THREE.MeshStandardMaterial({ map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: own, color: new THREE.Color().setScalar(1 - own), roughness: 0.7, metalness: 0, alphaTest: 0.5, side: THREE.DoubleSide });
   const mesh = new THREE.Mesh(geo, mat); mesh.castShadow = true; const g = new THREE.Group(); g.add(mesh); return { group: g, width: wide, height: tall, mesh }; }
