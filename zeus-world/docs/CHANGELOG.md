@@ -2,6 +2,10 @@
 
 What changed, when and why. Newest first. One entry per piece of work, in plain language, with the backlog number where there is one. The commit history has the line-by-line detail.
 
+## 1 Dec 2026
+
+- **Four more legends on the Royal Isle (ZW-095, ZW-096).** Bonnie, Sensational, Peace Of Mind and Edith now have statues in Andie's style, in an arc along the front of the court with Andie in the middle. Bonnie's was made from her finished picture; the other three from a statue picture made of each person's own picture with Andie's as the style, which the owner saw first. Each has her name in sharp lettering on her base, her own close shots and caption. Wanda's picture was redone for a closer likeness and waits for the owner's yes. 229 credits, 35 of them on a model of Wanda made from the picture he then turned down.
+
 ## 30 Nov 2026
 
 - **Andie's statue (ZW-094).** The owner's picture of Andie on her throne made into a 3D model (41 credits) and stood at the front of the court on the Royal Isle, with sharp lettering on its base, its own close shots and caption.

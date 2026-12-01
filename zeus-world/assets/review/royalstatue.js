@@ -50,16 +50,23 @@ export async function royalStatue(loader, def, name = '') { const gltf = await l
 // lettering, on a band curved to the base. plate: where that band is on the model, measured from stills (radius, half its angle, bottom and top).
 export const LEGENDS = [
   { key: 'andie', model: 'royal_andie', name: 'ANDIE', title: 'HALL OF LEGENDS', line: 'Mentor  ·  Protector  ·  Real  ·  Always in Your Corner', plate: { r: 2.63, half: 0.8, y0: 0.3, y1: 1.24 } },   /* at 2.44 the model's own raised plate stood through the band in the middle */
+  { key: 'bonnie', model: 'royal_bonnie', name: 'BONNIE', title: 'HALL OF LEGENDS', line: 'Loyal  ·  Genuine  ·  Supportive  ·  Always Real', plate: { half: 0.76, y0: 0.2, y1: 1.2 } },
+  { key: 'sensational', model: 'royal_sensational', name: 'SENSATIONAL', title: 'HALL OF LEGENDS', plate: { half: 0.66, y0: 0.14, y1: 0.92 } },
+  { key: 'peace', model: 'royal_peace', name: 'PEACE OF MIND', title: 'HALL OF LEGENDS', plate: { half: 0.88, y0: 0.24, y1: 1.16 } },
+  { key: 'edith', model: 'royal_edith', name: 'EDITH', title: 'HALL OF LEGENDS', plate: { half: 0.8, y0: 0.16, y1: 1.04 } },
 ];
 export async function legendStatue(loader, def) { const gltf = await loader.loadAsync(`./models/${def.model}.glb`), fig = gltf.scene, g = new THREE.Group(); fig.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } }); g.add(fig);
   const c = document.createElement('canvas'); c.width = 2048; c.height = 512; const x = c.getContext('2d'), grd = x.createLinearGradient(0, 0, 0, 512); grd.addColorStop(0, '#1a1410'); grd.addColorStop(0.5, '#0d0b0a'); grd.addColorStop(1, '#17110c'); x.fillStyle = grd; x.fillRect(0, 0, 2048, 512);
   x.strokeStyle = '#e2b860'; x.lineWidth = 9; x.strokeRect(26, 24, 1996, 464); x.lineWidth = 3; x.strokeRect(46, 44, 1956, 424); x.textAlign = 'center'; x.textBaseline = 'middle';
-  const gold = x.createLinearGradient(0, 80, 0, 260); gold.addColorStop(0, '#fff0b8'); gold.addColorStop(0.5, '#e9b84c'); gold.addColorStop(1, '#b07a1e'); x.fillStyle = gold; x.font = `700 190px ${FONT}`; x.fillText(def.name, 1024, 160);
+  const gold = x.createLinearGradient(0, 80, 0, 260); gold.addColorStop(0, '#fff0b8'); gold.addColorStop(0.5, '#e9b84c'); gold.addColorStop(1, '#b07a1e'); x.fillStyle = gold; let px = 190; x.font = `700 ${px}px ${FONT}`; while (px > 90 && x.measureText(def.name).width > 1380) { px -= 6; x.font = `700 ${px}px ${FONT}`; }   /* a long name is set smaller so that it and its laurels stay on the plate */
+  const low = def.line ? 0 : 36; /* with no line of words under it, the name and the title sit lower, in the middle of the plate */ x.fillText(def.name, 1024, 160 + low);
   /* a sprig of laurel either side of the name */
-  for (const sx of [-1, 1]) { const w = x.measureText(def.name).width, cx = 1024 + sx * (w / 2 + 120); x.save(); x.translate(cx, 165); x.scale(sx, 1); x.strokeStyle = '#e2b860'; x.fillStyle = '#e2b860'; x.lineWidth = 5; x.beginPath(); x.arc(40, 0, 78, Math.PI * 0.62, Math.PI * 1.38); x.stroke(); for (let i = 0; i < 7; i++) { const a = Math.PI * (0.66 + 0.11 * i), px = 40 + Math.cos(a) * 78, py = Math.sin(a) * 78; x.save(); x.translate(px, py); x.rotate(a + 0.9); x.beginPath(); x.ellipse(-14, 0, 26, 9, 0, 0, 6.3); x.fill(); x.restore(); } x.restore(); }
-  x.fillStyle = '#e9d6a0'; x.font = `600 62px ${FONT}`; const sp = def.title.split('').join('  '); x.fillText(sp, 1024, 300); x.fillStyle = '#e2b860'; x.fillRect(724, 352, 600, 3);
-  x.font = `italic 600 64px Georgia, serif`; x.fillStyle = '#f0c96a'; x.fillText(def.line, 1024, 412);
-  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; const p = def.plate;
+  for (const sx of [-1, 1]) { const w = x.measureText(def.name).width, cx = 1024 + sx * (w / 2 + 120); x.save(); x.translate(cx, 165 + low); x.scale(sx, 1); x.strokeStyle = '#e2b860'; x.fillStyle = '#e2b860'; x.lineWidth = 5; x.beginPath(); x.arc(40, 0, 78, Math.PI * 0.62, Math.PI * 1.38); x.stroke(); for (let i = 0; i < 7; i++) { const a = Math.PI * (0.66 + 0.11 * i), px = 40 + Math.cos(a) * 78, py = Math.sin(a) * 78; x.save(); x.translate(px, py); x.rotate(a + 0.9); x.beginPath(); x.ellipse(-14, 0, 26, 9, 0, 0, 6.3); x.fill(); x.restore(); } x.restore(); }
+  x.fillStyle = '#e9d6a0'; x.font = `600 62px ${FONT}`; const sp = def.title.split('').join('  '); x.fillText(sp, 1024, 300 + low * 1.6);
+  if (def.line) { x.fillStyle = '#e2b860'; x.fillRect(724, 352, 600, 3); x.font = `italic 600 64px Georgia, serif`; x.fillStyle = '#f0c96a'; x.fillText(def.line, 1024, 412); }
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; const p = { ...def.plate };
+  /* how far out the band must stand: with no r given, just clear of the model's own plate, which is measured from the model (the furthest point of it within the band's height and width). Andie's was found by trial; the others' are measured (ZW-096) */
+  if (!p.r) { fig.updateMatrixWorld(true); const v = new THREE.Vector3(); let far = 0; fig.traverse((o) => { if (!o.isMesh) return; const at = o.geometry.attributes.position; for (let i = 0; i < at.count; i++) { v.fromBufferAttribute(at, i).applyMatrix4(o.matrixWorld); if (v.y < p.y0 || v.y > p.y1 || v.z <= 0 || Math.abs(Math.atan2(v.x, v.z)) > p.half) continue; const d = Math.hypot(v.x, v.z); if (d > far) far = d; } }); p.r = far + 0.03; }
   const band = new THREE.Mesh(new THREE.CylinderGeometry(p.r, p.r, p.y1 - p.y0, 48, 1, true, -p.half, p.half * 2), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.4, metalness: 0.25 })); band.position.y = (p.y0 + p.y1) / 2; g.add(band);
-  const b = new THREE.Box3().setFromObject(fig); return { group: g, def, width: b.max.x - b.min.x, height: b.max.y }; }
+  const b = new THREE.Box3().setFromObject(fig); return { group: g, def, plateR: p.r, width: b.max.x - b.min.x, height: b.max.y }; }
 

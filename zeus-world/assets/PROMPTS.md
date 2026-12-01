@@ -128,5 +128,22 @@ When the owner supplies the finished picture, two steps: lift the statue out of 
 | --- | --- | --- |
 | `royal_andie` | 6 + 35 = 41 credits | Keep the subject of this picture exactly as it is, unchanged in every detail (the seated woman, her face, hair, pose and hands, gown, jewellery, sandals, the lion's head, the throne, the LEVEL 50 shield, the round marble base with its nameplate and lettering). Remove everything behind and around it. Put it on a plain neutral mid-grey studio background with soft even lighting, the whole object in frame, with a little empty space all round. Do not redraw, restyle, re-pose or re-light the subject. |
 
+| `royal_bonnie` | 6 + 35 = 41 credits | The same words as Andie's. |
+
+### A statue in the same style from an ordinary picture of a person (ZW-096)
+
+`image-to-image`, `nano-banana-2`, two pictures in `reference_image_urls`: the person's picture first, Andie's cut-out (`concepts/royal_andie.png`) second. The model is then made from that task as usual and prepared with `node normalize.mjs raw/<name>.glb models/<name>.glb --fit 0,6.0,0 --yaw 0 --tris 160000 --tex 2048 --maxerr 0.002` (`target_polycount: 160000` at the service).
+
+The words, with the parts in capitals changed for each person:
+
+> Make a new picture of a statue of the woman in the FIRST image, in exactly the style, materials, finish and composition of the statue in the SECOND image. She is seated on the same kind of marble and gold throne with a carved lion's head at its arm, on the same round marble base with a black and gold nameplate, with the same black shield reading LEVEL 50 with a crown and laurel beside the lion. Her face must be a faithful likeness of the woman in the first image: the same face shape, features, skin tone, age and expression, and the same hair colour, length and style. [WHAT TO KEEP OF HER: hair, brows, glasses, crown, wings.] She sits in a relaxed, regal pose of her own, not a copy of the pose in the second image. She wears [HER GOWN]. The nameplate reads [NAME] in large gold capital letters with a small laurel sprig on each side, and under it HALL OF LEGENDS in small spaced capitals, and nothing else. Whole statue in frame from the top of her head to the bottom of the base, straight front view, plain neutral mid-grey studio background, soft even lighting, no other objects, no extra text. IMPORTANT: her skin is her own natural lifelike skin tone and her hair its own natural colour, painted true to life exactly as in the first image, as on the figure in the second image. Her skin and hair are NOT gold and NOT metal. Only the throne, the lion, the jewellery and the trim are gold.
+
+| Model | Cost | Notes |
+| --- | --- | --- |
+| `royal_sensational` | 6 + 6 + 35 = 47 | First picture had gold skin; the last sentence above was added. Wings kept, folded. |
+| `royal_peace` | 6 + 35 = 41 | Right first time. The picture's plate copied Andie's line of words; the lettering band covers it. |
+| `royal_edith` | 6 + 6 + 35 = 47 | First picture had gold skin and an orb in her hand: "Her hands are empty: she holds nothing, no orb and no light." |
+| Wanda (not built yet) | 6 + 6 + 6, and 35 lost | Her picture is a face only. Likeness was lost twice; the third try spelt it out: "a round, full, soft face with full cheeks and a soft rounded jaw and chin, NOT slim, NOT narrow, NOT sharpened... very big, thick, voluminous dark chocolate brown hair in loose defined curls... NOT straight, NOT sleek, NOT thin. Do not replace her with a different, slimmer or more generic woman", and "a full, curvy plus-size figure that matches her face". A model was made from the second picture before the owner turned it down. |
+
 Sending a picture of a named person to the service needs the owner's plain word, as does the spend.
 
