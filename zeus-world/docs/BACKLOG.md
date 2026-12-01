@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-100.**
+- **Next number: ZW-101.**
 
 ## Open
 
@@ -110,6 +110,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-097 | Bug | The legends' 3D statues do not look close to their pictures | High | Open, 1 Dec 2026: cause found; Wanda now stands as her own picture in relief (the owner's idea), stills checked; the other five are still 3D models, waiting for his word | 1 Dec 2026, owner |
 | ZW-098 | Enhancement | Sharp lettering on the legends' LEVEL 50 shields, like the nameplates | Medium | Open | 1 Dec 2026, owner |
 | ZW-099 | Enhancement | The 3D legends (Bonnie, Sensational, Edith): the nose, and contrast and shadows, to bring them close to their pictures | High | Reopened 1 Dec 2026: the look is better but the noses are the wrong shape in the models; picture versions shown to the owner, waiting for his choice | 1 Dec 2026, owner |
+| ZW-100 | Enhancement | The legends' throne and nameplate after the owner's new picture of Wanda (ZEUS WORLD line, lightning medallion, Greek key band) | Medium | Open: waiting for the owner to say whether all six get it | 1 Dec 2026, owner |
 
 ## Closed
 
@@ -1221,3 +1222,9 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **1 Dec 2026, pictures for the 3D maker (18 credits):** one each for Bonnie (from the owner's own picture of her statue), Sensational and Edith (from their approved statue pictures, with each person's own picture as the face). Portrait shape (896 by 1200, so the face has more dots), head turned about 15 degrees, a key light from the upper left, both hands on the throne's arms, a lower base. Sent to the owner; the three models (about 35 credits each) wait for his yes on each picture. Seen here: Edith's hair came out longer and more drawn back than in her earlier picture.
 - **The owner, 1 Dec 2026:** sent two more photographs and said "generate for wanda as well. try this one for edith reference". Both photographs were taken as Edith's (he said "this one" and sent two; told so, in case one was meant for someone else). Made (12 credits): Edith again with those as her face, hair full and loose to her shoulders; Wanda from the picture he loves, with the key light and a slightly turned head. Sent to him. Models for all four (Bonnie, Sensational, Edith, Wanda; about 35 credits each) wait for his yes on each picture.
 - **The owner, 1 Dec 2026:** three photographs, "this is bonnie reference". Her statue picture made again with those as her face and hair (6 credits): golden-blonde spiral curls worn loose, her own nose and age, the clear-framed glasses of the statue kept (two of the photographs show dark red frames). Sent to him. Pictures for the 3D maker so far in ZW-099: 36 credits.
+
+### ZW-100: The legends' throne and nameplate after the owner's new picture of Wanda
+
+- **Asked:** 1 Dec 2026, by the owner, sending a new, larger picture of Wanda's statue: "does this image help? also look at the chair and name place". The picture has a stepped marble throne edged in gold, a plate reading WANDA / HALL OF LEGENDS / ZEUS WORLD, a gold lightning medallion under it and a Greek key band round the base, with a glow on the gold.
+- **Answered:** yes, it is a better picture for the 3D maker (larger, clearly shaded face); the glow may come through as pale smudges. Asked whether all six legends should get this base; not answered yet.
+- **The owner, 1 Dec 2026:** "yes build Wanda" (from this picture, 35 credits). Her model from the earlier picture was already building.
