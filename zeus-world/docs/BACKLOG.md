@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-097.**
+- **Next number: ZW-098.**
 
 ## Open
 
@@ -107,6 +107,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-094 | Enhancement | A statue made from the owner's picture of Andie on a throne ("Hall of Legends"), as a 3D model | High | Made (41 credits) and standing on the Royal Isle, 30 Nov 2026; approved by the owner 1 Dec 2026 ("looks good") | 30 Nov 2026, owner |
 | ZW-095 | Enhancement | A second legend's statue, from the owner's picture of Bonnie | High | Built 1 Dec 2026 and placed beside Andie; stills checked here, motion waits for the owner | 1 Dec 2026, owner |
 | ZW-096 | Enhancement | Four more legends' statues in Andie's style, from the owner's pictures: Sensational, Peace Of Mind, Edith, Wanda | High | Sensational, Peace Of Mind and Edith built and placed 1 Dec 2026 (stills checked here); Wanda's picture redone and waiting for the owner's yes before her model is built | 1 Dec 2026, owner |
+| ZW-097 | Bug | The legends' 3D statues do not look close to their pictures | High | Open, 1 Dec 2026: cause found (the 3D service repaints the picture); waiting for the owner to choose the next try | 1 Dec 2026, owner |
 
 ## Closed
 
@@ -1180,3 +1181,12 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Wanda's model built 1 Dec 2026** at the owner's word ("lets first build her and see the quality"), from the third picture: 35 credits, `models/royal_wanda.glb`. Stills of the whole statue and her face sent to him. **Not yet placed on the isle**: waiting for his verdict on the quality. Spend for ZW-095 and ZW-096 is now 264 credits.
 - **Still open:** the line of words for Sensational, Peace Of Mind, Edith and Wanda, if he wants one; Wanda's model and her place (she is to go at the end of the arc).
 - **To watch for:** Wanda's picture is a face only, so everything below the neck will be invented in the style. Peace Of Mind's picture has a search bar, a play button and a time bar over it, which must not come through. Sensational's wings: kept or not is his choice.
+
+### ZW-097: The legends' 3D statues do not look close to their pictures
+
+- **Reported:** 1 Dec 2026, by the owner, after seeing each new statue on its own and Wanda's model: "none of them look close to the pict".
+- **What is known:** the statue pictures were approved; the loss happens between the picture and the 3D model as it is drawn here (faces softer, skin paler and flatter).
+- **Plan:** find out, without spending, how much is the service's model and how much is this page's light; then try laying the approved picture itself over the front of the model. Show him one before touching the rest.
+- **Found 1 Dec 2026 (no spend), on Wanda:** the loss is in the model the service returns, not in how it is lit here. Drawn with no light at all (`statues.html?set=model&m=royal_wanda&cam=face&unlit=1`) her face is still plainer and doll-like, her skin paler and her hair near black: the service repaints the picture rather than keeping it. Our light adds a little more paleness; taking most of it off (`&own=0.6`) warms the skin slightly and no more.
+- **Tried and dropped:** laying the approved picture over the front of the model like a slide projector (with a hidden-surface check so the throne did not carry a ghost of her). The colours came back at once, but the picture and the model do not line up closely enough: the shield showed twice, the face slid onto the hair, and the paint tore wherever the depth changed. It would need the picture registered to the model feature by feature, and would still smear when the camera goes round her.
+- **Waiting for the owner** to choose the next try (each on ONE statue first): the service's re-texturing from the picture; a different 3D maker; or a closer registration of the projected picture.

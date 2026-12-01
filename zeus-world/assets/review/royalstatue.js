@@ -48,14 +48,21 @@ export async function royalStatue(loader, def, name = '') { const gltf = await l
 // ---------- a statue of a legend (ZW-094): made from the owner's own picture of the person, base and all, so it has no base of ours.
 // The lettering the 3D service makes is blurred and misspelt in the small lines, so the plate on the round base is laid over with real
 // lettering, on a band curved to the base. plate: where that band is on the model, measured from stills (radius, half its angle, bottom and top).
+const OWN = 0;   /* how much of a legend's colour is her own and not the light's. Tried at 0.6 and 0.85 (ZW-097): the skin warms a little, but the loss of likeness is in the model's paint, not in the light, so it is left off; statues.html?set=legend&own=0.6 shows it */
 export const LEGENDS = [
   { key: 'andie', model: 'royal_andie', name: 'ANDIE', title: 'HALL OF LEGENDS', line: 'Mentor  ·  Protector  ·  Real  ·  Always in Your Corner', plate: { r: 2.63, half: 0.8, y0: 0.3, y1: 1.24 } },   /* at 2.44 the model's own raised plate stood through the band in the middle */
   { key: 'bonnie', model: 'royal_bonnie', name: 'BONNIE', title: 'HALL OF LEGENDS', line: 'Loyal  ·  Genuine  ·  Supportive  ·  Always Real', plate: { half: 0.76, y0: 0.2, y1: 1.2 } },
   { key: 'sensational', model: 'royal_sensational', name: 'SENSATIONAL', title: 'HALL OF LEGENDS', plate: { half: 0.66, y0: 0.14, y1: 0.92 } },
   { key: 'peace', model: 'royal_peace', name: 'PEACE OF MIND', title: 'HALL OF LEGENDS', plate: { half: 0.88, y0: 0.24, y1: 1.16 } },
   { key: 'edith', model: 'royal_edith', name: 'EDITH', title: 'HALL OF LEGENDS', plate: { half: 0.8, y0: 0.16, y1: 1.04 } },
+  { key: 'wanda', model: 'royal_wanda', name: 'WANDA', title: 'HALL OF LEGENDS', plate: { half: 0.8, y0: 0.2, y1: 1.16 } },
 ];
-export async function legendStatue(loader, def) { const gltf = await loader.loadAsync(`./models/${def.model}.glb`), fig = gltf.scene, g = new THREE.Group(); fig.traverse((o) => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } }); g.add(fig);
+export async function legendStatue(loader, def, own = OWN) { const gltf = await loader.loadAsync(`./models/${def.model}.glb`), fig = gltf.scene, g = new THREE.Group();
+  /* A legend is a painted statue: her colours are the paint, and they must read as painted whatever the hour. Lit like stone, by the full sun and sky,
+     her skin washed out to near white and she stopped looking like her picture (ZW-097). So part of her colour is her own (it shows whatever the light)
+     and only the rest answers to the sun: own = how much, 0 (all from the light, as before) to 1 (no light on her at all, flat). */
+  fig.traverse((o) => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = true; const m = o.material; if (own > 0 && m.map) { m.emissiveMap = m.map; m.emissive = new THREE.Color(1, 1, 1); m.emissiveIntensity = own; m.color.multiplyScalar(1 - own); m.needsUpdate = true; } });
+  g.add(fig);
   const c = document.createElement('canvas'); c.width = 2048; c.height = 512; const x = c.getContext('2d'), grd = x.createLinearGradient(0, 0, 0, 512); grd.addColorStop(0, '#1a1410'); grd.addColorStop(0.5, '#0d0b0a'); grd.addColorStop(1, '#17110c'); x.fillStyle = grd; x.fillRect(0, 0, 2048, 512);
   x.strokeStyle = '#e2b860'; x.lineWidth = 9; x.strokeRect(26, 24, 1996, 464); x.lineWidth = 3; x.strokeRect(46, 44, 1956, 424); x.textAlign = 'center'; x.textBaseline = 'middle';
   const gold = x.createLinearGradient(0, 80, 0, 260); gold.addColorStop(0, '#fff0b8'); gold.addColorStop(0.5, '#e9b84c'); gold.addColorStop(1, '#b07a1e'); x.fillStyle = gold; let px = 190; x.font = `700 ${px}px ${FONT}`; while (px > 90 && x.measureText(def.name).width > 1380) { px -= 6; x.font = `700 ${px}px ${FONT}`; }   /* a long name is set smaller so that it and its laurels stay on the plate */
