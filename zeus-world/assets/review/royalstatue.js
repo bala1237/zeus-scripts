@@ -49,7 +49,14 @@ export async function royalStatue(loader, def, name = '') { const gltf = await l
 // ---------- a statue of a legend (ZW-094): made from the owner's own picture of the person, base and all, so it has no base of ours.
 // The lettering the 3D service makes is blurred and misspelt in the small lines, so the plate on the round base is laid over with real
 // lettering, on a band curved to the base. plate: where that band is on the model, measured from stills (radius, half its angle, bottom and top).
-const OWN = 0;   /* how much of a legend's colour is her own and not the light's. Tried at 0.6 and 0.85 (ZW-097): the skin warms a little, but the loss of likeness is in the model's paint, not in the light, so it is left off; statues.html?set=legend&own=0.6 shows it */
+/* How a legend's 3D model is shaded (ZW-099). The 3D maker hands back paint with the light taken out of it: flat, pale colour. Under this world's
+   sun and bright sky that reads as a pale face with no modelling, and the nose most of all has nothing to shape it. The pictures the owner
+   approved are studio pictures: a key light from the front and above on one side, deep colour, real shadow. So each legend carries that light
+   with her, in her own material, whatever the hour:
+     shade: how dark the side turned away from her key light goes (0 none, 1 black);  gamma: above 1 deepens the middle tones (contrast);
+     sat: above 1 makes colour richer;  env: how much of the sky's fill light she takes (1 all of it: flat). */
+export const LOOK = { shade: 0.5, gamma: 1.3, sat: 1.15, env: 0.4 };
+const KEY = new THREE.Vector3(-0.55, 0.5, 0.67).normalize();   /* her key light, in her own directions: from her front, above, towards her right hand */
 export const LEGENDS = [
   { key: 'andie', model: 'royal_andie', name: 'ANDIE', title: 'HALL OF LEGENDS', line: 'Mentor  ·  Protector  ·  Real  ·  Always in Your Corner', plate: { r: 2.63, half: 0.8, y0: 0.3, y1: 1.24 } },   /* at 2.44 the model's own raised plate stood through the band in the middle */
   { key: 'bonnie', model: 'royal_bonnie', name: 'BONNIE', title: 'HALL OF LEGENDS', line: 'Loyal  ·  Genuine  ·  Supportive  ·  Always Real', plate: { half: 0.76, y0: 0.2, y1: 1.2 } },
@@ -59,12 +66,17 @@ export const LEGENDS = [
   /* Wanda is her own picture standing in the world, not a model (ZW-097; legendcard.js): the picture the owner chose, with its own sharp lettering */
   { key: 'wanda', card: 'royal_wanda_pic.png', name: 'WANDA', title: 'HALL OF LEGENDS' },
 ];
-export async function legendStatue(loader, def, own = OWN) { if (def.card) { const C = await legendCard(`./models/${def.card}`, { tall: 6 }); return { group: C.group, def, width: C.width, height: C.height, flat: true }; }
-  const gltf = await loader.loadAsync(`./models/${def.model}.glb`), fig = gltf.scene, g = new THREE.Group();
-  /* A legend is a painted statue: her colours are the paint, and they must read as painted whatever the hour. Lit like stone, by the full sun and sky,
-     her skin washed out to near white and she stopped looking like her picture (ZW-097). So part of her colour is her own (it shows whatever the light)
-     and only the rest answers to the sun: own = how much, 0 (all from the light, as before) to 1 (no light on her at all, flat). */
-  fig.traverse((o) => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = true; const m = o.material; if (own > 0 && m.map) { m.emissiveMap = m.map; m.emissive = new THREE.Color(1, 1, 1); m.emissiveIntensity = own; m.color.multiplyScalar(1 - own); m.needsUpdate = true; } });
+export async function legendStatue(loader, def, look = LOOK) { if (def.card) { const C = await legendCard(`./models/${def.card}`, { tall: 6 }); return { group: C.group, def, width: C.width, height: C.height, flat: true }; }
+  const gltf = await loader.loadAsync(`./models/${def.model}.glb`), fig = gltf.scene, g = new THREE.Group(), L = { ...LOOK, ...look };
+  /* her own key light and contrast (see LOOK). The key's direction is kept in the camera's space, where the shader has its normals, and set afresh before every draw. */
+  const keyView = { value: new THREE.Vector3(0, 0, 1) }, rot = new THREE.Matrix3(), nm = new THREE.Matrix4();
+  fig.traverse((o) => { if (!o.isMesh) return; o.castShadow = o.receiveShadow = true; const m = o.material; m.envMapIntensity = L.env;
+    o.onBeforeRender = (r, sc, cam) => { nm.multiplyMatrices(cam.matrixWorldInverse, g.matrixWorld); rot.setFromMatrix4(nm); keyView.value.copy(KEY).applyMatrix3(rot).normalize(); };
+    m.onBeforeCompile = (sh) => { sh.uniforms.lgKey = keyView; sh.uniforms.lgLook = { value: new THREE.Vector3(L.shade, L.gamma, L.sat) };
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 lgKey; uniform vec3 lgLook;').replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        { vec3 c = pow(diffuseColor.rgb, vec3(lgLook.y)); float l = dot(c, vec3(0.299, 0.587, 0.114)); c = max(mix(vec3(l), c, lgLook.z), 0.0);
+          c *= mix(1.0 - lgLook.x, 1.06, smoothstep(-0.3, 0.7, dot(normal, lgKey))); diffuseColor.rgb = c; }`); };
+    m.customProgramCacheKey = () => 'legend-look'; m.needsUpdate = true; });
   g.add(fig);
   const c = document.createElement('canvas'); c.width = 2048; c.height = 512; const x = c.getContext('2d'), grd = x.createLinearGradient(0, 0, 0, 512); grd.addColorStop(0, '#1a1410'); grd.addColorStop(0.5, '#0d0b0a'); grd.addColorStop(1, '#17110c'); x.fillStyle = grd; x.fillRect(0, 0, 2048, 512);
   x.strokeStyle = '#e2b860'; x.lineWidth = 9; x.strokeRect(26, 24, 1996, 464); x.lineWidth = 3; x.strokeRect(46, 44, 1956, 424); x.textAlign = 'center'; x.textBaseline = 'middle';

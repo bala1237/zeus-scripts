@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-099.**
+- **Next number: ZW-100.**
 
 ## Open
 
@@ -109,6 +109,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-096 | Enhancement | Four more legends' statues in Andie's style, from the owner's pictures: Sensational, Peace Of Mind, Edith, Wanda | High | Sensational, Peace Of Mind and Edith built and placed 1 Dec 2026 (stills checked here); Wanda placed as her own picture, see ZW-097 | 1 Dec 2026, owner |
 | ZW-097 | Bug | The legends' 3D statues do not look close to their pictures | High | Open, 1 Dec 2026: cause found; Wanda now stands as her own picture in relief (the owner's idea), stills checked; the other five are still 3D models, waiting for his word | 1 Dec 2026, owner |
 | ZW-098 | Enhancement | Sharp lettering on the legends' LEVEL 50 shields, like the nameplates | Medium | Open | 1 Dec 2026, owner |
+| ZW-099 | Enhancement | The 3D legends (Bonnie, Sensational, Edith): the nose, and contrast and shadows, to bring them close to their pictures | High | Done 1 Dec 2026 in stills; waiting for the owner to check on the preview | 1 Dec 2026, owner |
 
 ## Closed
 
@@ -1207,3 +1208,9 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 
 - **Asked:** 1 Dec 2026, by the owner: "the text needs to be shaper and clear like the image". The nameplates already carry real lettering laid over the model; the shield beside the lion ("LEVEL 50", crown, laurel) is still the 3D maker's smeared text on every legend.
 - **To do:** a small sharp plaque laid over each shield, placed per statue as the nameplate band is.
+
+### ZW-099: The 3D legends: the nose, contrast and shadows
+
+- **Asked:** 1 Dec 2026, by the owner, after Wanda's picture statue: "Peace of mind as come well. Sensational and bonnie,edith fixing nose should bring the 3d model close to their look. the contrast and shadows should do the trick."
+- **Read as:** Peace Of Mind's 3D statue stays as it is. Bonnie, Sensational and Edith stay 3D models; their noses are what is furthest from the pictures, and all need the pictures' contrast and shadows instead of the flat, pale look they have here.
+- **Done 1 Dec 2026:** every 3D legend now carries her own studio light and contrast in her material (`LOOK` in `royalstatue.js`): a key light from her front, above and to one side, which darkens the side turned away from it by half and so gives the nose and cheeks their shape; deeper middle tones; richer colour; less of the sky's flat fill. The faces of Bonnie, Sensational and Edith were set beside their pictures before and after: skin tone and the modelling of the nose are much closer. It is applied to Andie and Peace Of Mind too, checked before and after: both gain and neither is spoiled. The shape of a nose itself is not changed (the model's geometry is as the 3D maker made it); if one still looks wrong in shape, that statue needs a new model or to become a picture like Wanda. Checked in stills; waits for the owner on the preview.
