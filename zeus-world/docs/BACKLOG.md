@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-096.**
+- **Next number: ZW-097.**
 
 ## Open
 
@@ -105,7 +105,8 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-092 | Bug | The name is not visible on the statues | High | Fixed 30 Nov 2026; confirmed by the owner in OBS | 30 Nov 2026, owner |
 | ZW-093 | Enhancement | Battles taken to the next level: as real as possible, so that people stay and want to support | High | First three pieces (score and stakes, named support, acts) built 30 Nov 2026; on the preview, waiting for the owner | 30 Nov 2026, owner |
 | ZW-094 | Enhancement | A statue made from the owner's picture of Andie on a throne ("Hall of Legends"), as a 3D model | High | Made (41 credits) and standing on the Royal Isle, 30 Nov 2026; approved by the owner 1 Dec 2026 ("looks good") | 30 Nov 2026, owner |
-| ZW-095 | Enhancement | A second legend's statue, from the owner's picture of Bonnie | High | Waiting for the owner's go-ahead (spend, and sending the picture), 1 Dec 2026 | 1 Dec 2026, owner |
+| ZW-095 | Enhancement | A second legend's statue, from the owner's picture of Bonnie | High | Go-ahead given 1 Dec 2026, then held by the owner ("more coming... wait"); waiting for his word to start | 1 Dec 2026, owner |
+| ZW-096 | Enhancement | Four more legends' statues in Andie's style, from the owner's pictures: Sensational, Peace Of Mind, Edith, Wanda | High | Waiting for the owner's go-ahead and the words for each, 1 Dec 2026 | 1 Dec 2026, owner |
 
 ## Closed
 
@@ -1165,3 +1166,10 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **Asked:** 1 Dec 2026, by the owner, who sent a second picture in the same style straight after approving Andie's statue: a woman with long curls and glasses on the lion throne, the "LEVEL 50" shield, and a plate reading "BONNIE / HALL OF LEGENDS / Loyal · Genuine · Supportive · Always Real". He sent it without words.
 - **Not started.** The picture alone was not taken as leave to spend 41 credits and send a picture of a named person to the 3D service; the session was stopped from doing so and asked him for his plain word, for Bonnie's agreement, and for where she should stand.
 - **Proposed:** made as Andie's was (`assets/PROMPTS.md`); the two legends side by side at the front of the court, Andie moved a little to the left and Bonnie to the right.
+- **The owner, 1 Dec 2026:** "go, make Bonnie, she's fine with it", and straight after: "more coming. will send in few. wait". Held at his word; not started.
+
+### ZW-096: Four more legends' statues in Andie's style
+
+- **Asked:** 1 Dec 2026, by the owner. First: "can i sent pict of them and you can carry the same style as Andie?" (answered: yes; a statue picture is made from each person's picture with Andie's as the style, shown to him, then built). Then four pictures with the names, in order: **Sensational** (a woman with long red hair, a crown and wings, in a red and gold gown, standing); **Peace Of Mind** (a woman in a teal gown seated on a sofa; a screenshot with a player's controls over it); **Edith** (a woman with dark curls, glasses and a gold wreath, in a white and gold gown); **Wanda** (a close picture of a woman's face with long dark wavy hair, drawn in a painted style).
+- **Not started.** Asked of the owner: his plain go-ahead for the spend (about 41 credits each, more if a likeness needs a second try) and for sending these pictures to the 3D service; that each person has agreed; the line of words for each base; and whether Bonnie should start now.
+- **To watch for:** Wanda's picture is a face only, so everything below the neck will be invented in the style. Peace Of Mind's picture has a search bar, a play button and a time bar over it, which must not come through. Sensational's wings: kept or not is his choice.
