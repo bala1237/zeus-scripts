@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-095.**
+- **Next number: ZW-096.**
 
 ## Open
 
@@ -105,6 +105,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-092 | Bug | The name is not visible on the statues | High | Fixed 30 Nov 2026; confirmed by the owner in OBS | 30 Nov 2026, owner |
 | ZW-093 | Enhancement | Battles taken to the next level: as real as possible, so that people stay and want to support | High | First three pieces (score and stakes, named support, acts) built 30 Nov 2026; on the preview, waiting for the owner | 30 Nov 2026, owner |
 | ZW-094 | Enhancement | A statue made from the owner's picture of Andie on a throne ("Hall of Legends"), as a 3D model | High | Made (41 credits) and standing on the Royal Isle, 30 Nov 2026; approved by the owner 1 Dec 2026 ("looks good") | 30 Nov 2026, owner |
+| ZW-095 | Enhancement | A second legend's statue, from the owner's picture of Bonnie | High | Waiting for the owner's go-ahead (spend, and sending the picture), 1 Dec 2026 | 1 Dec 2026, owner |
 
 ## Closed
 
@@ -1158,3 +1159,9 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **On the Royal Isle:** at the front of the court in the middle, facing the city. She has her own close shots (the turn, then her plate) after the five, and the caption "Andie / HALL OF LEGENDS".
 - **Checked:** stills from the front, three-quarters, the back and close on the face; the plate close up; her turn shot and the court in the real world. 71 tests pass. **Not checked: motion.** Waiting for the owner.
 - **The owner, 1 Dec 2026:** "looks good."
+
+### ZW-095: A second legend's statue, from the owner's picture of Bonnie
+
+- **Asked:** 1 Dec 2026, by the owner, who sent a second picture in the same style straight after approving Andie's statue: a woman with long curls and glasses on the lion throne, the "LEVEL 50" shield, and a plate reading "BONNIE / HALL OF LEGENDS / Loyal · Genuine · Supportive · Always Real". He sent it without words.
+- **Not started.** The picture alone was not taken as leave to spend 41 credits and send a picture of a named person to the 3D service; the session was stopped from doing so and asked him for his plain word, for Bonnie's agreement, and for where she should stand.
+- **Proposed:** made as Andie's was (`assets/PROMPTS.md`); the two legends side by side at the front of the court, Andie moved a little to the left and Bonnie to the right.
