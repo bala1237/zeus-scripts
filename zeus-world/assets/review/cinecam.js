@@ -120,7 +120,7 @@ export function createCine({ heightAt, road, riverPath, places }) {
     /* The Royal Isle (ZW-089): the court of statues faces the city, which is to the west of it (towards smaller x). So 'from: Math.PI' puts the
        camera on the city's side, looking at the court's front. The first shot comes in low over the sea; the second goes round the court. */
     island: { name: ['The Royal Isle', 'the court of the Kings and Queens'], shots: [{ shot: 'orbit', a: { p: [P.island.x, 0, P.island.z], d: [1, 0, 0], s: 0 }, sec: 13, o: { r0: 330, r1: 120, h0: 5, h1: 13, from: Math.PI - 0.5, sweep: 0.5, th: 7, fov: 40 }, min: 2.5 },
-      { shot: 'orbit', a: { p: [P.island.x + 6, 0, P.island.z], d: [1, 0, 0], s: 0 }, sec: 16, o: { r0: 50, r1: 36, h0: 8, h1: 5.5, from: Math.PI - 0.7, sweep: 1.4, th: 5.5, fov: 46 }, min: 2 },
+      { shot: 'orbit', a: { p: [P.island.x + 6, 0, P.island.z], d: [1, 0, 0], s: 0 }, sec: 16, o: { r0: 58, r1: 46, h0: 15, h1: 11, from: Math.PI - 0.7, sweep: 1.4, th: 4.5, fov: 46 }, min: 2 },   /* further out and higher since the legends' arc came to the front of the court (ZW-096): at 50 to 36 m out and 8 to 5.5 m up the camera passed right behind Bonnie's shoulder and she hid the court */
       /* then each statue in turn (ZW-091): the camera goes slowly round her front, a third of a circle, and then rests on her nameplate long
          enough to read it twice. Eighteen seconds a statue. The turn keeps to her front so that the camera never passes through a neighbour. */
       ...COURT.spots.flatMap((_, i) => { const s = statueInWorld(P.island, i), a = { p: [s.x, 0, s.z], d: [1, 0, 0], s: 0 }; return [
