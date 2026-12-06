@@ -4,6 +4,7 @@ What changed, when and why. Newest first. One entry per piece of work, in plain 
 
 ## 5 Dec 2026
 
+- **A tour in the round of each legend (ZW-103).** Now that they are real 3D models, the camera comes in towards each one, goes all the way round her once, then close on her face and down to her nameplate, before moving to the next. 36 seconds each.
 - **The legends are the owner's own 3D models (ZW-097, ZW-100).** He made a model of each of the six himself, in one style, and they were brought in from his computer (each was over 200 MB; they are about 7 MB here). They replace the pictures that had been standing in. Each gets a slow turn, a close shot of her face and a close shot of her nameplate.
 
 ## 1 Dec 2026

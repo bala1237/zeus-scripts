@@ -113,7 +113,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-100 | Enhancement | The legends' throne and nameplate after the owner's new picture of Wanda (ZEUS WORLD line, lightning medallion, Greek key band) | Medium | Done 5 Dec 2026: all six of the owner's models carry the new throne and nameplate | 1 Dec 2026, owner |
 | ZW-101 | Enhancement | The Royal Isle holds only the legends: the five colour statues are removed | High | Done 1 Dec 2026 in code and stills; waiting for the owner to check on the preview | 1 Dec 2026, owner |
 | ZW-102 | Enhancement | A way to stop the camera, zoom and pan | High | Done 1 Dec 2026 in code; not tried by hand here (clicks time out under software rendering); waiting for the owner | 1 Dec 2026, owner |
-| ZW-103 | Enhancement | A proper 3D tour of each legend, one by one, now that they are real models | High | Open | 5 Dec 2026, owner |
+| ZW-103 | Enhancement | A proper 3D tour of each legend, one by one, now that they are real models | High | Done 5 Dec 2026 in stills; motion waits for the owner on the preview | 5 Dec 2026, owner |
 
 ## Closed
 
@@ -1257,3 +1257,4 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 
 - **Asked:** 5 Dec 2026, by the owner, on seeing his six models on the isle: "looks good. we were doing up and down, right left becasue it was image before. lets do a proper 3d tour now one by one since we build 3d".
 - **Read as:** the cautious front-only shots were for pictures. Each statue now gets a real tour in the round: the camera comes in, goes all the way round her, then close on her face and her nameplate, and on to the next.
+- **Done 5 Dec 2026:** 36 seconds a statue: in towards her front, rising (7 s); once all the way round her, 9 m out, climbing a little (16 s); close on her face (7 s); down to her nameplate (6 s). Stills checked on Andie at the way in, both sides and directly behind, and on Bonnie's face. The back of the throne is a dark quilted panel in a gold frame, which the 3D maker made up from a front picture: it reads as the back of a throne. The neighbours pass 3 m clear. Motion cannot be seen here.
