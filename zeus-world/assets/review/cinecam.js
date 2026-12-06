@@ -130,10 +130,12 @@ export function createCine({ heightAt, road, riverPath, places }) {
           { shot: 'orbit', a, sec: 8, o: { r0: s.tall * 2.5, r1: s.tall * 1.55, h0: s.tall * 0.5, h1: s.tall * 0.52, from: s.front - 0.12, sweep: 0.24, th: s.tall * 0.47, fov: 38 }, min: 1.5, statue: i },
           { shot: 'orbit', a, sec: 7, o: { r0: s.tall * 0.95, r1: s.tall * 0.7, h0: fY + 0.1, h1: fY + 0.15, from: s.front + 0.08, sweep: -0.16, th: fY - 0.25, fov: 30 }, min: 1, statue: i },
           { shot: 'orbit', a, sec: 7, o: { r0: s.wide * 1.9, r1: s.wide * 1.5, h0: pY + 0.5, h1: pY + 0.2, from: s.front - 0.08, sweep: 0.16, th: pY, fov: 30 }, min: 1, statue: i, name: true }];
-        /* a 3D model: the camera goes slowly round her front, a third of a circle, then rests on her nameplate (ZW-091, ZW-092) */
+        /* a 3D model: the camera goes slowly round her front, a third of a circle (ZW-091), then close on the top, her face, then close on the
+           bottom, her nameplate, as the owner asked ("zoom and top and bottom close to the statute"). 25 seconds a statue. */
         return [
-          { shot: 'orbit', a, sec: 11, o: { r0: s.tall * 1.8, r1: s.tall * 1.5, h0: s.tall * 0.42, h1: s.tall * 0.58, from: s.front - 0.7, sweep: 1.4, th: s.tall * 0.47, fov: 38 }, min: 1.5, statue: i },
-          { shot: 'orbit', a, sec: 7, o: { r0: s.wide * 1.75, r1: s.wide * 1.45, h0: pY + 0.5, h1: pY + 0.2, from: s.front - 0.1, sweep: 0.2, th: pY, fov: 30 }, min: 1, statue: i, name: true }]; }),
+          { shot: 'orbit', a, sec: 11, o: { r0: s.tall * 2.0, r1: s.tall * 1.55, h0: s.tall * 0.42, h1: s.tall * 0.58, from: s.front - 0.6, sweep: 1.2, th: s.tall * 0.47, fov: 38 }, min: 1.5, statue: i },
+          { shot: 'orbit', a, sec: 7, o: { r0: s.tall * 0.95, r1: s.tall * 0.7, h0: fY + 0.1, h1: fY + 0.15, from: s.front + 0.22, sweep: -0.44, th: fY - 0.25, fov: 30 }, min: 1, statue: i },
+          { shot: 'orbit', a, sec: 7, o: { r0: s.wide * 1.9, r1: s.wide * 1.5, h0: pY + 0.5, h1: pY + 0.2, from: s.front - 0.1, sweep: 0.2, th: pY, fov: 30 }, min: 1, statue: i, name: true }]; }),
       { shot: 'rise', a: { p: [P.island.x, 0, P.island.z], d: [1, 0, 0], s: 0 }, sec: 12, o: { r0: 70, r1: 300, h0: 12, h1: 150, from: Math.PI - 0.2, sweep: 0.6, th: 6 }, min: 2 }] },
     mountains: { name: ['The High Country', 'beyond the falls, the mountains'], shots: [{ shot: 'orbit', a: { p: [-5200, 0, 600], d: [1, 0, 0], s: 0 }, sec: 14, o: { r: 900, h0: 420, h1: 520, from: 0.3, sweep: 0.7, th: 200, fov: 40 }, min: 30 }, { shot: 'long', a: { p: [-6400, 0, 0], d: [1, 0, 0], s: 0 }, sec: 9, o: { from: [-3600, 0, 500], h: 60, th: 500, fov0: 16, fov1: 13 } }] },
   };

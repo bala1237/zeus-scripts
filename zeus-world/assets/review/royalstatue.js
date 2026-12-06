@@ -55,18 +55,20 @@ export async function royalStatue(loader, def, name = '') { const gltf = await l
    with her, in her own material, whatever the hour:
      shade: how dark the side turned away from her key light goes (0 none, 1 black);  gamma: above 1 deepens the middle tones (contrast);
      sat: above 1 makes colour richer;  env: how much of the sky's fill light she takes (1 all of it: flat). */
-export const LOOK = { shade: 0.5, gamma: 1.3, sat: 1.15, env: 0.4 };
+export const LOOK = { shade: 0.35, gamma: 1.15, sat: 1.08, env: 0.5 };   /* gentler since the owner's own models came in (5 Dec): their paint already carries more depth, and at 0.5 / 1.3 / 1.15 skin went too dark and orange */
 const KEY = new THREE.Vector3(-0.55, 0.5, 0.67).normalize();   /* her key light, in her own directions: from her front, above, towards her right hand */
-/* The legends are their own pictures standing in the world (card), not 3D models: the owner, after six rounds of models, "lets only have images"
-   (ZW-097, ZW-099). A 3D maker repaints a face and changes its nose; a picture cannot. Andie and Peace Of Mind are still their models
-   until he sends their pictures in the new style ("i will give for Andie and Peace of mind as well"). name and title are what the caption on screen says; the plate's lettering is the picture's own. */
+/* The legends are the owner's OWN 3D models (5 Dec 2026): he made each at the 3D service from his own picture, in one style (throne, lion,
+   LEVEL 50 shield, a plate with her name, HALL OF LEGENDS, ZEUS WORLD and a line of words, a lightning medallion and a Greek key band), and
+   brought them in from his computer. They replace both this session's models, whose faces he turned down, and the pictures-in-relief that
+   stood in for them (legendcard.js, still here: an entry with `card: '<file>'` instead of `model` is built that way).
+   name and title are what the caption on screen says. `plate` (see legendStatue) lays sharp lettering over a model's own plate: none needs it. */
 export const LEGENDS = [
-  { key: 'andie', model: 'royal_andie', name: 'ANDIE', title: 'HALL OF LEGENDS', line: 'Mentor  ·  Protector  ·  Real  ·  Always in Your Corner', plate: { r: 2.63, half: 0.8, y0: 0.3, y1: 1.24 } },   /* her model, until the owner sends her picture in the new style; at 2.44 the model's own raised plate stood through the band in the middle */
-  { key: 'bonnie', card: 'royal_bonnie_pic.webp', name: 'BONNIE', title: 'HALL OF LEGENDS' },
-  { key: 'sensational', card: 'royal_sensational_pic.webp', name: 'SENSATIONAL', title: 'HALL OF LEGENDS' },
-  { key: 'peace', model: 'royal_peace', name: 'PEACE OF MIND', title: 'HALL OF LEGENDS', plate: { half: 0.88, y0: 0.24, y1: 1.16 } },
-  { key: 'edith', card: 'royal_edith_pic.webp', name: 'EDITH', title: 'HALL OF LEGENDS' },
-  { key: 'wanda', card: 'royal_wanda_pic.webp', name: 'WANDA', title: 'HALL OF LEGENDS' },
+  { key: 'andie', model: 'royal_andie', name: 'ANDIE', title: 'HALL OF LEGENDS' },
+  { key: 'bonnie', model: 'royal_bonnie', name: 'BONNIE', title: 'HALL OF LEGENDS' },
+  { key: 'sensational', model: 'royal_sensational', name: 'SENSATIONAL', title: 'HALL OF LEGENDS' },
+  { key: 'peace', model: 'royal_peace', name: 'PEACE OF MIND', title: 'HALL OF LEGENDS' },
+  { key: 'edith', model: 'royal_edith', name: 'EDITH', title: 'HALL OF LEGENDS' },
+  { key: 'wanda', model: 'royal_wanda', name: 'WANDA', title: 'HALL OF LEGENDS' },
 ];
 export async function legendStatue(loader, def, look = LOOK) { if (def.card) { const C = await legendCard(`./models/${def.card}`, { tall: 6 }); return { group: C.group, def, width: C.width, height: C.height, flat: true }; }
   const gltf = await loader.loadAsync(`./models/${def.model}.glb`), fig = gltf.scene, g = new THREE.Group(), L = { ...LOOK, ...look };
@@ -80,6 +82,7 @@ export async function legendStatue(loader, def, look = LOOK) { if (def.card) { c
           c *= mix(1.0 - lgLook.x, 1.06, smoothstep(-0.3, 0.7, dot(normal, lgKey))); diffuseColor.rgb = c; }`); };
     m.customProgramCacheKey = () => 'legend-look'; m.needsUpdate = true; });
   g.add(fig);
+  if (def.plate) { /* sharp lettering laid over the model's own plate, for a model whose text came out smeared */
   const c = document.createElement('canvas'); c.width = 2048; c.height = 512; const x = c.getContext('2d'), grd = x.createLinearGradient(0, 0, 0, 512); grd.addColorStop(0, '#1a1410'); grd.addColorStop(0.5, '#0d0b0a'); grd.addColorStop(1, '#17110c'); x.fillStyle = grd; x.fillRect(0, 0, 2048, 512);
   x.strokeStyle = '#e2b860'; x.lineWidth = 9; x.strokeRect(26, 24, 1996, 464); x.lineWidth = 3; x.strokeRect(46, 44, 1956, 424); x.textAlign = 'center'; x.textBaseline = 'middle';
   const gold = x.createLinearGradient(0, 80, 0, 260); gold.addColorStop(0, '#fff0b8'); gold.addColorStop(0.5, '#e9b84c'); gold.addColorStop(1, '#b07a1e'); x.fillStyle = gold; let px = 190; x.font = `700 ${px}px ${FONT}`; while (px > 90 && x.measureText(def.name).width > 1380) { px -= 6; x.font = `700 ${px}px ${FONT}`; }   /* a long name is set smaller so that it and its laurels stay on the plate */
@@ -91,6 +94,6 @@ export async function legendStatue(loader, def, look = LOOK) { if (def.card) { c
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; const p = { ...def.plate };
   /* how far out the band must stand: with no r given, just clear of the model's own plate, which is measured from the model (the furthest point of it within the band's height and width). Andie's was found by trial; the others' are measured (ZW-096) */
   if (!p.r) { fig.updateMatrixWorld(true); const v = new THREE.Vector3(); let far = 0; fig.traverse((o) => { if (!o.isMesh) return; const at = o.geometry.attributes.position; for (let i = 0; i < at.count; i++) { v.fromBufferAttribute(at, i).applyMatrix4(o.matrixWorld); if (v.y < p.y0 || v.y > p.y1 || v.z <= 0 || Math.abs(Math.atan2(v.x, v.z)) > p.half) continue; const d = Math.hypot(v.x, v.z); if (d > far) far = d; } }); p.r = far + 0.03; }
-  const band = new THREE.Mesh(new THREE.CylinderGeometry(p.r, p.r, p.y1 - p.y0, 48, 1, true, -p.half, p.half * 2), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.4, metalness: 0.25 })); band.position.y = (p.y0 + p.y1) / 2; g.add(band);
-  const b = new THREE.Box3().setFromObject(fig); return { group: g, def, plateR: p.r, width: b.max.x - b.min.x, height: b.max.y }; }
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(p.r, p.r, p.y1 - p.y0, 48, 1, true, -p.half, p.half * 2), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.4, metalness: 0.25 })); band.position.y = (p.y0 + p.y1) / 2; g.add(band); }
+  const b = new THREE.Box3().setFromObject(fig); return { group: g, def, width: b.max.x - b.min.x, height: b.max.y }; }
 

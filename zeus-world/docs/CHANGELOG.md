@@ -2,6 +2,10 @@
 
 What changed, when and why. Newest first. One entry per piece of work, in plain language, with the backlog number where there is one. The commit history has the line-by-line detail.
 
+## 5 Dec 2026
+
+- **The legends are the owner's own 3D models (ZW-097, ZW-100).** He made a model of each of the six himself, in one style, and they were brought in from his computer (each was over 200 MB; they are about 7 MB here). They replace the pictures that had been standing in. Each gets a slow turn, a close shot of her face and a close shot of her nameplate.
+
 ## 1 Dec 2026
 
 - **The legends are pictures now, not 3D models (ZW-097, ZW-099, ZW-100).** After several rounds the 3D maker still changed faces (noses above all), so, at the owner's decision, each legend stands in the world as the picture he made of her, cut out and given a little depth. Bonnie, Sensational, Edith and Wanda are done, with the new throne, the "Zeus World" line, the lightning medallion and the Greek key band; Andie and Peace Of Mind follow when their picture files arrive. Each gets three shots: the camera comes in, goes close on her face, then close on her nameplate.
