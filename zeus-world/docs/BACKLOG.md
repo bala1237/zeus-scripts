@@ -9,7 +9,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 - **Priority.** `High`, `Medium` or `Low`. The owner decides; if they have not said, write the session's guess followed by `(proposed)`.
 - **Status.** `Open`, `In progress`, `Fix shipped` (delivered, waiting for the owner to confirm), `Blocked` (say on what), `Done`.
 - **Closing.** When the owner confirms, or for work that needs no confirmation, move the row to the closed table with the date and the commit, and keep the detail section.
-- **Next number: ZW-103.**
+- **Next number: ZW-104.**
 
 ## Open
 
@@ -113,6 +113,7 @@ Every bug and enhancement, numbered. The owner reports; the session logs it here
 | ZW-100 | Enhancement | The legends' throne and nameplate after the owner's new picture of Wanda (ZEUS WORLD line, lightning medallion, Greek key band) | Medium | Done 5 Dec 2026: all six of the owner's models carry the new throne and nameplate | 1 Dec 2026, owner |
 | ZW-101 | Enhancement | The Royal Isle holds only the legends: the five colour statues are removed | High | Done 1 Dec 2026 in code and stills; waiting for the owner to check on the preview | 1 Dec 2026, owner |
 | ZW-102 | Enhancement | A way to stop the camera, zoom and pan | High | Done 1 Dec 2026 in code; not tried by hand here (clicks time out under software rendering); waiting for the owner | 1 Dec 2026, owner |
+| ZW-103 | Enhancement | A proper 3D tour of each legend, one by one, now that they are real models | High | Open | 5 Dec 2026, owner |
 
 ## Closed
 
@@ -1251,3 +1252,8 @@ The buildings are the cost: about 3,300 of the village shot's draws and 5 millio
 - **The owner, 5 Dec 2026:** "i have the 3d models built in. i will drop one by one". He had made a 3D model of each of the six himself at the 3D service, from his own pictures. Each download is over 200 MB (an FBX of 3.5 to 4.8 million triangles with 4K textures), too big for the chat.
 - **How they came in:** he shared his folder `~/Desktop/3d-characters` with this session through Remote Control. On his Mac, inside that folder's `_work`: each zip unpacked one at a time, FBX to GLB with `FBX2glTF` (npm `fbx2gltf`), then this project's `normalize.mjs` (`--fit 0,6.0,0 --tris 250000 --tex 2048`), giving about 7 MB each; committed there to the working branch and pushed, then pulled here. The script is `_work/convert.sh` on his Mac. The service's own download links for his models could not be used: they expire about three days after a model is made and the service hands back the same dead link.
 - **Done 5 Dec 2026:** all six legends are his models (`royal_andie`, `royal_bonnie`, `royal_sensational`, `royal_peace`, `royal_edith`, `royal_wanda`). The pictures-in-relief are removed from the isle (the code stays). Each has three shots: a turn round her front, close on her face, close on her nameplate. Their own key light and contrast is kept but made gentler. Faces and one nameplate checked in stills. **Seen:** the small line on Bonnie's plate reads "Supportine" (the 3D maker's smear of "Supportive"); sharp lettering can be laid over any plate if he wants.
+
+### ZW-103: A proper 3D tour of each legend
+
+- **Asked:** 5 Dec 2026, by the owner, on seeing his six models on the isle: "looks good. we were doing up and down, right left becasue it was image before. lets do a proper 3d tour now one by one since we build 3d".
+- **Read as:** the cautious front-only shots were for pictures. Each statue now gets a real tour in the round: the camera comes in, goes all the way round her, then close on her face and her nameplate, and on to the next.
