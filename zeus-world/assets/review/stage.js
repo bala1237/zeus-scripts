@@ -13,7 +13,10 @@ import { createBeat } from './beat.js';
 import { pageQuery } from './source.js';
 
 const q = pageQuery(), SHOT = q.has('shot'); if (q.get('ui') === '0') document.body.classList.add('plain');   // a browser source: no controls (ZW-058)
-const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight); document.body.prepend(renderer.domElement);
+/* A clear background (ZW-104): ?bg=clear, or the Background button. The page is then see-through wherever there is no light, to sit over a camera
+   in a place that has no Add or Screen blending. ?screen=0 (or the Screen button) takes the great screen away and leaves only the beams and lasers. */
+const look = { clear: (q.get('bg') || (() => { try { return localStorage.getItem('stage-bg'); } catch { return null; } })()) === 'clear', screen: (q.get('screen') ?? (() => { try { return localStorage.getItem('stage-screen'); } catch { return null; } })()) !== '0' };
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: true, premultipliedAlpha: true }); renderer.setClearColor(0x000000, 0); renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.setSize(innerWidth, innerHeight); document.body.prepend(renderer.domElement);
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x020308);
 const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 400);
 
@@ -132,6 +135,13 @@ const composer = new EffectComposer(renderer), pass = new RenderPass(scene, came
 composer.addPass(new ShaderPass({ uniforms: { tDiffuse: { value: null } }, vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
   fragmentShader: 'uniform sampler2D tDiffuse; varying vec2 vUv; void main() { vec4 c = texture2D(tDiffuse, vUv); gl_FragColor = vec4(max(c.rgb - 0.03, 0.0) * 1.06, 1.0); }' }));
 composer.addPass(new OutputPass());
+/* The last step, for a clear background. Everything on this stage is light on black, and the glow effect cannot carry see-through-ness, so it is
+   worked out at the end from the picture itself: how bright a point is, is how solid it is. Black is clear, a full beam is solid, a soft glow
+   lets the camera behind it show through. The colour is left as it is (it is already 'multiplied', never brighter than its solidness). */
+const key = new ShaderPass({ uniforms: { tDiffuse: { value: null }, uClear: { value: 0 } }, vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader: 'uniform sampler2D tDiffuse; uniform float uClear; varying vec2 vUv; void main() { vec4 c = texture2D(tDiffuse, vUv); float m = max(c.r, max(c.g, c.b)); float a = clamp((m - 0.02) * 1.7, 0.0, 1.0); gl_FragColor = uClear > 0.5 ? vec4(min(c.rgb, vec3(a)), a) : vec4(c.rgb, 1.0); }' }); composer.addPass(key);
+function setLook() { key.uniforms.uClear.value = look.clear ? 1 : 0; document.documentElement.style.background = document.body.style.background = look.clear ? 'transparent' : '#000'; scene.background = look.clear ? null : new THREE.Color(0x020308); wall.visible = mirror.visible = look.screen;
+  if ($('bg')) { $('bg').classList.toggle('on', look.clear); $('bg').textContent = `Background: ${look.clear ? 'clear' : 'black'}`; } if ($('screen')) { $('screen').classList.toggle('on', look.screen); $('screen').textContent = `Screen: ${look.screen ? 'on' : 'off'}`; } }
 function draw() { if (st.backdrop) { U.uAspect.value = innerWidth / innerHeight; pass.scene = flat; pass.camera = flatCam; } else { U.uAspect.value = W / H; pass.scene = scene; pass.camera = camera; } composer.render();
   // the panel shows what the stage is hearing and acting on
   const b = beat.state, lamp = $('lamp'); lamp.style.background = b.pulse > 0.5 && b.act > 0.2 ? '#ffd23f' : '#2a3040'; lamp.style.boxShadow = b.pulse > 0.5 && b.act > 0.2 ? '0 0 12px #ffd23f' : 'none'; $('meter').style.width = `${Math.round((b.mode === 'listen' ? b.level : b.mode === 'tap' ? b.pulse : 0) * 100)}%`;
@@ -146,6 +156,8 @@ $('stop').addEventListener('click', () => beat.stop()); let failed = '';
 $('next').addEventListener('click', () => change()); $('auto').addEventListener('click', () => { st.auto = !st.auto; mark('auto', st.auto, `Auto: ${st.auto ? 'on' : 'off'}`); });
 $('mode').addEventListener('click', () => { st.backdrop = !st.backdrop; mark('mode', st.backdrop, st.backdrop ? 'Show the stage' : 'Backdrop only'); });
 $('cam').addEventListener('click', () => { st.cuts = !st.cuts; mark('cam', st.cuts, `Camera cuts: ${st.cuts ? 'on' : 'off'}`); });
+const keep = (k, v) => { try { localStorage.setItem(k, v); } catch { /* private window */ } };
+$('bg')?.addEventListener('click', () => { look.clear = !look.clear; keep('stage-bg', look.clear ? 'clear' : 'black'); setLook(); }); $('screen')?.addEventListener('click', () => { look.screen = !look.screen; keep('stage-screen', look.screen ? '1' : '0'); setLook(); }); setLook();
 mark('auto', st.auto, `Auto: ${st.auto ? 'on' : 'off'}`); mark('mode', st.backdrop, st.backdrop ? 'Show the stage' : 'Backdrop only'); mark('cam', st.cuts, `Camera cuts: ${st.cuts ? 'on' : 'off'}`);
 let idle = null, hidden = false; const wake = () => { $('ui').classList.remove('idle'); document.body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => { $('ui').classList.add('idle'); document.body.classList.add('idle'); }, 3500); };
 addEventListener('pointermove', () => { if (!hidden) wake(); }); wake();

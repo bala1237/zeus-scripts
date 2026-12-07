@@ -121,3 +121,7 @@ A still hung with no message because the page removed its control panel in still
 - The crowd growing with the number of viewers; lasers triggered by gifts or taps.
 - More backgrounds; a Greek-themed set (columns, a temple front) round the screen.
 - Pyrotechnics and confetti on big moments.
+
+## A clear background for the Stage tab (ZW-104, 7 Dec 2026)
+
+`stage.html?bg=clear` (button: Background) and `?screen=0` (button: Screen). The stage is drawn through a glow effect (`EffectComposer` with bloom), which cannot carry see-through-ness, so it is worked out in one last pass after `OutputPass`: a point's solidness is its brightness (`a = clamp((max(r, g, b) - 0.02) * 1.7, 0, 1)`), and its colour is kept, capped at that solidness, because the canvas is `premultipliedAlpha`. Black is clear, a full beam solid, a soft glow lets the camera through. The renderer is made with `alpha: true` always; in black mode the pass writes solidness 1. `scene.background` is set to none in clear mode. To check it here: a Playwright screenshot with `omitBackground: true` gives a see-through PNG, which `ffmpeg` lays over any backdrop. The laser stage (`laser.html`) has had `?bg=clear` from the start and draws without the glow effect.

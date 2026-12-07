@@ -2,6 +2,10 @@
 
 What changed, when and why. Newest first. One entry per piece of work, in plain language, with the backlog number where there is one. The commit history has the line-by-line detail.
 
+## 7 Dec 2026
+
+- **The lighting stage can have a clear background (ZW-104).** On the Stage tab, Background: clear makes the page see-through wherever there is no light, so the beams and lasers sit over your camera; Screen: off takes away the great screen and leaves only the light.
+
 ## 5 Dec 2026
 
 - **A tour in the round of each legend (ZW-103).** Now that they are real 3D models, the camera comes in towards each one, goes all the way round her once, then close on her face and down to her nameplate, before moving to the next. 36 seconds each.
